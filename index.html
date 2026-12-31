@@ -251,7 +251,7 @@
       position: fixed;
       top: 58px;
       right: 12px;
-      width: min(94vw, 390px);
+      width: min(94vw, 395px);
       max-height: calc(100vh - 72px);
       overflow-y: auto;
       background: linear-gradient(180deg, #2f101a 0%, #1d0910 100%);
@@ -320,7 +320,7 @@
 
     .slider-row {
       display: grid;
-      grid-template-columns: 88px 1fr 46px;
+      grid-template-columns: 98px 1fr 46px;
       align-items: center;
       gap: 8px;
       font-size: 12.5px;
@@ -371,7 +371,7 @@
       padding: 6px 8px;
       font-family: 'Nunito', sans-serif;
       font-weight: 700;
-      font-size: 12.5px;
+      font-size: 12px;
     }
 
     .sfx-grid {
@@ -810,8 +810,8 @@
         <button class="zoom-btn" id="zoomInBtn" type="button" aria-label="Zoom In">+</button>
       </div>
 
-      <button class="nav-btn" id="musicBtn" type="button" title="Toggle Adaptive Music (M)">
-        🎵 <span class="lbl">Musik</span>
+      <button class="nav-btn" id="ambienceBtn" type="button" title="Toggle Environment Soundscape (M)">
+        🌿 <span class="lbl">Ambience</span>
       </button>
       <button class="nav-btn" id="fireworksBtn" type="button" title="Launch Fireworks (Space)">
         🎆 <span class="lbl">Feuerwerk</span>
@@ -828,40 +828,40 @@
   </div>
 
   <!-- =================================================================== -->
-  <!-- ADJUSTABLE SOUND MIXER POPOVER                                      -->
+  <!-- ADJUSTABLE ENVIRONMENT SOUND MIXER POPOVER                          -->
   <!-- =================================================================== -->
   <aside class="mixer-popover" id="mixerPopover" aria-label="Sound Mixer">
     <div class="mixer-header">
-      <h3>🎛 Sound Mixer &amp; FX</h3>
+      <h3>🎛 Environment Sound Mixer</h3>
       <button class="mixer-close" id="mixerCloseBtn" type="button" aria-label="Close Mixer">✕</button>
     </div>
 
     <div class="mixer-section">
-      <span class="mixer-section-title">Volume, Tempo &amp; Zoom</span>
+      <span class="mixer-section-title">Volume, Activity &amp; Zoom</span>
       <div class="slider-row">
         <span>🔊 Master</span>
         <input class="mixer-slider" id="masterSlider" type="range" min="0" max="1.5" step="0.05" value="1.15" />
         <span class="slider-val" id="masterVal">115%</span>
       </div>
       <div class="slider-row">
-        <span>🎵 Musik</span>
-        <input class="mixer-slider" id="musicSlider" type="range" min="0" max="1.4" step="0.05" value="0.85" />
-        <span class="slider-val" id="musicVal">85%</span>
+        <span>🌬️ Background</span>
+        <input class="mixer-slider" id="bedSlider" type="range" min="0" max="1.5" step="0.05" value="0.90" />
+        <span class="slider-val" id="bedVal">90%</span>
       </div>
       <div class="slider-row">
-        <span>🌿 Ambience</span>
-        <input class="mixer-slider" id="ambienceSlider" type="range" min="0" max="1.4" step="0.05" value="0.75" />
-        <span class="slider-val" id="ambienceVal">75%</span>
+        <span>🐦 Details</span>
+        <input class="mixer-slider" id="detailSlider" type="range" min="0" max="1.5" step="0.05" value="1.05" />
+        <span class="slider-val" id="detailVal">105%</span>
       </div>
       <div class="slider-row">
         <span>✨ SFX</span>
-        <input class="mixer-slider" id="sfxSlider" type="range" min="0" max="1.5" step="0.05" value="1.2" />
+        <input class="mixer-slider" id="sfxSlider" type="range" min="0" max="1.5" step="0.05" value="1.20" />
         <span class="slider-val" id="sfxVal">120%</span>
       </div>
       <div class="slider-row">
-        <span>⚡ Tempo</span>
-        <input class="mixer-slider" id="speedSlider" type="range" min="0.6" max="1.6" step="0.05" value="1.0" />
-        <span class="slider-val" id="speedVal">1.00x</span>
+        <span>⚡ Activity</span>
+        <input class="mixer-slider" id="speedSlider" type="range" min="0.5" max="1.8" step="0.1" value="1.0" />
+        <span class="slider-val" id="speedVal">1.0x</span>
       </div>
       <div class="slider-row">
         <span>🔍 Zoom</span>
@@ -871,27 +871,27 @@
     </div>
 
     <div class="mixer-section">
-      <span class="mixer-section-title">Adaptive Situation Audio</span>
+      <span class="mixer-section-title">Situational Environment Soundscape</span>
       <label class="toggle-row">
-        <span>Auto-Situation Music per Scene</span>
-        <input type="checkbox" id="autoMoodToggle" checked />
+        <span>Auto-Switch Soundscape per Scene</span>
+        <input type="checkbox" id="autoEnvToggle" checked />
       </label>
       <label class="toggle-row">
         <span>Auto Scene-Entry Sound Effect</span>
         <input type="checkbox" id="autoSfxToggle" checked />
       </label>
       <div class="mood-select-row">
-        <select class="mood-select" id="moodSelect" aria-label="Manual Music Mood">
-          <option value="cover">Cover: Storybook Harp</option>
-          <option value="scene1">Scene 1: Upbeat City Call</option>
-          <option value="scene2">Scene 2: Office Bossa + Clock</option>
-          <option value="scene3a">Scene 3A: Grand Waltz</option>
-          <option value="scene3b">Scene 3B: Gentle Soft Piano</option>
-          <option value="scene3c">Scene 3C: Sunny Acoustic + Birds</option>
-          <option value="scene4">Scene 4: Upbeat Showroom Pop</option>
-          <option value="ende">Ende: Celebration Fanfare</option>
+        <select class="mood-select" id="envSelect" aria-label="Manual Environment Soundscape">
+          <option value="cover">Cover: Warm Breeze &amp; Soft Birds</option>
+          <option value="scene1">1: City Air &amp; Distant Traffic</option>
+          <option value="scene2">2: Office Clock, Typing &amp; Paper</option>
+          <option value="scene3a">3A: Sunny Garden Birds &amp; Breeze</option>
+          <option value="scene3b">3B: Quiet Wind &amp; Soft Distant Birds</option>
+          <option value="scene3c">3C: Neighborhood Birds &amp; Café Clinks</option>
+          <option value="scene4">4: Shopping Crowd, Beeps &amp; Store</option>
+          <option value="ende">Ende: Night Crickets &amp; Celebration</option>
         </select>
-        <button class="nav-btn" id="uploadMp3Btn" type="button" title="Upload Custom MP3">📁 MP3</button>
+        <button class="nav-btn" id="uploadMp3Btn" type="button" title="Upload Custom Audio">📁 MP3</button>
         <input type="file" id="mp3FileInput" accept="audio/*" hidden />
       </div>
     </div>
@@ -901,13 +901,13 @@
       <div class="sfx-grid">
         <button class="sfx-pad" data-sfx="phone" type="button">📞 Telefon</button>
         <button class="sfx-pad" data-sfx="doorbell" type="button">🔔 Klingel</button>
+        <button class="sfx-pad" data-sfx="bird" type="button">🐦 Vögel</button>
         <button class="sfx-pad" data-sfx="expensive" type="button">😮 Zu teuer</button>
         <button class="sfx-pad" data-sfx="rest" type="button">🤒 Ruhe</button>
         <button class="sfx-pad" data-sfx="perfect" type="button">✨ Perfekt!</button>
         <button class="sfx-pad" data-sfx="cash" type="button">💰 Kasse</button>
         <button class="sfx-pad" data-sfx="firework" type="button">🎆 Feuerwerk</button>
         <button class="sfx-pad" data-sfx="applause" type="button">👏 Applaus</button>
-        <button class="sfx-pad" data-sfx="page" type="button">📖 Seite</button>
       </div>
     </div>
   </aside>
@@ -965,7 +965,6 @@
                     </linearGradient>
                   </defs>
                   <path d="M 28 222 L 28 112 A 232 104 0 0 1 492 112 L 492 222 Z" fill="url(#covArch)" stroke="#f5c542" stroke-width="4" />
-                  <!-- Berlin Silhouette Left -->
                   <g fill="#9e6b3b" opacity="0.65">
                     <rect x="64" y="138" width="66" height="48" rx="2" />
                     <rect x="72" y="116" width="8" height="24" />
@@ -976,16 +975,13 @@
                     <rect x="148" y="64" width="4" height="122" />
                     <circle cx="150" cy="100" r="11" />
                   </g>
-                  <!-- KL Petronas Silhouette Right -->
                   <g fill="#9e6b3b" opacity="0.65">
                     <polygon points="384,186 394,58 404,186" />
                     <polygon points="418,186 428,58 438,186" />
                     <rect x="394" y="122" width="34" height="6" />
                   </g>
-                  <!-- Green Paper Hills -->
                   <path d="M 28 222 Q 145 162 260 186 Q 375 162 492 222 Z" fill="#6d994e" />
                   <path d="M 28 222 Q 180 190 260 202 Q 345 190 492 222 Z" fill="#4c7335" />
-                  <!-- Center 3D Pop-up House -->
                   <g class="float-slow" filter="url(#paperCut)">
                     <rect x="192" y="116" width="136" height="82" rx="4" fill="#fff7e6" stroke="#7c4620" stroke-width="3" />
                     <polygon points="172,122 260,58 348,122" fill="#b33926" stroke="#f5c542" stroke-width="3" />
@@ -1019,7 +1015,6 @@
       <section class="popup-scene" data-scene="1" aria-label="1. Berlin und Malaysia">
         <div class="scene-canvas">
           <svg class="scene-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax meet">
-            <!-- Open 3D Book Base Spread -->
             <g>
               <polygon points="45,672 1155,672 1085,540 115,540" fill="#f7eed9" stroke="#d9c6a1" stroke-width="3" />
               <polygon points="45,672 1155,672 1155,692 45,692" fill="#d9c39b" />
@@ -1028,13 +1023,11 @@
               <line x1="600" y1="538" x2="600" y2="692" stroke="#b89f76" stroke-width="4" />
             </g>
 
-            <!-- Sky Paper Backdrop Cards -->
             <g filter="url(#softShadow)">
               <polygon points="118,540 90,72 595,72 598,540" fill="#cde6f7" stroke="#ffffff" stroke-width="6" />
               <polygon points="602,540 605,72 1110,72 1082,540" fill="#ffe2a8" stroke="#ffffff" stroke-width="6" />
             </g>
 
-            <!-- Clouds & Tropical Sun -->
             <g filter="url(#paperCut)" class="float-slow">
               <path d="M 165 148 Q 165 120 198 120 Q 214 96 248 106 Q 278 106 284 132 Q 305 135 300 156 L 165 156 Z" fill="#ffffff" />
               <circle cx="985" cy="148" r="54" fill="#ffcf4d" />
@@ -1066,7 +1059,6 @@
               <path d="M 322 328 Q 347 296 372 328 Z" fill="#467a63" />
             </g>
 
-            <!-- German Flag & Berlin Badge -->
             <g filter="url(#paperCut)">
               <rect x="125" y="555" width="230" height="58" rx="14" fill="#2b425c" />
               <rect x="143" y="569" width="44" height="10" fill="#1a1a1a" />
@@ -1096,7 +1088,6 @@
               <path d="M 1004 356 Q 930 330 905 375 M 1004 356 Q 960 288 1018 282 M 1004 356 Q 1072 315 1094 362 M 1004 356 Q 1054 378 1068 424" stroke="#3c8a47" stroke-width="16" fill="none" stroke-linecap="round" />
             </g>
 
-            <!-- Malaysian Flag & Malaysia Badge -->
             <g filter="url(#paperCut)">
               <rect x="820" y="555" width="265" height="58" rx="14" fill="#9c3224" />
               <rect x="838" y="569" width="48" height="30" fill="#ffffff" />
@@ -1108,7 +1099,6 @@
               <text x="984" y="592" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="25" font-weight="700">MALAYSIA</text>
             </g>
 
-            <!-- Animated Telephone Call Signal Arc -->
             <path class="signal-dash" d="M 330 290 Q 600 72 865 290" fill="none" stroke="#e0432b" stroke-width="8" stroke-linecap="round" />
             <g filter="url(#paperCut)" class="pulse-ring">
               <circle cx="600" cy="182" r="56" fill="#fff9ec" stroke="#e0432b" stroke-width="6" />
@@ -1128,7 +1118,6 @@
       <section class="popup-scene" data-scene="2" aria-label="2. Martinas Immobilienbüro">
         <div class="scene-canvas">
           <svg class="scene-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax meet">
-            <!-- Open Book Floor Spread -->
             <g>
               <polygon points="45,672 1155,672 1085,540 115,540" fill="#f7eed9" stroke="#d9c6a1" stroke-width="3" />
               <polygon points="45,672 1155,672 1155,692 45,692" fill="#d9c39b" />
@@ -1136,14 +1125,12 @@
               <line x1="600" y1="538" x2="600" y2="692" stroke="#b89f76" stroke-width="4" />
             </g>
 
-            <!-- Bright Agency Interior Wall -->
             <g filter="url(#softShadow)">
               <polygon points="110,540 90,72 1110,72 1090,540" fill="#fdf2dc" stroke="#ffffff" stroke-width="6" />
               <rect x="330" y="92" width="540" height="58" rx="14" fill="#7c2838" stroke="#f5c542" stroke-width="4" />
               <text x="600" y="130" text-anchor="middle" fill="#fff7e6" font-family="Cinzel, serif" font-size="26" font-weight="800">MARTINAS IMMOBILIENBÜRO</text>
             </g>
 
-            <!-- Sunlit Office Window (Left) -->
             <g filter="url(#paperCut)">
               <rect x="135" y="185" width="235" height="230" rx="10" fill="#bfe6fa" stroke="#8a562d" stroke-width="10" />
               <circle cx="315" cy="235" r="28" fill="#ffd966" />
@@ -1152,7 +1139,6 @@
               <line x1="135" y1="300" x2="370" y2="300" stroke="#8a562d" stroke-width="7" />
             </g>
 
-            <!-- Property Listing Wall Board: "3 Reihenhäuser" (Center) -->
             <g filter="url(#paperCut)">
               <rect x="410" y="185" width="320" height="225" rx="12" fill="#fffdf7" stroke="#9e6d36" stroke-width="8" />
               <rect x="410" y="185" width="320" height="44" rx="8" fill="#2c6e58" />
@@ -1180,7 +1166,6 @@
               </g>
             </g>
 
-            <!-- Giant Crisp Pop-Up Wall Calendar (Right) -->
             <g filter="url(#paperCut)" class="float-slow">
               <rect x="772" y="178" width="295" height="260" rx="16" fill="#ffffff" stroke="#b52b27" stroke-width="6" />
               <rect x="772" y="178" width="295" height="62" rx="12" fill="#b52b27" />
@@ -1193,7 +1178,6 @@
               <text x="920" y="394" text-anchor="middle" fill="#2b0f18" font-family="Fredoka, sans-serif" font-size="26" font-weight="700">10:00 UHR</text>
             </g>
 
-            <!-- Foreground 3D Office Desk with Phone & Keys -->
             <g filter="url(#paperCut)">
               <rect x="275" y="472" width="650" height="30" rx="8" fill="#8f5327" stroke="#572f13" stroke-width="3" />
               <rect x="305" y="502" width="44" height="122" fill="#6b3b19" />
@@ -1559,7 +1543,7 @@
     </div>
 
     <div class="prop-toast" id="propToast" role="status" aria-live="polite"></div>
-    <div class="stage-hint">← / →: Pages · Space: Fireworks · + / −: Zoom · M: Music · F: Fullscreen · 🎛 Mixer</div>
+    <div class="stage-hint">← / →: Pages · Space: Fireworks · + / −: Zoom · M: Ambience · F: Fullscreen · 🎛 Mixer</div>
   </main>
 
   <script>
@@ -1567,17 +1551,17 @@
       "use strict";
 
       /* ===================================================================
-         1. SCENE METADATA & SITUATION AUDIO MAPPING
+         1. SCENE METADATA & SITUATIONAL SOUNDSCAPE MAPPING
          =================================================================== */
       const SCENES = [
-        { title: "Cover · A New Home", sub: "UiTM TGC451 · Group 1", sky: "sky-cover", mood: "cover", sfx: "page", sfxIcon: "📖", sfxLabel: "Buch" },
-        { title: "1. Berlin ↔ Malaysia", sub: "Telefonat · Alexander & Hakim", sky: "sky-berlin-my", mood: "scene1", sfx: "phone", sfxIcon: "📞", sfxLabel: "Telefon" },
-        { title: "2. Martinas Büro", sub: "Termin: Montag, 10. Mai · 10:00", sky: "sky-office", mood: "scene2", sfx: "doorbell", sfxIcon: "🔔", sfxLabel: "Termin" },
-        { title: "3A. 1. Reihenhaus", sub: "180 m² · 4 SZ · RM 2.500", sky: "sky-house1", mood: "scene3a", sfx: "expensive", sfxIcon: "😮", sfxLabel: "Zu teuer!" },
-        { title: "3B. 2. Reihenhaus", sub: "80 m² · 2 SZ · RM 900", sky: "sky-house2", mood: "scene3b", sfx: "rest", sfxIcon: "🤒", sfxLabel: "Ruhe" },
-        { title: "3C. 3. Reihenhaus ★", sub: "120 m² · 3 SZ · RM 1.500", sky: "sky-house3", mood: "scene3c", sfx: "perfect", sfxIcon: "✨", sfxLabel: "Perfekt!" },
-        { title: "4. Amirahs Möbelhaus", sub: "Möbel & Geräte · RM 4.500", sky: "sky-showroom", mood: "scene4", sfx: "cash", sfxIcon: "💰", sfxLabel: "Kasse" },
-        { title: "Ende · Vielen Dank!", sub: "Willkommen zu Hause!", sky: "sky-twilight", mood: "ende", sfx: "firework", sfxIcon: "🎆", sfxLabel: "Feuerwerk" }
+        { title: "Cover · A New Home", sub: "UiTM TGC451 · Group 1", sky: "sky-cover", env: "cover", sfx: "page", sfxIcon: "📖", sfxLabel: "Buch" },
+        { title: "1. Berlin ↔ Malaysia", sub: "Telefonat · Alexander & Hakim", sky: "sky-berlin-my", env: "scene1", sfx: "phone", sfxIcon: "📞", sfxLabel: "Telefon" },
+        { title: "2. Martinas Büro", sub: "Termin: Montag, 10. Mai · 10:00", sky: "sky-office", env: "scene2", sfx: "doorbell", sfxIcon: "🔔", sfxLabel: "Termin" },
+        { title: "3A. 1. Reihenhaus", sub: "180 m² · 4 SZ · RM 2.500", sky: "sky-house1", env: "scene3a", sfx: "expensive", sfxIcon: "😮", sfxLabel: "Zu teuer!" },
+        { title: "3B. 2. Reihenhaus", sub: "80 m² · 2 SZ · RM 900", sky: "sky-house2", env: "scene3b", sfx: "rest", sfxIcon: "🤒", sfxLabel: "Ruhe" },
+        { title: "3C. 3. Reihenhaus ★", sub: "120 m² · 3 SZ · RM 1.500", sky: "sky-house3", env: "scene3c", sfx: "perfect", sfxIcon: "✨", sfxLabel: "Perfekt!" },
+        { title: "4. Amirahs Möbelhaus", sub: "Möbel & Geräte · RM 4.500", sky: "sky-showroom", env: "scene4", sfx: "cash", sfxIcon: "💰", sfxLabel: "Kasse" },
+        { title: "Ende · Vielen Dank!", sub: "Willkommen zu Hause!", sky: "sky-twilight", env: "ende", sfx: "firework", sfxIcon: "🎆", sfxLabel: "Feuerwerk" }
       ];
 
       /* ===================================================================
@@ -1603,7 +1587,7 @@
       const zoomSlider = document.getElementById("zoomSlider");
       const zoomSliderVal = document.getElementById("zoomSliderVal");
 
-      const musicBtn = document.getElementById("musicBtn");
+      const ambienceBtn = document.getElementById("ambienceBtn");
       const fireworksBtn = document.getElementById("fireworksBtn");
       const mixerToggleBtn = document.getElementById("mixerToggleBtn");
       const mixerPopover = document.getElementById("mixerPopover");
@@ -1612,19 +1596,19 @@
       const propToast = document.getElementById("propToast");
 
       const masterSlider = document.getElementById("masterSlider");
-      const musicSlider = document.getElementById("musicSlider");
-      const ambienceSlider = document.getElementById("ambienceSlider");
+      const bedSlider = document.getElementById("bedSlider");
+      const detailSlider = document.getElementById("detailSlider");
       const sfxSlider = document.getElementById("sfxSlider");
       const speedSlider = document.getElementById("speedSlider");
       const masterVal = document.getElementById("masterVal");
-      const musicVal = document.getElementById("musicVal");
-      const ambienceVal = document.getElementById("ambienceVal");
+      const bedVal = document.getElementById("bedVal");
+      const detailVal = document.getElementById("detailVal");
       const sfxVal = document.getElementById("sfxVal");
       const speedVal = document.getElementById("speedVal");
 
-      const autoMoodToggle = document.getElementById("autoMoodToggle");
+      const autoEnvToggle = document.getElementById("autoEnvToggle");
       const autoSfxToggle = document.getElementById("autoSfxToggle");
-      const moodSelect = document.getElementById("moodSelect");
+      const envSelect = document.getElementById("envSelect");
       const uploadMp3Btn = document.getElementById("uploadMp3Btn");
       const mp3FileInput = document.getElementById("mp3FileInput");
 
@@ -1633,38 +1617,48 @@
       let toastTimer = null;
 
       /* ===================================================================
-         3. ADAPTIVE WEB AUDIO ENGINE (COMPRESSOR + MASTER/MUSIC/AMB/SFX)
+         3. PROCEDURAL ENVIRONMENT SOUNDSCAPE ENGINE (NO MUSIC)
          =================================================================== */
       let audioCtx = null;
       let compressor = null;
       let masterGain = null;
-      let musicGain = null;
-      let ambienceGain = null;
+      let bedGain = null;
+      let detailGain = null;
       let sfxGain = null;
+      let pinkNoiseBuffer = null;
 
       let masterVol = 1.15;
-      let musicVol = 0.85;
-      let ambienceVol = 0.75;
-      let sfxVol = 1.2;
-      let musicSpeed = 1.0;
+      let bedVol = 0.90;
+      let detailVol = 1.05;
+      let sfxVol = 1.20;
+      let activityRate = 1.0;
 
-      let musicPlaying = false;
-      let currentMood = "cover";
-      let musicTimer = null;
-      let ambienceTimer = null;
-      let stepIdx = 0;
+      let ambiencePlaying = false;
+      let userMutedAmbience = false;
+      let currentEnv = "cover";
+      let activeBedNodes = [];
+      let detailTimers = [];
       let customAudioEl = null;
 
-      const MOOD_PATTERNS = {
-        cover:   { bpm: 108, wave: "triangle", notes: [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 392.00] },
-        scene1:  { bpm: 132, wave: "sine",     notes: [392.00, 440.00, 493.88, 587.33, 493.88, 440.00, 392.00, 329.63] },
-        scene2:  { bpm: 116, wave: "triangle", notes: [329.63, 392.00, 440.00, 523.25, 493.88, 440.00, 392.00, 349.23] },
-        scene3a: { bpm: 104, wave: "triangle", notes: [261.63, 392.00, 392.00, 293.66, 440.00, 440.00, 329.63, 493.88] },
-        scene3b: { bpm: 84,  wave: "sine",     notes: [261.63, 293.66, 329.63, 293.66, 220.00, 261.63, 246.94, 196.00] },
-        scene3c: { bpm: 124, wave: "triangle", notes: [329.63, 392.00, 523.25, 659.25, 587.33, 523.25, 392.00, 440.00] },
-        scene4:  { bpm: 136, wave: "square",   notes: [349.23, 440.00, 523.25, 587.33, 523.25, 440.00, 392.00, 523.25] },
-        ende:    { bpm: 134, wave: "triangle", notes: [523.25, 659.25, 783.99, 1046.50, 783.99, 880.00, 987.77, 1046.50] }
-      };
+      function createPinkNoiseBuffer(ctx) {
+        const seconds = 4;
+        const len = ctx.sampleRate * seconds;
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const out = buf.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < len; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.06;
+          b6 = white * 0.115926;
+        }
+        return buf;
+      }
 
       function ensureAudio() {
         if (!audioCtx) {
@@ -1676,15 +1670,17 @@
           compressor.ratio.value = 6;
 
           masterGain = audioCtx.createGain();
-          musicGain = audioCtx.createGain();
-          ambienceGain = audioCtx.createGain();
+          bedGain = audioCtx.createGain();
+          detailGain = audioCtx.createGain();
           sfxGain = audioCtx.createGain();
 
-          musicGain.connect(compressor);
-          ambienceGain.connect(compressor);
+          bedGain.connect(compressor);
+          detailGain.connect(compressor);
           sfxGain.connect(compressor);
           compressor.connect(masterGain);
           masterGain.connect(audioCtx.destination);
+
+          pinkNoiseBuffer = createPinkNoiseBuffer(audioCtx);
           syncGains();
         }
         if (audioCtx.state === "suspended") {
@@ -1696,12 +1692,13 @@
       function syncGains() {
         if (!audioCtx) return;
         const now = audioCtx.currentTime;
-        masterGain.gain.setTargetAtTime(masterVol, now, 0.03);
-        musicGain.gain.setTargetAtTime(musicVol, now, 0.03);
-        ambienceGain.gain.setTargetAtTime(ambienceVol, now, 0.03);
-        sfxGain.gain.setTargetAtTime(sfxVol, now, 0.03);
+        masterGain.gain.setTargetAtTime(masterVol, now, 0.04);
+        bedGain.gain.setTargetAtTime(bedVol, now, 0.04);
+        detailGain.gain.setTargetAtTime(detailVol, now, 0.04);
+        sfxGain.gain.setTargetAtTime(sfxVol, now, 0.04);
       }
 
+      // Utility tones & filtered bursts
       function playTone(freq, dur, type, vol, delay, destNode) {
         const ctx = ensureAudio();
         if (!ctx) return;
@@ -1716,10 +1713,10 @@
         osc.connect(g);
         g.connect(destNode || sfxGain);
         osc.start(t);
-        osc.stop(t + dur + 0.02);
+        osc.stop(t + dur + 0.03);
       }
 
-      function playNoise(dur, vol, filterFreq, delay, destNode) {
+      function playNoise(dur, vol, filterFreq, delay, destNode, qVal = 1.2) {
         const ctx = ensureAudio();
         if (!ctx) return;
         const len = Math.max(1, Math.floor(ctx.sampleRate * dur));
@@ -1733,6 +1730,7 @@
         const flt = ctx.createBiquadFilter();
         flt.type = "bandpass";
         flt.frequency.value = filterFreq || 1200;
+        flt.Q.value = qVal;
         const g = ctx.createGain();
         const t = ctx.currentTime + (delay || 0);
         g.gain.setValueAtTime(vol, t);
@@ -1743,6 +1741,377 @@
         src.start(t);
       }
 
+      /* -------------------------------------------------------------------
+         REALISTIC NATURAL & SITUATIONAL DETAIL GENERATORS
+         ------------------------------------------------------------------- */
+
+      // 1. Natural Birdsong (3 varied outdoor species)
+      function playBirdChirp(soft = false, dest = detailGain) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const baseVol = soft ? 0.055 : 0.11;
+        const species = Math.floor(Math.random() * 3);
+
+        if (species === 0) {
+          // Cheerful 2-3 syllable songbird chirp
+          const notes = 2 + Math.floor(Math.random() * 2);
+          for (let i = 0; i < notes; i++) {
+            const t = now + i * (0.11 + Math.random() * 0.04);
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = "sine";
+            const startF = 2400 + Math.random() * 900;
+            osc.frequency.setValueAtTime(startF, t);
+            osc.frequency.exponentialRampToValueAtTime(startF * 1.42, t + 0.045);
+            osc.frequency.exponentialRampToValueAtTime(startF * 0.92, t + 0.095);
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.exponentialRampToValueAtTime(baseVol, t + 0.015);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.10);
+            osc.connect(g);
+            g.connect(dest);
+            osc.start(t);
+            osc.stop(t + 0.12);
+          }
+        } else if (species === 1) {
+          // Soft melodic garden whistle
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = "sine";
+          const f1 = 2100 + Math.random() * 700;
+          osc.frequency.setValueAtTime(f1, now);
+          osc.frequency.exponentialRampToValueAtTime(f1 * 1.35, now + 0.14);
+          osc.frequency.exponentialRampToValueAtTime(f1 * 1.15, now + 0.24);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.exponentialRampToValueAtTime(baseVol * 0.9, now + 0.04);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
+          osc.connect(g);
+          g.connect(dest);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else {
+          // Rapid tropical warble trill
+          const osc = ctx.createOscillator();
+          const lfo = ctx.createOscillator();
+          const lfoG = ctx.createGain();
+          const g = ctx.createGain();
+          osc.type = "sine";
+          const baseF = 3000 + Math.random() * 800;
+          osc.frequency.setValueAtTime(baseF, now);
+          osc.frequency.linearRampToValueAtTime(baseF - 600, now + 0.26);
+          lfo.frequency.value = 34 + Math.random() * 14;
+          lfoG.gain.value = 260;
+          lfo.connect(lfoG);
+          lfoG.connect(osc.frequency);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.exponentialRampToValueAtTime(baseVol * 0.75, now + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.27);
+          osc.connect(g);
+          g.connect(dest);
+          osc.start(now);
+          lfo.start(now);
+          osc.stop(now + 0.29);
+          lfo.stop(now + 0.29);
+        }
+      }
+
+      // 2. Distant Passing Car Whoosh (City / Berlin-MY)
+      function playCarWhoosh() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const src = ctx.createBufferSource();
+        src.buffer = pinkNoiseBuffer;
+        src.loop = true;
+        const flt = ctx.createBiquadFilter();
+        flt.type = "bandpass";
+        flt.Q.value = 1.6;
+        flt.frequency.setValueAtTime(140, now);
+        flt.frequency.exponentialRampToValueAtTime(520, now + 1.0);
+        flt.frequency.exponentialRampToValueAtTime(130, now + 2.2);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.18, now + 0.95);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 2.3);
+        src.connect(flt);
+        flt.connect(g);
+        g.connect(detailGain);
+        src.start(now);
+        src.stop(now + 2.4);
+      }
+
+      // 3. Office Typing Burst & Paper Shuffle (Martina's Office)
+      function playOfficeDetail() {
+        const r = Math.random();
+        if (r < 0.65) {
+          // Soft keyboard typing burst
+          const keys = 4 + Math.floor(Math.random() * 6);
+          for (let i = 0; i < keys; i++) {
+            playNoise(0.025, 0.09, 2600 + Math.random() * 900, i * (0.075 + Math.random() * 0.05), detailGain, 2.2);
+          }
+        } else {
+          // Paper / folder rustle
+          playNoise(0.24, 0.11, 1800, 0, detailGain, 1.0);
+        }
+      }
+
+      // 4. Café Cup Clink & Neighborhood Chime (Scene 3C)
+      function playCafeClink() {
+        const base = 2400 + Math.random() * 600;
+        playTone(base, 0.08, "sine", 0.055, 0, detailGain);
+        playTone(base * 1.48, 0.06, "sine", 0.04, 0.02, detailGain);
+      }
+
+      // 5. Shopping Store Details (Scanner Beep, Store Chime, Crowd Swell, Cart)
+      function playShoppingDetail() {
+        const r = Math.random();
+        if (r < 0.35) {
+          // Checkout barcode scanner beep
+          playTone(2350, 0.085, "sine", 0.075, 0, detailGain);
+          if (Math.random() > 0.5) playTone(2350, 0.085, "sine", 0.065, 0.15, detailGain);
+        } else if (r < 0.65) {
+          // Soft voice/chatter swell (people talking nearby)
+          const ctx = ensureAudio();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const src = ctx.createBufferSource();
+          src.buffer = pinkNoiseBuffer;
+          const flt = ctx.createBiquadFilter();
+          flt.type = "bandpass";
+          flt.Q.value = 3.8;
+          flt.frequency.setValueAtTime(520 + Math.random() * 450, now);
+          flt.frequency.linearRampToValueAtTime(380 + Math.random() * 520, now + 0.6);
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(0.18, now + 0.15);
+          g.gain.linearRampToValueAtTime(0.11, now + 0.35);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.72);
+          src.connect(flt);
+          flt.connect(g);
+          g.connect(detailGain);
+          src.start(now);
+          src.stop(now + 0.75);
+        } else if (r < 0.85) {
+          // Gentle furniture showroom PA ding-dong
+          playTone(659.25, 0.25, "sine", 0.055, 0, detailGain);
+          playTone(523.25, 0.35, "sine", 0.055, 0.22, detailGain);
+        } else {
+          // Soft footsteps / trolley click
+          playNoise(0.04, 0.08, 900, 0, detailGain, 1.5);
+          playNoise(0.04, 0.07, 850, 0.28, detailGain, 1.5);
+        }
+      }
+
+      // 6. Tropical Evening Crickets (Ende)
+      function playNightCricket() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const bursts = 2 + Math.floor(Math.random() * 2);
+        for (let i = 0; i < bursts; i++) {
+          const t = now + i * 0.22;
+          const osc = ctx.createOscillator();
+          const mod = ctx.createOscillator();
+          const modG = ctx.createGain();
+          const g = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = 4100 + Math.random() * 350;
+          mod.frequency.value = 42;
+          modG.gain.value = 0.04;
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.linearRampToValueAtTime(0.045, t + 0.02);
+          g.gain.linearRampToValueAtTime(0.0001, t + 0.16);
+          mod.connect(modG);
+          modG.connect(g.gain);
+          osc.connect(g);
+          g.connect(detailGain);
+          osc.start(t);
+          mod.start(t);
+          osc.stop(t + 0.18);
+          mod.stop(t + 0.18);
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         CONTINUOUS BACKGROUND BEDS (WIND, CITY, OFFICE, SHOPPING CROWD)
+         ------------------------------------------------------------------- */
+      function addModulatedNoiseBed(centerFreq, qVal, baseVol, lfoRate, freqSwing, volSwing) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const src = ctx.createBufferSource();
+        src.buffer = pinkNoiseBuffer;
+        src.loop = true;
+
+        const flt = ctx.createBiquadFilter();
+        flt.type = "bandpass";
+        flt.frequency.value = centerFreq;
+        flt.Q.value = qVal;
+
+        const g = ctx.createGain();
+        g.gain.value = baseVol;
+
+        const lfo = ctx.createOscillator();
+        lfo.type = "sine";
+        lfo.frequency.value = lfoRate;
+
+        if (freqSwing > 0) {
+          const lfoF = ctx.createGain();
+          lfoF.gain.value = freqSwing;
+          lfo.connect(lfoF);
+          lfoF.connect(flt.frequency);
+        }
+        if (volSwing > 0) {
+          const lfoV = ctx.createGain();
+          lfoV.gain.value = volSwing;
+          lfo.connect(lfoV);
+          lfoV.connect(g.gain);
+        }
+
+        src.connect(flt);
+        flt.connect(g);
+        g.connect(bedGain);
+
+        src.start();
+        lfo.start();
+        activeBedNodes.push(src, lfo, flt, g);
+      }
+
+      function stopAmbienceEngine() {
+        detailTimers.forEach((id) => clearInterval(id));
+        detailTimers = [];
+        activeBedNodes.forEach((node) => {
+          try { if (typeof node.stop === "function") node.stop(); } catch (_) {}
+          try { node.disconnect(); } catch (_) {}
+        });
+        activeBedNodes = [];
+      }
+
+      function startAmbienceEngine() {
+        stopAmbienceEngine();
+        if (!ambiencePlaying || customAudioEl) return;
+        ensureAudio();
+
+        const intervalScale = (ms) => Math.max(450, Math.round(ms / activityRate));
+
+        switch (currentEnv) {
+          case "cover":
+            // Warm gentle breeze + occasional welcoming distant birds
+            addModulatedNoiseBed(360, 0.9, 0.20, 0.14, 120, 0.05);
+            playBirdChirp(true);
+            detailTimers.push(setInterval(() => {
+              if (Math.random() < 0.72) playBirdChirp(true);
+            }, intervalScale(2600)));
+            break;
+
+          case "scene1":
+            // Urban Berlin/KL city hum + passing traffic + subtle outdoor air
+            addModulatedNoiseBed(170, 0.7, 0.34, 0.12, 45, 0.06);
+            addModulatedNoiseBed(620, 0.8, 0.10, 0.22, 90, 0.03);
+            detailTimers.push(setInterval(() => {
+              if (Math.random() < 0.65) playCarWhoosh();
+              else playBirdChirp(true);
+            }, intervalScale(3400)));
+            break;
+
+          case "scene2":
+            // Quiet real estate office room tone + steady wall clock + typing & paper
+            addModulatedNoiseBed(210, 0.6, 0.18, 0.09, 25, 0.02);
+            let tickToggle = false;
+            detailTimers.push(setInterval(() => {
+              tickToggle = !tickToggle;
+              playTone(tickToggle ? 1150 : 920, 0.025, "triangle", 0.075, 0, detailGain);
+            }, Math.max(550, Math.round(1000 / Math.min(1.3, activityRate)))));
+            detailTimers.push(setInterval(() => {
+              if (Math.random() < 0.75) playOfficeDetail();
+            }, intervalScale(2900)));
+            break;
+
+          case "scene3a":
+            // Sunny big house outdoors: lively garden birdsong + breezy leaves
+            addModulatedNoiseBed(420, 1.0, 0.26, 0.18, 160, 0.07);
+            addModulatedNoiseBed(1100, 1.4, 0.08, 0.24, 240, 0.03);
+            playBirdChirp(false);
+            detailTimers.push(setInterval(() => {
+              if (Math.random() < 0.85) playBirdChirp(false);
+            }, intervalScale(1700)));
+            break;
+
+          case "scene3b":
+            // Quiet, calm overcast neighborhood for Elka resting: soft wind + sparse distant birds
+            addModulatedNoiseBed(310, 1.1, 0.25, 0.11, 90, 0.06);
+            detailTimers.push(setInterval(() => {
+              if (Math.random() < 0.55) playBirdChirp(true);
+            }, intervalScale(3600)));
+            break;
+
+          case "scene3c":
+            // Cozy neighborhood near Supermarkt & Café: cheerful birds + breeze + cup clinks & light chatter
+            addModulatedNoiseBed(400, 1.0, 0.22, 0.16, 130, 0.05);
+            addModulatedNoiseBed(680, 2.2, 0.10, 0.45, 110, 0.04); // soft distant café murmur
+            playBirdChirp(false);
+            detailTimers.push(setInterval(() => {
+              const r = Math.random();
+              if (r < 0.65) playBirdChirp(false);
+              else playCafeClink();
+            }, intervalScale(1900)));
+            break;
+
+          case "scene4":
+            // Amirah's Furniture Store: realistic multi-band shopping crowd chatter + beeps & chimes
+            addModulatedNoiseBed(340, 2.4, 0.34, 0.55, 80, 0.09);  // Warm low voices
+            addModulatedNoiseBed(780, 2.8, 0.26, 0.85, 160, 0.09); // Mid conversational chatter
+            addModulatedNoiseBed(1550, 2.2, 0.12, 1.15, 220, 0.05); // Crisp indoor mall air/rustle
+            playShoppingDetail();
+            detailTimers.push(setInterval(() => {
+              if (Math.random() < 0.82) playShoppingDetail();
+            }, intervalScale(2100)));
+            break;
+
+          case "ende":
+            // Festive Malaysian evening: tropical night crickets + warm celebration crowd chatter
+            addModulatedNoiseBed(440, 2.0, 0.24, 0.65, 95, 0.06);
+            addModulatedNoiseBed(920, 2.4, 0.16, 0.95, 140, 0.05);
+            playNightCricket();
+            detailTimers.push(setInterval(() => {
+              if (Math.random() < 0.78) playNightCricket();
+            }, intervalScale(2000)));
+            break;
+        }
+      }
+
+      function toggleAmbience() {
+        ensureAudio();
+        ambiencePlaying = !ambiencePlaying;
+        userMutedAmbience = !ambiencePlaying;
+        ambienceBtn.classList.toggle("is-on", ambiencePlaying);
+
+        if (customAudioEl) {
+          if (ambiencePlaying) {
+            customAudioEl.play().catch(() => {});
+          } else {
+            customAudioEl.pause();
+          }
+          return;
+        }
+
+        if (ambiencePlaying) {
+          startAmbienceEngine();
+        } else {
+          stopAmbienceEngine();
+        }
+      }
+
+      function autoStartAmbienceIfAllowed() {
+        if (!ambiencePlaying && !userMutedAmbience && autoEnvToggle.checked) {
+          ambiencePlaying = true;
+          ambienceBtn.classList.add("is-on");
+          startAmbienceEngine();
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         MANUAL & SCENE-ENTRY SOUND EFFECTS
+         ------------------------------------------------------------------- */
       function playSFX(kind) {
         ensureAudio();
         switch (kind) {
@@ -1759,6 +2128,10 @@
           case "doorbell":
             playTone(659.25, 0.32, "sine", 0.26, 0, sfxGain);
             playTone(523.25, 0.45, "sine", 0.26, 0.26, sfxGain);
+            break;
+          case "bird":
+            playBirdChirp(false, sfxGain);
+            setTimeout(() => playBirdChirp(false, sfxGain), 280);
             break;
           case "expensive":
             playTone(466.16, 0.22, "sawtooth", 0.12, 0, sfxGain);
@@ -1788,62 +2161,6 @@
               playNoise(0.14, 0.16, 1800 + i * 160, i * 0.08, sfxGain);
             }
             break;
-        }
-      }
-
-      function stopMusicLoops() {
-        if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
-        if (ambienceTimer) { clearInterval(ambienceTimer); ambienceTimer = null; }
-      }
-
-      function startMusicLoops() {
-        stopMusicLoops();
-        if (!musicPlaying || customAudioEl) return;
-        const cfg = MOOD_PATTERNS[currentMood] || MOOD_PATTERNS.cover;
-        const stepMs = Math.max(130, Math.round((60000 / (cfg.bpm * musicSpeed)) / 2));
-
-        musicTimer = setInterval(() => {
-          if (!musicPlaying) return;
-          const note = cfg.notes[stepIdx % cfg.notes.length];
-          const vol = cfg.wave === "square" ? 0.055 : 0.11;
-          playTone(note, stepMs / 1000 * 1.15, cfg.wave, vol, 0, musicGain);
-          if (stepIdx % 2 === 0) {
-            playTone(note / 2, stepMs / 1000 * 1.4, "sine", 0.09, 0, musicGain);
-          }
-          stepIdx++;
-        }, stepMs);
-
-        // Situation-specific Ambience Layer
-        ambienceTimer = setInterval(() => {
-          if (!musicPlaying) return;
-          if (currentMood === "scene2") {
-            playTone(1200, 0.03, "triangle", 0.06, 0, ambienceGain);
-          } else if (currentMood === "scene3c") {
-            playTone(1760, 0.07, "sine", 0.05, 0, ambienceGain);
-            playTone(2093, 0.09, "sine", 0.05, 0.09, ambienceGain);
-          } else if (currentMood === "scene1") {
-            playTone(440, 0.06, "sine", 0.04, 0, ambienceGain);
-          }
-        }, currentMood === "scene2" ? 1000 : 2800);
-      }
-
-      function toggleMusic() {
-        ensureAudio();
-        musicPlaying = !musicPlaying;
-        musicBtn.classList.toggle("is-on", musicPlaying);
-        if (customAudioEl) {
-          if (musicPlaying) {
-            customAudioEl.playbackRate = musicSpeed;
-            customAudioEl.play().catch(() => {});
-          } else {
-            customAudioEl.pause();
-          }
-          return;
-        }
-        if (musicPlaying) {
-          startMusicLoops();
-        } else {
-          stopMusicLoops();
         }
       }
 
@@ -1950,10 +2267,11 @@
           setTimeout(() => playSFX(info.sfx), 240);
         }
 
-        if (autoMoodToggle.checked) {
-          currentMood = info.mood;
-          moodSelect.value = currentMood;
-          if (musicPlaying) startMusicLoops();
+        if (autoEnvToggle.checked) {
+          currentEnv = info.env;
+          envSelect.value = currentEnv;
+          autoStartAmbienceIfAllowed();
+          if (ambiencePlaying) startAmbienceEngine();
         }
 
         if (fwAutoTimer) { clearInterval(fwAutoTimer); fwAutoTimer = null; }
@@ -1983,7 +2301,7 @@
       zoomReadout.addEventListener("click", () => applyZoom(1.15));
       zoomSlider.addEventListener("input", () => applyZoom(zoomSlider.value));
 
-      musicBtn.addEventListener("click", toggleMusic);
+      ambienceBtn.addEventListener("click", toggleAmbience);
       fireworksBtn.addEventListener("click", () => {
         launchFirework();
         setTimeout(() => launchFirework(null, null, false), 220);
@@ -2012,15 +2330,15 @@
         masterVal.textContent = `${Math.round(masterVol * 100)}%`;
         syncGains();
       });
-      musicSlider.addEventListener("input", () => {
-        musicVol = Number(musicSlider.value);
-        musicVal.textContent = `${Math.round(musicVol * 100)}%`;
-        if (customAudioEl) customAudioEl.volume = Math.min(1, musicVol);
+      bedSlider.addEventListener("input", () => {
+        bedVol = Number(bedSlider.value);
+        bedVal.textContent = `${Math.round(bedVol * 100)}%`;
+        if (customAudioEl) customAudioEl.volume = Math.min(1, bedVol);
         syncGains();
       });
-      ambienceSlider.addEventListener("input", () => {
-        ambienceVol = Number(ambienceSlider.value);
-        ambienceVal.textContent = `${Math.round(ambienceVol * 100)}%`;
+      detailSlider.addEventListener("input", () => {
+        detailVol = Number(detailSlider.value);
+        detailVal.textContent = `${Math.round(detailVol * 100)}%`;
         syncGains();
       });
       sfxSlider.addEventListener("input", () => {
@@ -2029,31 +2347,35 @@
         syncGains();
       });
       speedSlider.addEventListener("input", () => {
-        musicSpeed = Number(speedSlider.value);
-        speedVal.textContent = `${musicSpeed.toFixed(2)}x`;
-        if (customAudioEl) customAudioEl.playbackRate = musicSpeed;
-        if (musicPlaying) startMusicLoops();
+        activityRate = Number(speedSlider.value);
+        speedVal.textContent = `${activityRate.toFixed(1)}x`;
+        if (ambiencePlaying) startAmbienceEngine();
       });
 
-      moodSelect.addEventListener("change", () => {
-        currentMood = moodSelect.value;
-        if (musicPlaying) startMusicLoops();
+      envSelect.addEventListener("change", () => {
+        currentEnv = envSelect.value;
+        if (!ambiencePlaying) {
+          ambiencePlaying = true;
+          userMutedAmbience = false;
+          ambienceBtn.classList.add("is-on");
+        }
+        startAmbienceEngine();
       });
 
       uploadMp3Btn.addEventListener("click", () => mp3FileInput.click());
       mp3FileInput.addEventListener("change", (e) => {
         const file = e.target.files?.[0];
         if (!file) return;
-        stopMusicLoops();
+        stopAmbienceEngine();
         if (customAudioEl) customAudioEl.pause();
         customAudioEl = new Audio(URL.createObjectURL(file));
         customAudioEl.loop = true;
-        customAudioEl.volume = Math.min(1, musicVol);
-        customAudioEl.playbackRate = musicSpeed;
-        musicPlaying = true;
-        musicBtn.classList.add("is-on");
+        customAudioEl.volume = Math.min(1, bedVol);
+        ambiencePlaying = true;
+        userMutedAmbience = false;
+        ambienceBtn.classList.add("is-on");
         customAudioEl.play().catch(() => {});
-        showToast(`🎵 Loaded: ${file.name}`);
+        showToast(`🔊 Loaded: ${file.name}`);
       });
 
       document.querySelectorAll(".sfx-pad").forEach((pad) => {
@@ -2103,7 +2425,7 @@
           e.preventDefault();
           applyZoom(sceneZoom - 0.05);
         } else if (e.key.toLowerCase() === "m") {
-          toggleMusic();
+          toggleAmbience();
         } else if (e.key.toLowerCase() === "f") {
           fullscreenBtn.click();
         }
