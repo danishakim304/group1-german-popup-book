@@ -3,1116 +3,2171 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Group 1 – A New Home in Malaysia | 3D Pop-Up Storybook</title>
+  <title>Group 1 – A New Home in Malaysia | 3D Paper-Cut Pop-Up Book</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Nunito:wght@400;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* =====================================================================
+       RESET & DESIGN TOKENS
+       ===================================================================== */
+    :root {
+      --bar-h: 50px;
+      --bar-bg-top: #3d1421;
+      --bar-bg-bot: #230a12;
+      --bar-border: rgba(245, 197, 66, 0.35);
+      --gold: #f5c542;
+      --gold-deep: #c9921a;
+      --cream: #fff9ec;
+      --pill-bg: rgba(255, 255, 255, 0.08);
+      --pill-hover: rgba(255, 255, 255, 0.18);
+      --text-light: #fff6e8;
+      --scene-zoom: 1.15;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Nunito', sans-serif;
+      background: #1b0c12;
+      color: var(--text-light);
+      user-select: none;
+    }
+
+    /* =====================================================================
+       SLIM 50PX TOP PRESENTATION BAR
+       ===================================================================== */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--bar-h);
+      background: linear-gradient(180deg, var(--bar-bg-top) 0%, var(--bar-bg-bot) 100%);
+      border-bottom: 2px solid var(--bar-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      gap: 8px;
+      z-index: 200;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .bar-left, .bar-center, .bar-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .bar-left {
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .nav-btn {
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--pill-bg);
+      color: var(--text-light);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 0 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.14s ease, background 0.16s ease, box-shadow 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: var(--pill-hover);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .nav-btn.primary {
+      background: linear-gradient(180deg, #ffd866 0%, #e5a920 100%);
+      color: #2b0f18;
+      border-color: #fff0b3;
+      box-shadow: 0 3px 12px rgba(245, 197, 66, 0.35);
+    }
+
+    .nav-btn.is-on {
+      background: linear-gradient(180deg, #f5c542 0%, #d49818 100%);
+      color: #2b0f18;
+      border-color: #fff1b8;
+    }
+
+    .nav-btn.context-sfx {
+      background: rgba(245, 197, 66, 0.18);
+      border-color: rgba(245, 197, 66, 0.55);
+      color: #ffe89e;
+    }
+
+    .place-title-box {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+      padding: 0 6px;
+      min-width: 0;
+    }
+
+    .place-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffe89e;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 190px;
+    }
+
+    .place-sub {
+      font-size: 10.5px;
+      color: rgba(255, 246, 232, 0.72);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 190px;
+    }
+
+    .scene-pill {
+      min-width: 30px;
+      height: 30px;
+      padding: 0 7px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--pill-bg);
+      color: var(--text-light);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .scene-pill:hover {
+      background: var(--pill-hover);
+      transform: translateY(-1px);
+    }
+
+    .scene-pill.is-active {
+      background: var(--cream);
+      color: #2b0f18;
+      border-color: #fff;
+      box-shadow: 0 3px 12px rgba(255, 249, 236, 0.4);
+      transform: scale(1.06);
+    }
+
+    /* Live Scene Zoom Controls */
+    .zoom-group {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(245, 197, 66, 0.35);
+      border-radius: 9px;
+      height: 34px;
+      padding: 0 3px;
+      gap: 2px;
+    }
+
+    .zoom-btn {
+      width: 25px;
+      height: 26px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: #ffe58f;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.14s ease;
+    }
+
+    .zoom-btn:hover {
+      background: rgba(245, 197, 66, 0.24);
+    }
+
+    .zoom-readout {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #fff6e8;
+      padding: 0 4px;
+      cursor: pointer;
+      min-width: 40px;
+      text-align: center;
+    }
+
+    /* Progress Track */
+    .progress-track {
+      position: fixed;
+      top: var(--bar-h);
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 199;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 12.5%;
+      background: linear-gradient(90deg, #f5c542, #ff8a5b);
+      transition: width 0.35s ease;
+    }
+
+    /* =====================================================================
+       SOUND MIXER POPOVER
+       ===================================================================== */
+    .mixer-popover {
+      position: fixed;
+      top: 58px;
+      right: 12px;
+      width: min(94vw, 390px);
+      max-height: calc(100vh - 72px);
+      overflow-y: auto;
+      background: linear-gradient(180deg, #2f101a 0%, #1d0910 100%);
+      border: 2px solid rgba(245, 197, 66, 0.45);
+      border-radius: 16px;
+      padding: 14px 16px;
+      z-index: 250;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mixer-popover.is-open {
+      display: flex;
+      animation: popIn 0.18s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .mixer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 8px;
+    }
+
+    .mixer-header h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 16px;
+      color: #ffe89e;
+    }
+
+    .mixer-close {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .mixer-section {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .mixer-section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #f5c542;
+      font-weight: 800;
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: 88px 1fr 46px;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .mixer-slider {
+      width: 100%;
+      accent-color: #f5c542;
+      cursor: pointer;
+    }
+
+    .slider-val {
+      text-align: right;
+      color: #ffe89e;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toggle-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: #f5c542;
+      cursor: pointer;
+    }
+
+    .mood-select-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .mood-select {
+      flex: 1;
+      background: #3c1623;
+      color: #fff6e8;
+      border: 1px solid rgba(245, 197, 66, 0.4);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+
+    .sfx-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .sfx-pad {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(245, 197, 66, 0.25);
+      color: #fff6e8;
+      border-radius: 9px;
+      padding: 7px 4px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .sfx-pad:hover {
+      background: rgba(245, 197, 66, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .sfx-pad:active {
+      transform: scale(0.95);
+    }
+
+    /* =====================================================================
+       FULL-SCREEN 3D STAGE VIEWPORT
+       ===================================================================== */
+    .stage-viewport {
+      position: fixed;
+      top: var(--bar-h);
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100vw;
+      height: calc(100vh - var(--bar-h));
+      background: radial-gradient(circle at 50% 25%, #b9e4fa 0%, #4ea3d8 65%, #1d4368 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      perspective: 1700px;
+      transition: background 0.75s ease;
+    }
+
+    .stage-viewport.sky-cover {
+      background: radial-gradient(circle at 50% 35%, #5c2a1a 0%, #2c1009 70%, #150704 100%);
+    }
+    .stage-viewport.sky-berlin-my {
+      background: linear-gradient(90deg, #6ba6d6 0%, #98c7e8 48%, #f9cf85 52%, #f4a450 100%);
+    }
+    .stage-viewport.sky-office {
+      background: radial-gradient(circle at 50% 20%, #fff4db 0%, #e7cfa3 68%, #b9935a 100%);
+    }
+    .stage-viewport.sky-house1 {
+      background: radial-gradient(circle at 50% 20%, #c8ebff 0%, #64b5e5 65%, #2a6394 100%);
+    }
+    .stage-viewport.sky-house2 {
+      background: radial-gradient(circle at 50% 20%, #e4eff7 0%, #99bdd6 68%, #4d708c 100%);
+    }
+    .stage-viewport.sky-house3 {
+      background: radial-gradient(circle at 50% 22%, #fff3c7 0%, #8cd6f5 55%, #3789c2 100%);
+    }
+    .stage-viewport.sky-showroom {
+      background: radial-gradient(circle at 50% 22%, #fff2d9 0%, #f0c994 65%, #b57b45 100%);
+    }
+    .stage-viewport.sky-twilight {
+      background: radial-gradient(circle at 50% 18%, #352459 0%, #1b1236 60%, #0d081c 100%);
+    }
+
+    /* Fireworks Canvas Overlay */
+    #fireworksCanvas {
+      position: fixed;
+      top: var(--bar-h);
+      left: 0;
+      width: 100vw;
+      height: calc(100vh - var(--bar-h));
+      pointer-events: none;
+      z-index: 140;
+    }
+
+    /* =====================================================================
+       3D POP-UP BOOK RIG & SCENES
+       ===================================================================== */
+    .book-rig {
+      position: relative;
+      width: 100vw;
+      height: calc(100vh - var(--bar-h));
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .popup-scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transform-origin: center bottom;
+      transform: rotateX(48deg) scale(0.92);
+      transition: opacity 0.45s ease, transform 0.65s cubic-bezier(0.2, 0.9, 0.25, 1);
+    }
+
+    .popup-scene.is-active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: rotateX(0deg) scale(1);
+    }
+
+    .scene-canvas {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transform-origin: center bottom;
+      transform: scale(var(--scene-zoom, 1.15));
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .scene-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Paper-cut SVG Animations */
+    .float-slow {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .signal-dash {
+      stroke-dasharray: 14 10;
+      animation: dashMove 1.1s linear infinite;
+    }
+    @keyframes dashMove {
+      to { stroke-dashoffset: -48; }
+    }
+
+    .pulse-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 1.6s ease-in-out infinite;
+    }
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    /* Clickable Furniture Items in Scene 4 */
+    .furn-item {
+      cursor: pointer;
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      transition: transform 0.18s cubic-bezier(0.2, 1.3, 0.4, 1);
+    }
+    .furn-item:hover {
+      transform: translateY(-6px) scale(1.04);
+    }
+    .furn-item.is-bouncing {
+      animation: furnBounce 0.45s cubic-bezier(0.2, 1.5, 0.4, 1);
+    }
+    @keyframes furnBounce {
+      0% { transform: scale(1); }
+      40% { transform: translateY(-16px) scale(1.09); }
+      100% { transform: scale(1); }
+    }
+
+    /* =====================================================================
+       PAGE 0: EMBOSSED LEATHER & GOLD-FOIL 3D POP-UP COVER
+       ===================================================================== */
+    .cover-stage {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .cover-book {
+      position: relative;
+      width: min(92vw, 720px);
+      height: min(88vh, 690px);
+      background:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.018) 0px,
+          rgba(255, 255, 255, 0.018) 2px,
+          transparent 2px,
+          transparent 6px
+        ),
+        linear-gradient(145deg, #622d19 0%, #3e190c 58%, #260d06 100%);
+      border-radius: 14px 26px 26px 14px;
+      box-shadow:
+        -18px 0 0 #240c05,
+        14px 16px 0 #f6eedb,
+        19px 21px 0 #decfae,
+        0 32px 65px rgba(0, 0, 0, 0.62);
+      padding: 20px 26px 20px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cover-spine-ridges {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 28px;
+      background: linear-gradient(90deg, #1f0a04 0%, #4b2010 55%, #2a1007 100%);
+      border-radius: 14px 0 0 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      padding: 36px 0;
+    }
+
+    .cover-spine-ridges span {
+      height: 10px;
+      background: linear-gradient(180deg, #f5c542 0%, #9c6c12 100%);
+      opacity: 0.72;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .cover-gold-frame {
+      flex: 1;
+      border: 2.5px solid rgba(245, 197, 66, 0.75);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      position: relative;
+      background: radial-gradient(circle at 50% 42%, rgba(245, 197, 66, 0.08) 0%, transparent 72%);
+    }
+
+    .cover-kicker {
+      font-family: 'Nunito', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      color: #f5c542;
+      text-transform: uppercase;
+    }
+
+    .cover-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(24px, 3.6vw, 40px);
+      font-weight: 800;
+      line-height: 1.08;
+      background: linear-gradient(180deg, #fff5cc 0%, #f5c542 60%, #c88d19 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+    }
+
+    .cover-sub {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(14px, 1.7vw, 18px);
+      color: #fae3b0;
+      font-weight: 500;
+    }
+
+    .cover-emblem-box {
+      width: 100%;
+      max-width: 490px;
+      height: clamp(165px, 28vh, 240px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cover-members {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 12px;
+      width: 100%;
+      max-width: 560px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #ffefd1;
+    }
+
+    .cover-members span {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(245, 197, 66, 0.28);
+      border-radius: 999px;
+      padding: 4px 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cover-lecturer {
+      font-size: 12px;
+      font-weight: 800;
+      color: #f5c542;
+      letter-spacing: 0.4px;
+    }
+
+    .open-book-btn {
+      background: linear-gradient(180deg, #ffe07d 0%, #e09f1c 100%);
+      color: #2c1007;
+      border: 2px solid #fff4c7;
+      border-radius: 999px;
+      padding: 11px 30px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(245, 197, 66, 0.42);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .open-book-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 28px rgba(245, 197, 66, 0.55);
+    }
+
+    /* Floating Prop Toast & Keyboard Hint */
+    .prop-toast {
+      position: fixed;
+      bottom: 42px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(35, 10, 18, 0.94);
+      border: 2px solid #f5c542;
+      color: #fff8e7;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 180;
+      white-space: nowrap;
+    }
+
+    .prop-toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .stage-hint {
+      position: fixed;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(20, 8, 13, 0.65);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(255, 246, 232, 0.85);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      z-index: 150;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* Responsive tweaks for smaller screens */
+    @media (max-width: 1060px) {
+      .place-title-box, .stage-hint {
+        display: none;
+      }
+    }
+    @media (max-width: 780px) {
+      .nav-btn .lbl {
+        display: none;
+      }
+      .cover-members {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-  <!-- Ambient warm desk & presentation shell -->
-  <div class="app-shell" id="appShell">
-    <!-- TOP PRESENTATION TOOLBAR -->
-    <header class="top-bar" aria-label="Storybook Controls">
-      <div class="brand-badge">
-        <span class="brand-crest" aria-hidden="true">DE</span>
-        <div class="brand-text">
-          <strong>GROUP 1</strong>
-          <span>German Role-Play · Pop-Up Book</span>
-        </div>
+  <!-- =================================================================== -->
+  <!-- TOP PRESENTATION BAR (50px)                                         -->
+  <!-- =================================================================== -->
+  <header class="top-bar" aria-label="Presentation Controls">
+    <div class="bar-left">
+      <button class="nav-btn" id="prevBtn" type="button" title="Previous Page (←)">◀</button>
+      <button class="nav-btn primary" id="nextBtn" type="button" title="Next Page (→)">
+        <span class="lbl">Weiter</span> ▶
+      </button>
+      <div class="place-title-box">
+        <span class="place-title" id="placeTitle">Cover · A New Home</span>
+        <span class="place-sub" id="placeSub">UiTM TGC451 · Group 1</span>
+      </div>
+    </div>
+
+    <nav class="bar-center" aria-label="Scene Pages">
+      <button class="scene-pill is-active" data-goto="0" type="button">Cover</button>
+      <button class="scene-pill" data-goto="1" type="button">1</button>
+      <button class="scene-pill" data-goto="2" type="button">2</button>
+      <button class="scene-pill" data-goto="3" type="button">3A</button>
+      <button class="scene-pill" data-goto="4" type="button">3B</button>
+      <button class="scene-pill" data-goto="5" type="button">3C</button>
+      <button class="scene-pill" data-goto="6" type="button">4</button>
+      <button class="scene-pill" data-goto="7" type="button">Ende</button>
+    </nav>
+
+    <div class="bar-right">
+      <button class="nav-btn context-sfx" id="contextSfxBtn" type="button" title="Play Situation Sound">
+        ✨ <span class="lbl" id="contextSfxLabel">Buch</span>
+      </button>
+
+      <div class="zoom-group" title="Zoom (+ / -)">
+        <button class="zoom-btn" id="zoomOutBtn" type="button" aria-label="Zoom Out">−</button>
+        <span class="zoom-readout" id="zoomReadout" title="Reset Zoom (115%)">115%</span>
+        <button class="zoom-btn" id="zoomInBtn" type="button" aria-label="Zoom In">+</button>
       </div>
 
-      <!-- Scene Navigation Menu -->
-      <nav class="scene-menu" aria-label="Scene Navigation">
-        <button class="scene-tab is-active" data-goto="0" type="button">Cover</button>
-        <button class="scene-tab" data-goto="1" type="button">1. Telefonat</button>
-        <button class="scene-tab" data-goto="2" type="button">2. Termin</button>
-        <button class="scene-tab" data-goto="3" type="button">3. Häuser</button>
-        <button class="scene-tab" data-goto="4" type="button">4. Möbel</button>
-        <button class="scene-tab" data-goto="5" type="button">Vielen Dank</button>
-      </nav>
-
-      <!-- Functional Media & Display Controls -->
-      <div class="media-controls">
-        <button class="tool-btn" id="narrationBtn" type="button" title="Play or Pause German Narration">
-          <span class="btn-icon" aria-hidden="true">🔊</span>
-          <span class="btn-label">Narration</span>
-        </button>
-        <button class="tool-btn is-on" id="translateBtn" type="button" title="Toggle English Translations">
-          <span class="btn-icon" aria-hidden="true">EN</span>
-          <span class="btn-label">Subtitles</span>
-        </button>
-        <button class="tool-btn" id="musicBtn" type="button" title="Toggle Background Music (M)">
-          <span class="btn-icon" aria-hidden="true">🎵</span>
-          <span class="btn-label">Music</span>
-        </button>
-        <button class="tool-btn is-on" id="sfxBtn" type="button" title="Toggle Sound Effects">
-          <span class="btn-icon" aria-hidden="true">✨</span>
-          <span class="btn-label">SFX</span>
-        </button>
-        <button class="tool-btn" id="fullscreenBtn" type="button" title="Fullscreen Presentation Mode (F)">
-          <span class="btn-icon" aria-hidden="true">⛶</span>
-          <span class="btn-label">Full</span>
-        </button>
-      </div>
-    </header>
-
-    <!-- MAIN 3D STORYBOOK STAGE -->
-    <main class="book-stage" id="bookStage">
-      <div class="book-wrapper is-closed" id="bookWrapper">
-        <!-- Decorative 3D Page-Flip Leaf Overlay -->
-        <div class="flip-leaf" id="flipLeaf" aria-hidden="true">
-          <div class="flip-face flip-front">
-            <div class="flip-paper-lines"></div>
-          </div>
-          <div class="flip-face flip-back">
-            <div class="flip-paper-lines"></div>
-          </div>
-        </div>
-
-        <!-- ========================================================= -->
-        <!-- PAGE 0 (PAGE 1): BOOK COVER                               -->
-        <!-- ========================================================= -->
-        <section class="book-page cover-page is-active" data-page="0" aria-label="Book Cover">
-          <div class="leather-book" id="leatherBook">
-            <div class="leather-spine" aria-hidden="true">
-              <span class="spine-band"></span>
-              <span class="spine-band"></span>
-              <span class="spine-band"></span>
-              <span class="spine-band"></span>
-            </div>
-
-            <div class="leather-front">
-              <div class="gold-frame">
-                <span class="corner tl" aria-hidden="true"></span>
-                <span class="corner tr" aria-hidden="true"></span>
-                <span class="corner bl" aria-hidden="true"></span>
-                <span class="corner br" aria-hidden="true"></span>
-
-                <p class="cover-kicker">GROUP 1 · GERMAN ROLE-PLAY STORYBOOK</p>
-                <h1 class="cover-title">A NEW HOME IN MALAYSIA</h1>
-                <p class="cover-subtitle">Eine Geschichte über ein neues Zuhause</p>
-
-                <!-- 3D Pop-Up Cover Emblem -->
-                <div class="cover-popup-stage popup-tilt">
-                  <img
-                    class="custom-scene-img"
-                    src="images/cover-house.png"
-                    alt="3D pop-up house bridging Germany and Malaysia"
-                  />
-                  <div class="svg-fallback cover-svg-scene" aria-hidden="true">
-                    <svg viewBox="0 0 460 230" class="popup-svg">
-                      <defs>
-                        <linearGradient id="covSky" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stop-color="#f7dfb3" />
-                          <stop offset="100%" stop-color="#e7be7c" />
-                        </linearGradient>
-                        <linearGradient id="covRoof" x1="0" y1="0" x2="1" y2="1">
-                          <stop offset="0%" stop-color="#9e3927" />
-                          <stop offset="100%" stop-color="#6b1f14" />
-                        </linearGradient>
-                        <filter id="paperShadow" x="-15%" y="-15%" width="130%" height="140%">
-                          <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#2b1206" flood-opacity="0.32" />
-                        </filter>
-                      </defs>
-                      <!-- Arch backdrop -->
-                      <path d="M 35 215 L 35 110 A 195 100 0 0 1 425 110 L 425 215 Z" fill="url(#covSky)" stroke="#d4af37" stroke-width="3" />
-                      <!-- Berlin silhouette left -->
-                      <g fill="#b57f49" opacity="0.55">
-                        <rect x="65" y="135" width="58" height="45" rx="2" />
-                        <rect x="72" y="118" width="8" height="22" />
-                        <rect x="86" y="118" width="8" height="22" />
-                        <rect x="100" y="118" width="8" height="22" />
-                        <rect x="114" y="118" width="8" height="22" />
-                        <rect x="62" y="112" width="64" height="8" />
-                        <circle cx="94" cy="106" r="6" />
-                      </g>
-                      <!-- KL Petronas silhouette right -->
-                      <g fill="#b57f49" opacity="0.55">
-                        <polygon points="348,180 356,74 364,180" />
-                        <polygon points="376,180 384,74 392,180" />
-                        <rect x="357" y="128" width="26" height="5" />
-                      </g>
-                      <!-- Paper fold hills -->
-                      <path d="M 35 215 Q 130 160 230 185 Q 335 162 425 215 Z" fill="#6f8b52" filter="url(#paperShadow)" />
-                      <path d="M 35 215 Q 160 188 230 198 Q 310 185 425 215 Z" fill="#4f6c3c" />
-                      <!-- Palm trees -->
-                      <g filter="url(#paperShadow)">
-                        <path d="M 118 194 Q 112 155 124 128" stroke="#6b4423" stroke-width="6" fill="none" stroke-linecap="round" />
-                        <path d="M 124 128 Q 95 118 84 134 M 124 128 Q 108 102 128 96 M 124 128 Q 152 112 158 130 M 124 128 Q 142 135 148 150" stroke="#3c6e3b" stroke-width="5" fill="none" stroke-linecap="round" />
-                        <path d="M 342 195 Q 348 160 338 134" stroke="#6b4423" stroke-width="6" fill="none" stroke-linecap="round" />
-                        <path d="M 338 134 Q 312 124 304 140 M 338 134 Q 334 108 354 106 M 338 134 Q 368 122 376 140" stroke="#3c6e3b" stroke-width="5" fill="none" stroke-linecap="round" />
-                      </g>
-                      <!-- 3D Center Pop-up House -->
-                      <g class="svg-float" filter="url(#paperShadow)">
-                        <!-- Main body -->
-                        <rect x="166" y="122" width="128" height="74" rx="3" fill="#fff6e3" stroke="#7a4c28" stroke-width="2.5" />
-                        <!-- Half-timbered German accent + Malaysian veranda -->
-                        <line x1="205" y1="122" x2="205" y2="196" stroke="#8a5a32" stroke-width="3" />
-                        <line x1="255" y1="122" x2="255" y2="196" stroke="#8a5a32" stroke-width="3" />
-                        <line x1="166" y1="154" x2="294" y2="154" stroke="#8a5a32" stroke-width="2.5" />
-                        <!-- Warm roof -->
-                        <polygon points="150,126 230,68 310,126" fill="url(#covRoof)" stroke="#f0d188" stroke-width="2.5" />
-                        <!-- Chimney -->
-                        <rect x="266" y="78" width="16" height="30" fill="#7c2f22" stroke="#f0d188" stroke-width="1.5" />
-                        <!-- Glowing windows -->
-                        <rect x="176" y="132" width="20" height="16" rx="2" fill="#ffd97d" stroke="#7a4c28" stroke-width="2" />
-                        <rect x="264" y="132" width="20" height="16" rx="2" fill="#ffd97d" stroke="#7a4c28" stroke-width="2" />
-                        <rect x="176" y="164" width="20" height="18" rx="2" fill="#ffd97d" stroke="#7a4c28" stroke-width="2" />
-                        <rect x="264" y="164" width="20" height="18" rx="2" fill="#ffd97d" stroke="#7a4c28" stroke-width="2" />
-                        <!-- Arched Front Door -->
-                        <path d="M 216 196 L 216 164 A 14 14 0 0 1 244 164 L 244 196 Z" fill="#6f3b1e" stroke="#d4af37" stroke-width="2" />
-                        <circle cx="238" cy="180" r="2.2" fill="#f3d27a" />
-                        <!-- Golden German-Malaysian Ribbon Banner -->
-                        <rect x="194" y="100" width="72" height="16" rx="8" fill="#d4af37" />
-                        <text x="230" y="111.5" text-anchor="middle" font-family="Cinzel, serif" font-size="9" font-weight="700" fill="#3a1b0d">ZUHAUSE</text>
-                      </g>
-                      <!-- Cobblestone pathway -->
-                      <polygon points="214,196 246,196 266,215 194,215" fill="#d9c39b" />
-                    </svg>
-                  </div>
-                </div>
-
-                <!-- Cast Lineup -->
-                <div class="cover-cast">
-                  <span>Alexander</span>
-                  <span>Hakim</span>
-                  <span>Martina</span>
-                  <span>Amirah</span>
-                </div>
-
-                <button class="start-book-btn" id="startBookBtn" type="button">
-                  <span>Buch öffnen · Open Book</span>
-                  <span class="arrow" aria-hidden="true">→</span>
-                </button>
-              </div>
-              <div class="ribbon-bookmark" aria-hidden="true"></div>
-            </div>
-            <div class="book-thickness-right" aria-hidden="true"></div>
-          </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- PAGE 1 (PAGE 2): SCENE 1 - TELEFONAT                      -->
-        <!-- ========================================================= -->
-        <section class="book-page spread-page" data-page="1" data-scene="scene1" aria-label="Scene 1: Telefonat">
-          <div class="open-spread theme-scene1">
-            <div class="page-stack-left" aria-hidden="true"></div>
-
-            <!-- LEFT PAGE: 3D Pop-Up Illustration -->
-            <div class="paper-half paper-left">
-              <div class="paper-border">
-                <div class="scene-header">
-                  <span class="scene-pill">SZENE 1 · PAGE 2</span>
-                  <h2>Telefonat</h2>
-                  <p class="scene-en-title">The Telephone Conversation · Berlin ↔ Malaysia</p>
-                </div>
-
-                <div class="popup-diorama popup-tilt" data-diorama="scene1">
-                  <img class="custom-scene-img" src="images/scene1.png" alt="Alexander in Berlin calling Hakim in Malaysia" />
-                  <div class="svg-fallback diorama-layers">
-                    <!-- Background paper layer -->
-                    <div class="paper-layer layer-bg">
-                      <svg viewBox="0 0 480 280" class="popup-svg">
-                        <defs>
-                          <linearGradient id="s1LeftSky" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#c9ddf0" />
-                            <stop offset="100%" stop-color="#f2e6cf" />
-                          </linearGradient>
-                          <linearGradient id="s1RightSky" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#f7cf92" />
-                            <stop offset="100%" stop-color="#fae9c8" />
-                          </linearGradient>
-                        </defs>
-                        <!-- Split Berlin / Kuala Lumpur backdrops -->
-                        <rect x="0" y="0" width="238" height="230" rx="10" fill="url(#s1LeftSky)" />
-                        <rect x="242" y="0" width="238" height="230" rx="10" fill="url(#s1RightSky)" />
-                        <!-- Berlin Fernsehturm & Brandenburg Gate -->
-                        <g fill="#6d7f93">
-                          <rect x="44" y="138" width="90" height="58" rx="2" />
-                          <rect x="52" y="114" width="10" height="28" />
-                          <rect x="70" y="114" width="10" height="28" />
-                          <rect x="88" y="114" width="10" height="28" />
-                          <rect x="106" y="114" width="10" height="28" />
-                          <rect x="120" y="114" width="10" height="28" />
-                          <rect x="40" y="106" width="98" height="10" />
-                          <rect x="178" y="45" width="5" height="150" />
-                          <circle cx="180.5" cy="92" r="14" fill="#899cb0" />
-                        </g>
-                        <!-- Kuala Lumpur Petronas Towers & Sun -->
-                        <circle cx="424" cy="52" r="22" fill="#f3a64b" opacity="0.85" />
-                        <g fill="#c98542">
-                          <polygon points="315,198 327,48 339,198" />
-                          <polygon points="355,198 367,48 379,198" />
-                          <rect x="328" y="122" width="38" height="7" />
-                          <rect x="275" y="148" width="30" height="50" rx="2" />
-                          <rect x="392" y="140" width="36" height="58" rx="2" />
-                        </g>
-                        <!-- Labels -->
-                        <rect x="18" y="16" width="84" height="24" rx="12" fill="#2d4059" />
-                        <text x="60" y="32" text-anchor="middle" fill="#fff7e6" font-size="11" font-weight="700" font-family="Nunito, sans-serif">BERLIN 🇩🇪</text>
-                        <rect x="364" y="16" width="98" height="24" rx="12" fill="#8d4925" />
-                        <text x="413" y="32" text-anchor="middle" fill="#fff7e6" font-size="11" font-weight="700" font-family="Nunito, sans-serif">MALAYSIA 🇲🇾</text>
-                      </svg>
-                    </div>
-
-                    <!-- Pop-up Foreground Layer (Characters + Phone Signal Arc) -->
-                    <div class="paper-layer layer-fg">
-                      <svg viewBox="0 0 480 280" class="popup-svg">
-                        <!-- Paper ground fold -->
-                        <path d="M 10 225 L 470 225 L 455 268 L 25 268 Z" fill="#e8d4ad" stroke="#c7a974" stroke-width="2" />
-                        <!-- Animated Call Signal Wave -->
-                        <path class="signal-arc" d="M 142 135 Q 240 52 338 135" fill="none" stroke="#c85a32" stroke-width="3.5" stroke-dasharray="8 7" stroke-linecap="round" />
-                        <circle cx="240" cy="92" r="20" fill="#fff7e5" stroke="#c85a32" stroke-width="3" />
-                        <text x="240" y="99" text-anchor="middle" font-size="18">📞</text>
-
-                        <!-- Alexander (Left) -->
-                        <g transform="translate(86, 128)" class="char-pop">
-                          <ellipse cx="32" cy="112" rx="34" ry="8" fill="rgba(50,25,10,0.18)" />
-                          <path d="M 6 108 L 12 58 Q 32 48 52 58 L 58 108 Z" fill="#2e567b" stroke="#1e3a54" stroke-width="2" />
-                          <polygon points="24,55 32,76 40,55" fill="#f6efe2" />
-                          <circle cx="32" cy="30" r="22" fill="#f5cfb0" stroke="#9d6d4c" stroke-width="2" />
-                          <path d="M 10 26 Q 14 4 35 6 Q 52 8 54 26 Q 42 16 28 18 Q 18 18 10 26 Z" fill="#8b5a2b" />
-                          <circle cx="25" cy="30" r="2.3" fill="#2c1d13" />
-                          <circle cx="39" cy="30" r="2.3" fill="#2c1d13" />
-                          <path d="M 26 39 Q 32 44 38 39" fill="none" stroke="#6c3a24" stroke-width="2" stroke-linecap="round" />
-                          <rect x="46" y="28" width="12" height="22" rx="3" fill="#222" stroke="#d4af37" stroke-width="1.5" />
-                          <rect x="-26" y="76" width="28" height="32" rx="4" fill="#9c4527" stroke="#5b2412" stroke-width="2" />
-                          <rect x="-18" y="68" width="12" height="8" rx="2" fill="none" stroke="#5b2412" stroke-width="2.5" />
-                          <rect x="2" y="114" width="62" height="19" rx="9" fill="#2e567b" />
-                          <text x="33" y="127" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="Nunito, sans-serif">Alexander</text>
-                        </g>
-
-                        <!-- Hakim (Right) -->
-                        <g transform="translate(330, 128)" class="char-pop">
-                          <ellipse cx="32" cy="112" rx="34" ry="8" fill="rgba(50,25,10,0.18)" />
-                          <path d="M 6 108 L 12 58 Q 32 48 52 58 L 58 108 Z" fill="#2c7a63" stroke="#194d3e" stroke-width="2" />
-                          <path d="M 22 62 L 42 62 M 18 76 L 46 76 M 16 90 L 48 90" stroke="#a6decb" stroke-width="1.6" stroke-dasharray="4 4" />
-                          <circle cx="32" cy="30" r="22" fill="#d79f72" stroke="#7c5030" stroke-width="2" />
-                          <path d="M 10 26 Q 12 5 32 6 Q 52 6 54 26 Q 42 15 32 16 Q 20 15 10 26 Z" fill="#231c18" />
-                          <circle cx="25" cy="30" r="2.3" fill="#1e130c" />
-                          <circle cx="39" cy="30" r="2.3" fill="#1e130c" />
-                          <path d="M 25 39 Q 32 45 39 39" fill="none" stroke="#5b2f18" stroke-width="2" stroke-linecap="round" />
-                          <rect x="6" y="28" width="12" height="22" rx="3" fill="#222" stroke="#d4af37" stroke-width="1.5" />
-                          <rect x="2" y="114" width="62" height="19" rx="9" fill="#2c7a63" />
-                          <text x="33" y="127" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="Nunito, sans-serif">Hakim</text>
-                        </g>
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="scene-footer-card">
-                  <div class="vocab-strip">
-                    <span><strong>das Telefonat</strong> (phone call)</span>
-                    <span><strong>umziehen</strong> (to move)</span>
-                    <span><strong>das Haus</strong> (house)</span>
-                  </div>
-                  <button class="mini-sfx-btn" data-sfx="phone" type="button">📞 Ring Phone</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="book-spine-crease" aria-hidden="true"></div>
-
-            <!-- RIGHT PAGE: Character Dialogue -->
-            <div class="paper-half paper-right">
-              <div class="paper-border">
-                <div class="dialogue-topbar">
-                  <span class="chapter-mini">Dialog · Szene 1</span>
-                  <button class="scene-play-btn" data-narrate="1" type="button">▶ Deutsch anhören</button>
-                </div>
-
-                <div class="dialogue-list">
-                  <article class="speech-bubble char-alexander" data-de="Hallo Hakim! Wie geht es dir? Ich habe große Neuigkeiten!">
-                    <div class="bubble-meta">
-                      <span class="avatar-dot">A</span>
-                      <strong>Alexander</strong>
-                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
-                    </div>
-                    <p class="de-line">„Hallo Hakim! Wie geht es dir? Ich habe große Neuigkeiten!“</p>
-                    <p class="en-line">“Hello Hakim! How are you? I have big news!”</p>
-                  </article>
-
-                  <article class="speech-bubble char-hakim" data-de="Hallo Alexander! Mir geht es gut, danke. Was gibt es Neues?">
-                    <div class="bubble-meta">
-                      <span class="avatar-dot">H</span>
-                      <strong>Hakim</strong>
-                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
-                    </div>
-                    <p class="de-line">„Hallo Alexander! Mir geht es gut, danke. Was gibt es Neues?“</p>
-                    <p class="en-line">“Hello Alexander! I'm doing well, thanks. What's new?”</p>
-                  </article>
-
-                  <article class="speech-bubble char-alexander" data-de="Ich ziehe nächsten Monat von Berlin nach Malaysia! Ich habe dort eine neue Arbeit.">
-                    <div class="bubble-meta">
-                      <span class="avatar-dot">A</span>
-                      <strong>Alexander</strong>
-                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
-                    </div>
-                    <p class="de-line">„Ich ziehe nächsten Monat von Berlin nach Malaysia! Ich habe dort eine neue Arbeit.“</p>
-                    <p class="en-line">“I am moving from Berlin to Malaysia next month! I have a new job there.”</p>
-                  </article>
-
-                  <article class="speech-bubble char-hakim" data-de="Das ist wunderbar! Willkommen in Malaysia! Hast du schon ein Haus gefunden?">
-                    <div class="bubble-meta">
-                      <span class="avatar-dot">H</span>
-                      <strong>Hakim</strong>
-                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
-                    </div>
-                    <p class="de-line">„Das ist wunderbar! Willkommen in Malaysia! Hast du schon ein Haus gefunden?“</p>
-                    <p class="en-line">“That is wonderful! Welcome to Malaysia! Have you found a house yet?”</p>
-                  </article>
-
-                  <article class="speech-bubble char-alexander" data-de="Noch nicht. Kannst du mir bitte helfen? Ich suche ein schönes und ruhiges Haus.">
-                    <div class="bubble-meta">
-                      <span class="avatar-dot">A</span>
-                      <strong>Alexander</strong>
-                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
-                    </div>
-                    <p class="de-line">„Noch nicht. Kannst du mir bitte helfen? Ich suche ein schönes und ruhiges Haus.“</p>
-                    <p class="en-line">“Not yet. Can you please help me? I am looking for a nice and quiet house.”</p>
-                  </article>
-
-                  <article class="speech-bubble char-hakim" data-de="Natürlich, sehr gern! Ich kenne eine gute Immobilienmaklerin. Sie heißt Martina.">
-                    <div class="bubble-meta">
-                      <span class="avatar-dot">H</span>
-                      <strong>Hakim</strong>
-                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
-                    </div>
-                    <p class="de-line">„Natürlich, sehr gern! Ich kenne eine gute Immobilienmaklerin. Sie heißt Martina.“</p>
-                    <p class="en-line">“Of course, gladly! I know a good real estate agent. Her name is Martina.”</p>
-                  </article>
-                </div>
-              </div>
-            </div>
-
-            <div class="page-stack-right" aria-hidden="true"></div>
-          </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- PAGE 2 (PAGE 3): SCENE 2 - TERMIN VEREINBAREN             -->
-        <!-- ========================================================= -->
-        <section class="book-page spread-page" data-page="2" data-scene="scene2" aria-label="Scene 2: Termin vereinbaren">
-          <div class="open-spread theme-scene2">
-            <div class="page-stack-left" aria-hidden="true"></div>
-
-            <div class="paper-half paper-left">
-              <div class="paper-border">
-                <div class="scene-header">
-                  <span class="scene-pill">SZENE 2 · PAGE 3</span>
-                  <h2>Termin vereinbaren</h2>
-                  <p class="scene-en-title">Making an Appointment with Real Estate Agent Martina</p>
-                </div>
-
-                <div class="popup-diorama popup-tilt" data-diorama="scene2">
-                  <img class="custom-scene-img" src="images/scene2.png" alt="Alexander and Hakim arranging an appointment with Martina" />
-                  <div class="svg-fallback diorama-layers">
-                    <div class="paper-layer layer-bg">
-                      <svg viewBox="0 0 480 280" class="popup-svg">
-                        <defs>
-                          <linearGradient id="s2Bg" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#f7ebd2" />
-                            <stop offset="100%" stop-color="#e5cda3" />
-                          </linearGradient>
-                        </defs>
-                        <rect x="0" y="0" width="480" height="230" rx="10" fill="url(#s2Bg)" />
-                        <rect x="28" y="24" width="160" height="120" rx="6" fill="#d9edf7" stroke="#8a5a32" stroke-width="4" />
-                        <line x1="108" y1="24" x2="108" y2="144" stroke="#8a5a32" stroke-width="3" />
-                        <line x1="28" y1="84" x2="188" y2="84" stroke="#8a5a32" stroke-width="3" />
-                        <g transform="translate(278, 22)" class="svg-float">
-                          <rect x="0" y="0" width="168" height="108" rx="8" fill="#fffdf7" stroke="#b68736" stroke-width="2.5" />
-                          <rect x="0" y="0" width="168" height="28" rx="8" fill="#9d3726" />
-                          <text x="84" y="19" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800" font-family="Nunito, sans-serif">TERMINKALENDER</text>
-                          <text x="84" y="54" text-anchor="middle" fill="#462413" font-size="15" font-weight="800" font-family="Cinzel, serif">SAMSTAG</text>
-                          <text x="84" y="76" text-anchor="middle" fill="#9d3726" font-size="16" font-weight="800" font-family="Nunito, sans-serif">10:00 Uhr</text>
-                          <text x="84" y="96" text-anchor="middle" fill="#6b5037" font-size="10.5" font-family="Nunito, sans-serif">Hausbesichtigung · 3 Häuser</text>
-                        </g>
-                      </svg>
-                    </div>
-
-                    <div class="paper-layer layer-fg">
-                      <svg viewBox="0 0 480 280" class="popup-svg">
-                        <path d="M 10 225 L 470 225 L 455 268 L 25 268 Z" fill="#dfc496" stroke="#b8945c" stroke-width="2" />
-                        <!-- Alexander -->
-                        <g transform="translate(52, 128)" class="char-pop">
-                          <path d="M 6 104 L 12 58 Q 32 48 52 58 L 58 104 Z" fill="#2e567b" stroke="#1e3a54" stroke-width="2" />
-                          <circle cx="32" cy="30" r="21" fill="#f5cfb0" stroke="#9d6d4c" stroke-width="2" />
-                          <path d="M 11 26 Q 14 5 35 7 Q 51 9 53 26 Q 42 16 28 18 Q 18 18 11 26 Z" fill="#8b5a2b" />
-                          <circle cx="25" cy="30" r="2.2" fill="#2c1d13" />
-                          <circle cx="39" cy="30" r="2.2" fill="#2c1d13" />
-                          <path d="M 26 38 Q 32 43 38 38" fill="none" stroke="#6c3a24" stroke-width="2" stroke-linecap="round" />
-                          <rect x="2" y="110" width="60" height="18" rx="9" fill="#2e567b" />
-                          <text x="32" y="123" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="Nunito, sans-serif">Alexander</text>
-                        </g>
-
-                        <!-- Hakim -->
-                        <g transform="translate(148, 126)" class="char-pop">
-                          <path d="M 6 106 L 12 58 Q 32 48 52 58 L 58 106 Z" fill="#2c7a63" stroke="#194d3e" stroke-width="2" />
-                          <circle cx="32" cy="30" r="21" fill="#d79f72" stroke="#7c5030" stroke-width="2" />
-                          <path d="M 11 26 Q 13 6 32 6 Q 51 6 53 26 Q 42 15 32 16 Q 20 15 11 26 Z" fill="#231c18" />
-                          <circle cx="25" cy="30" r="2.2" fill="#1e130c" />
-                          <circle cx="39" cy="30" r="2.2" fill="#1e130c" />
-                          <path d="M 25 38 Q 32 44 39 38" fill="none" stroke="#5b2f18" stroke-width="2" stroke-linecap="round" />
-                          <rect x="2" y="112" width="60" height="18" rx="9" fill="#2c7a63" />
-                          <text x="32" y="125" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="Nunito, sans-serif">Hakim</text>
-                        </g>
-
-                        <!-- Martina -->
-                        <g transform="translate(334, 126)" class="char-pop">
-                          <path d="M 4 106 L 12 58 Q 32 48 52 58 L 60 106 Z" fill="#8b3446" stroke="#5c1e2b" stroke-width="2" />
-                          <polygon points="24,54 32,78 40,54" fill="#fff5e6" />
-                          <path d="M 8 28 Q 6 62 18 64 L 46 64 Q 58 62 56 28 Z" fill="#5e331b" />
-                          <circle cx="32" cy="30" r="21" fill="#f3caa9" stroke="#996949" stroke-width="2" />
-                          <path d="M 11 24 Q 16 6 34 7 Q 50 8 53 24 Q 40 16 26 19 Z" fill="#5e331b" />
-                          <circle cx="25" cy="30" r="2.2" fill="#2c1d13" />
-                          <circle cx="39" cy="30" r="2.2" fill="#2c1d13" />
-                          <path d="M 26 38 Q 32 43 38 38" fill="none" stroke="#8b3446" stroke-width="2" stroke-linecap="round" />
-                          <rect x="-12" y="64" width="24" height="30" rx="3" fill="#c79557" stroke="#6f471f" stroke-width="1.8" />
-                          <rect x="-8" y="70" width="16" height="20" fill="#fffdf6" />
-                          <rect x="2" y="112" width="60" height="18" rx="9" fill="#8b3446" />
-                          <text x="32" y="125" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="Nunito, sans-serif">Martina</text>
-                        </g>
-
-                        <!-- Cafe Table -->
-                        <rect x="220" y="184" width="96" height="12" rx="4" fill="#87522b" stroke="#532f14" stroke-width="2" />
-                        <rect x="262" y="196" width="12" height="38" fill="#6b3e1e" />
-                        <rect x="242" y="232" width="52" height="7" rx="3" fill="#532f14" />
-                        <rect x="234" y="176" width="28" height="8" rx="2" fill="#fff7e2" stroke="#b68736" stroke-width="1.2" />
-                        <text x="290" y="182" font-size="15">🔑</text>
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="scene-footer-card">
-                  <div class="vocab-strip">
-                    <span><strong>der Termin</strong> (appointment)</span>
-                    <span><strong>die Maklerin</strong> (agent)</span>
-                    <span><strong>am Samstag</strong> (on Saturday)</span>
-                  </div>
-                  <button class="mini-sfx-btn" data-sfx="calendar" type="button">📅 Confirm Date</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="book-spine-crease" aria-hidden="true"></div>
-
-            <div class="paper-half paper-right">
-              <div class="paper-border">
-                <div class="dialogue-topbar">
-                  <span class="chapter-mini">Dialog · Szene 2</span>
-                  <button class="scene-play-btn" data-narrate="2" type="button">▶ Deutsch anhören</button>
-                </div>
-
-                <div class="dialogue-list">
-                  <article class="speech-bubble char-hakim" data-de="Guten Tag, Martina! Das ist mein Freund Alexander aus Deutschland. Er sucht ein Haus in Malaysia.">
-                    <div class="bubble-meta">
-                      <span class="avatar-dot">H</span>
-                      <strong>Hakim</strong>
-                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
-                    </div>
-                    <p class="de-line">„Guten Tag, Martina! Das ist mein Freund Alexander aus Deutschland. Er sucht ein Haus in Malaysia.“</p>
-                    <p class="en-line">“Good day, Martina! This is my friend Alexander from Germany. He is looking for a house in Malaysia.”</p>
-                  </article>
-
-                  <article class="speech-bubble char-martina" data-de="Guten Tag, Alexander! Herzlich willkommen! Was für ein Haus suchen Sie?">
-                    <div class="bubble-meta">
-                      <span class="avatar-dot">M</span>
-                      <strong>Martina</strong>
-                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
-                    </div>
-                    <p class="de-line">„Guten Tag, Alexander! Herzlich willkommen! Was für ein Haus suchen Sie?“</p>
-                    <p class="en-line">“Good day, Alexander! Welcome! What kind of house are you looking for?”</p>
-                  </article>
-
-                  <article class="speech-bubble char-alexander" data-de="Guten Tag! Ich suche ein Haus mit zwei oder drei Schlafzimmern, einer Küche und einem kleinen Garten.">
-                    <div class="bubble-meta">
-                      <span class="avatar-dot">A</span>
-                      <strong>Alexander</strong>
-                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
-                    </div>
-                    <p class="de-line">„Guten Tag! Ich suche ein Haus mit zwei oder drei Schlafzimmern, einer Küche und einem kleinen Garten.“</p>
-                    <p class="en-line">“Good day! I am looking for a house with two or three bedrooms, a kitchen, and a small garden.”</p>
-                  </article>
-
-                  <article class="speech-bubble char-martina" data-de="Kein Problem! Ich habe drei sehr gute Häuser für Sie. Wann haben Sie Zeit für eine Besichtigung?">
-                    <div class="bubble-meta">
-                      <span class="avatar-dot">M</span>
-                      <strong>Martina</strong>
-                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
-                    </div>
-                    <p class="de-line">„Kein Problem! Ich habe drei sehr gute Häuser für Sie. Wann haben Sie Zeit für eine Besichtigung?“</p>
-                    <p class="en-line">“No problem! I have three very good houses for you. When do you have time for a viewing?”</p>
-                  </article>
-
-                  <article class="speech-bubble char-alexander" data-de="Passt es Ihnen am Samstag um zehn Uhr morgens?">
-                    <div class="bubble-meta">
-                      <span class="avatar-dot">A</span>
-                      <strong>Alexander</strong>
-                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
-                    </div>
-                    <p class="de-line">„Passt es Ihnen am Samstag um zehn Uhr morgens?“</p>
-                    <p class="en-line">“Does Saturday at ten o'clock in the morning suit you?”</p>
-                  </article>
-
-                  <article class="speech-bubble char-martina" data-de="Ja, Samstag um zehn Uhr ist perfekt! Wir treffen uns direkt vor dem ersten Haus.">
-                    <div class="bubble-meta">
-                      <span class="avatar-dot">M</span>
-                      <strong>Martina</strong>
-                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
-                    </div>
-                    <p class="de-line">„Ja, Samstag um zehn Uhr ist perfekt! Wir treffen uns direkt vor dem ersten Haus.“</p>
-                    <p class="en-line">“Yes, Saturday at ten o'clock is perfect! We will meet right in front of the first house.”</p>
-                  </article>
-                </div>
-              </div>
-            </div>
-
-            <div class="page-stack-right" aria-hidden="true"></div>
-          </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- PAGE 3 (PAGE 4): SCENE 3 - HÄUSER BESICHTIGEN             -->
-        <!-- ========================================================= -->
-        <section class="book-page spread-page" data-page="3" data-scene="scene3" aria-label="Scene 3: Häuser besichtigen">
-          <div class="open-spread theme-scene3">
-            <div class="page-stack-left" aria-hidden="true"></div>
-
-            <div class="paper-half paper-left">
-              <div class="paper-border">
-                <div class="scene-header">
-                  <span class="scene-pill">SZENE 3 · PAGE 4</span>
-                  <h2>Häuser besichtigen</h2>
-                  <p class="scene-en-title">Viewing &amp; Comparing Three Malaysian Homes</p>
-                </div>
-
-                <!-- Interactive 3-House Selector -->
-                <div class="house-switcher" role="tablist" aria-label="Compare 3 Houses">
-                  <button class="house-chip" data-house="0" type="button">1. Apartment (KL)</button>
-                  <button class="house-chip is-selected" data-house="1" type="button">2. Reihenhaus ★</button>
-                  <button class="house-chip" data-house="2" type="button">3. Bungalow</button>
-                </div>
-
-                <div class="popup-diorama popup-tilt compact-diorama" data-diorama="scene3">
-                  <img class="custom-scene-img" src="images/scene3.png" alt="Three Malaysian houses compared by Alexander and Martina" />
-                  <div class="svg-fallback diorama-layers">
-                    <div class="paper-layer layer-bg">
-                      <svg viewBox="0 0 480 230" class="popup-svg">
-                        <defs>
-                          <linearGradient id="s3Sky" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#c6e5f5" />
-                            <stop offset="100%" stop-color="#f7ecd2" />
-                          </linearGradient>
-                        </defs>
-                        <rect x="0" y="0" width="480" height="190" rx="10" fill="url(#s3Sky)" />
-                        <circle cx="425" cy="40" r="18" fill="#f7c552" />
-                        <ellipse cx="100" cy="42" rx="34" ry="12" fill="#ffffff" opacity="0.78" />
-                        <ellipse cx="290" cy="34" rx="28" ry="10" fill="#ffffff" opacity="0.75" />
-                        <path d="M 0 190 Q 120 140 240 165 Q 370 135 480 190 Z" fill="#7da063" />
-                      </svg>
-                    </div>
-
-                    <div class="paper-layer layer-fg">
-                      <svg viewBox="0 0 480 230" class="popup-svg">
-                        <path d="M 10 185 L 470 185 L 456 222 L 24 222 Z" fill="#d8c39b" stroke="#b3945f" stroke-width="2" />
-
-                        <!-- House 1: Modern Apartment -->
-                        <g class="svg-house" data-svg-house="0" transform="translate(28, 56)">
-                          <rect x="0" y="10" width="96" height="122" rx="4" fill="#eef4f8" stroke="#47667c" stroke-width="2.2" />
-                          <rect x="0" y="10" width="96" height="16" fill="#47667c" />
-                          <rect x="12" y="36" width="22" height="16" fill="#8ec6e6" stroke="#47667c" />
-                          <rect x="62" y="36" width="22" height="16" fill="#8ec6e6" stroke="#47667c" />
-                          <rect x="12" y="62" width="22" height="16" fill="#8ec6e6" stroke="#47667c" />
-                          <rect x="62" y="62" width="22" height="16" fill="#8ec6e6" stroke="#47667c" />
-                          <rect x="12" y="88" width="22" height="16" fill="#ffd97d" stroke="#47667c" />
-                          <rect x="62" y="88" width="22" height="16" fill="#ffd97d" stroke="#47667c" />
-                          <rect x="38" y="102" width="20" height="30" fill="#5e3a22" />
-                          <rect x="8" y="136" width="80" height="18" rx="9" fill="#47667c" />
-                          <text x="48" y="149" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700" font-family="Nunito, sans-serif">Apartment</text>
-                        </g>
-
-                        <!-- House 2: Cozy Terrace House -->
-                        <g class="svg-house is-highlighted" data-svg-house="1" transform="translate(174, 72)">
-                          <rect x="8" y="42" width="118" height="76" rx="3" fill="#fff5df" stroke="#854b25" stroke-width="2.5" />
-                          <polygon points="0,46 67,4 134,46" fill="#a83e2b" stroke="#f0d188" stroke-width="2" />
-                          <rect x="20" y="54" width="24" height="20" fill="#ffd97d" stroke="#854b25" stroke-width="1.8" />
-                          <rect x="90" y="54" width="24" height="20" fill="#ffd97d" stroke="#854b25" stroke-width="1.8" />
-                          <rect x="54" y="82" width="26" height="36" rx="2" fill="#6f3b1e" stroke="#d4af37" stroke-width="1.8" />
-                          <circle cx="14" cy="114" r="10" fill="#4f8342" />
-                          <circle cx="122" cy="114" r="10" fill="#4f8342" />
-                          <circle cx="120" cy="22" r="14" fill="#d4af37" stroke="#5c3114" stroke-width="2" />
-                          <text x="120" y="27" text-anchor="middle" font-size="14" fill="#3a1b0d">★</text>
-                          <rect x="14" y="121" width="106" height="18" rx="9" fill="#9c3926" />
-                          <text x="67" y="134" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700" font-family="Nunito, sans-serif">Reihenhaus · Wahl!</text>
-                        </g>
-
-                        <!-- House 3: Large Bungalow -->
-                        <g class="svg-house" data-svg-house="2" transform="translate(336, 78)">
-                          <rect x="6" y="42" width="114" height="68" rx="3" fill="#f9eedb" stroke="#6c5234" stroke-width="2.2" />
-                          <polygon points="-2,46 63,8 128,46" fill="#5d6e47" stroke="#e4cfa0" stroke-width="2" />
-                          <rect x="16" y="56" width="22" height="18" fill="#ffd97d" stroke="#6c5234" />
-                          <rect x="50" y="56" width="22" height="18" fill="#ffd97d" stroke="#6c5234" />
-                          <rect x="86" y="64" width="26" height="46" fill="#8b6944" />
-                          <rect x="24" y="114" width="80" height="18" rx="9" fill="#5d6e47" />
-                          <text x="64" y="127" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700" font-family="Nunito, sans-serif">Bungalow</text>
-                        </g>
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Dynamic House Comparison Details Card -->
-                <div class="house-info-card" id="houseInfoCard">
-                  <div class="house-info-head">
-                    <h3 id="houseName">Gemütliches Reihenhaus · Shah Alam</h3>
-                    <span class="price-tag" id="housePrice">RM 2.200 / Monat</span>
-                  </div>
-                  <p class="house-de" id="houseDe">3 Schlafzimmer, moderne Küche, Wohnzimmer, kleiner Garten und ruhige Nachbarschaft.</p>
-                  <p class="house-en en-line" id="houseEn">3 bedrooms, modern kitchen, living room, small garden, and a quiet neighborhood.</p>
-                  <div class="house-meta-row">
-                    <span class="house-verdict" id="houseVerdict">✓ Alexanders Wahl (Alexander's Choice)</span>
-                    <button class="mini-sfx-btn" data-sfx="doorbell" type="button">🔔 Doorbell</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="book-spine-crease" aria-hidden="true"></div>
-
-            <div class="paper-half paper-right">
-              <div class="paper-border">
-                <div class="dialogue-topbar">
-                  <span class="chapter-mini">Dialog · Szene 3</span>
-                  <button class="scene-play-btn" data-narrate="3" type="button">▶ Deutsch anhören</button>
-                </div>
-
-                <div class="dialogue-list">
-                  <article class="speech-bubble char-martina" data-de="Hier sind die drei Häuser. Das Apartment in KL Sentral ist sehr modern, aber es hat keinen Garten.">
-                    <div class="bubble-meta">
-                      <span class="avatar-dot">M</span>
-                      <strong>Martina</strong>
-                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
-                    </div>
-                    <p class="de-line">„Hier sind die drei Häuser. Das Apartment in KL Sentral ist sehr modern, aber es hat keinen Garten.“</p>
-                    <p class="en-line">“Here are the three houses. The apartment in KL Sentral is very modern, but it has no garden.”</p>
-                  </article>
-
-                  <article class="speech-bubble char-alexander" data-de="Das stimmt. Wie ist das Reihenhaus in Shah Alam?">
-                    <div class="bubble-meta">
-                      <span class="avatar-dot">A</span>
-                      <strong>Alexander</strong>
-                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
-                    </div>
-                    <p class="de-line">„Das stimmt. Wie ist das Reihenhaus in Shah Alam?“</p>
-                    <p class="en-line">“That's true. How is the terrace house in Shah Alam?”</p>
-                  </article>
-
-                  <article class="speech-bubble char-martina" data-de="Es hat drei Schlafzimmer, eine moderne Küche und einen kleinen Garten. Die Miete ist 2.200 Ringgit pro Monat.">
-                    <div class="bubble-meta">
-                      <span class="avatar-dot">M</span>
-                      <strong>Martina</strong>
-                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
-                    </div>
-                    <p class="de-line">„Es hat drei Schlafzimmer, eine moderne Küche und einen kleinen Garten. Die Miete ist 2.200 Ringgit pro Monat.“</p>
-                    <p class="en-line">“It has three bedrooms, a modern kitchen, and a small garden. The rent is 2,200 Ringgit per month.”</p>
-                  </article>
-
-                  <article class="speech-bubble char-alexander" data-de="Und der Bungalow in Subang Jaya? Er ist sehr schön, aber für mich allein zu groß und zu teuer.">
-                    <div class="bubble-meta">
-                      <span class="avatar-dot">A</span>
-                      <strong>Alexander</strong>
-                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
-                    </div>
-                    <p class="de-line">„Und der Bungalow in Subang Jaya? Er ist sehr schön, aber für mich allein zu groß und zu teuer.“</p>
-                    <p class="en-line">“And the bungalow in Subang Jaya? It is very nice, but too big and too expensive for me alone.”</p>
-                  </article>
-
-                  <article class="speech-bubble char-martina" data-de="Also, welches Haus gefällt Ihnen am besten?">
-                    <div class="bubble-meta">
-                      <span class="avatar-dot">M</span>
-                      <strong>Martina</strong>
-                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
-                    </div>
-                    <p class="de-line">„Also, welches Haus gefällt Ihnen am besten?“</p>
-                    <p class="en-line">“So, which house do you like best?”</p>
-                  </article>
-
-                  <article class="speech-bubble char-alexander" data-de="Das Reihenhaus in Shah Alam ist perfekt! Es ist ruhig, gemütlich und der Preis ist gut. Ich nehme dieses Haus!">
-                    <div class="bubble-meta">
-                      <span class="avatar-dot">A</span>
-                      <strong>Alexander</strong>
-                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
-                    </div>
-                    <p class="de-line">„Das Reihenhaus in Shah Alam ist perfekt! Es ist ruhig, gemütlich und der Preis ist gut. Ich nehme dieses Haus!“</p>
-                    <p class="en-line">“The terrace house in Shah Alam is perfect! It is quiet, cozy, and the price is good. I'll take this house!”</p>
-                  </article>
-                </div>
-              </div>
-            </div>
-
-            <div class="page-stack-right" aria-hidden="true"></div>
-          </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- PAGE 4 (PAGE 5): SCENE 4 - MÖBEL UND HAUSHALTSGERÄTE      -->
-        <!-- ========================================================= -->
-        <section class="book-page spread-page" data-page="4" data-scene="scene4" aria-label="Scene 4: Möbel und Haushaltsgeräte kaufen">
-          <div class="open-spread theme-scene4">
-            <div class="page-stack-left" aria-hidden="true"></div>
-
-            <div class="paper-half paper-left">
-              <div class="paper-border">
-                <div class="scene-header">
-                  <span class="scene-pill">SZENE 4 · PAGE 5</span>
-                  <h2>Möbel &amp; Haushaltsgeräte</h2>
-                  <p class="scene-en-title">Shopping at Amirah's Furniture &amp; Appliance Showroom</p>
-                </div>
-
-                <div class="popup-diorama popup-tilt compact-diorama" data-diorama="scene4">
-                  <img class="custom-scene-img" src="images/scene4.png" alt="Alexander and Hakim buying furniture from Amirah" />
-                  <div class="svg-fallback diorama-layers">
-                    <div class="paper-layer layer-bg">
-                      <svg viewBox="0 0 480 230" class="popup-svg">
-                        <rect x="0" y="0" width="480" height="190" rx="10" fill="#f5e6cc" />
-                        <rect x="120" y="14" width="240" height="32" rx="6" fill="#7c3e26" stroke="#d4af37" stroke-width="2" />
-                        <text x="240" y="34" text-anchor="middle" fill="#fff6e0" font-size="12" font-weight="700" font-family="Cinzel, serif">AMIRAHS MÖBELHAUS</text>
-                        <line x1="78" y1="0" x2="78" y2="42" stroke="#5b341d" stroke-width="2" />
-                        <path d="M 62 42 L 94 42 L 86 28 L 70 28 Z" fill="#d4af37" />
-                        <line x1="402" y1="0" x2="402" y2="42" stroke="#5b341d" stroke-width="2" />
-                        <path d="M 386 42 L 418 42 L 410 28 L 394 28 Z" fill="#d4af37" />
-                      </svg>
-                    </div>
-
-                    <div class="paper-layer layer-fg">
-                      <svg viewBox="0 0 480 230" class="popup-svg">
-                        <path d="M 10 185 L 470 185 L 456 222 L 24 222 Z" fill="#d9bc8e" stroke="#b38e54" stroke-width="2" />
-
-                        <!-- Refrigerator -->
-                        <g transform="translate(26, 74)">
-                          <rect x="0" y="0" width="48" height="114" rx="5" fill="#e6eef2" stroke="#5c7684" stroke-width="2" />
-                          <line x1="0" y1="42" x2="48" y2="42" stroke="#5c7684" stroke-width="2" />
-                          <rect x="38" y="14" width="4" height="18" rx="2" fill="#89a2b0" />
-                          <rect x="38" y="54" width="4" height="28" rx="2" fill="#89a2b0" />
-                        </g>
-
-                        <!-- Washing Machine -->
-                        <g transform="translate(86, 126)">
-                          <rect x="0" y="0" width="52" height="62" rx="4" fill="#f2f6f8" stroke="#5c7684" stroke-width="2" />
-                          <rect x="6" y="6" width="40" height="8" rx="2" fill="#cddbe3" />
-                          <circle cx="26" cy="38" r="16" fill="#a8d1e7" stroke="#5c7684" stroke-width="3" />
-                        </g>
-
-                        <!-- Cozy Brown Sofa -->
-                        <g transform="translate(154, 118)">
-                          <rect x="10" y="12" width="114" height="44" rx="8" fill="#9a502c" stroke="#5b2b15" stroke-width="2" />
-                          <rect x="0" y="28" width="18" height="36" rx="6" fill="#823f20" stroke="#5b2b15" stroke-width="2" />
-                          <rect x="116" y="28" width="18" height="36" rx="6" fill="#823f20" stroke="#5b2b15" stroke-width="2" />
-                          <rect x="18" y="42" width="98" height="22" rx="4" fill="#b4633a" stroke="#5b2b15" stroke-width="1.8" />
-                          <rect x="26" y="24" width="22" height="16" rx="4" fill="#f2d28b" />
-                          <rect x="86" y="24" width="22" height="16" rx="4" fill="#f2d28b" />
-                        </g>
-
-                        <!-- Dining Table -->
-                        <g transform="translate(302, 134)">
-                          <rect x="0" y="0" width="66" height="10" rx="3" fill="#8c542b" stroke="#532d14" stroke-width="2" />
-                          <rect x="8" y="10" width="7" height="44" fill="#6f401f" />
-                          <rect x="51" y="10" width="7" height="44" fill="#6f401f" />
-                        </g>
-
-                        <!-- Amirah -->
-                        <g transform="translate(390, 88)" class="char-pop">
-                          <path d="M 6 100 L 14 54 Q 32 46 50 54 L 58 100 Z" fill="#a25a7a" stroke="#6b324c" stroke-width="2" />
-                          <path d="M 10 34 Q 10 6 32 6 Q 54 6 54 34 L 52 58 Q 32 64 12 58 Z" fill="#d9a05b" stroke="#8a5a24" stroke-width="2" />
-                          <circle cx="32" cy="30" r="16" fill="#d9a47a" />
-                          <circle cx="26" cy="29" r="2" fill="#23170f" />
-                          <circle cx="38" cy="29" r="2" fill="#23170f" />
-                          <path d="M 27 36 Q 32 40 37 36" fill="none" stroke="#6c3620" stroke-width="1.8" stroke-linecap="round" />
-                          <rect x="2" y="104" width="60" height="18" rx="9" fill="#a25a7a" />
-                          <text x="32" y="117" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="Nunito, sans-serif">Amirah</text>
-                        </g>
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Interactive Click-to-Hear Furniture Catalog -->
-                <div class="furniture-shelf" aria-label="Click furniture to pronounce in German">
-                  <button class="item-tag" data-speak-word="Das Sofa kostet eintausend vierhundertfünfzig Ringgit." type="button">
-                    <strong>das Sofa</strong><span>RM 1.450</span>
-                  </button>
-                  <button class="item-tag" data-speak-word="Der Esstisch kostet achthundertneunzig Ringgit." type="button">
-                    <strong>der Esstisch</strong><span>RM 890</span>
-                  </button>
-                  <button class="item-tag" data-speak-word="Das Bett kostet eintausend zweihundert Ringgit." type="button">
-                    <strong>das Bett</strong><span>RM 1.200</span>
-                  </button>
-                  <button class="item-tag" data-speak-word="Der Kühlschrank kostet eintausend sechshundert Ringgit." type="button">
-                    <strong>der Kühlschrank</strong><span>RM 1.600</span>
-                  </button>
-                  <button class="item-tag" data-speak-word="Die Waschmaschine kostet eintausend einhundertfünfzig Ringgit." type="button">
-                    <strong>die Waschmaschine</strong><span>RM 1.150</span>
-                  </button>
-                  <button class="mini-sfx-btn" data-sfx="cash" type="button">🛒 Checkout SFX</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="book-spine-crease" aria-hidden="true"></div>
-
-            <div class="paper-half paper-right">
-              <div class="paper-border">
-                <div class="dialogue-topbar">
-                  <span class="chapter-mini">Dialog · Szene 4</span>
-                  <button class="scene-play-btn" data-narrate="4" type="button">▶ Deutsch anhören</button>
-                </div>
-
-                <div class="dialogue-list">
-                  <article class="speech-bubble char-amirah" data-de="Guten Tag! Willkommen in meinem Möbelgeschäft. Wie kann ich Ihnen helfen?">
-                    <div class="bubble-meta">
-                      <span class="avatar-dot">Am</span>
-                      <strong>Amirah</strong>
-                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
-                    </div>
-                    <p class="de-line">„Guten Tag! Willkommen in meinem Möbelgeschäft. Wie kann ich Ihnen helfen?“</p>
-                    <p class="en-line">“Good day! Welcome to my furniture shop. How can I help you?”</p>
-                  </article>
-
-                  <article class="speech-bubble char-alexander" data-de="Guten Tag! Ich habe ein neues Haus gemietet und brauche Möbel und Haushaltsgeräte.">
-                    <div class="bubble-meta">
-                      <span class="avatar-dot">A</span>
-                      <strong>Alexander</strong>
-                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
-                    </div>
-                    <p class="de-line">„Guten Tag! Ich habe ein neues Haus gemietet und brauche Möbel und Haushaltsgeräte.“</p>
-                    <p class="en-line">“Good day! I have rented a new house and need furniture and home appliances.”</p>
-                  </article>
-
-                  <article class="speech-bubble char-hakim" data-de="Er braucht vor allem ein Sofa, ein Bett, einen Tisch und auch einen Kühlschrank.">
-                    <div class="bubble-meta">
-                      <span class="avatar-dot">H</span>
-                      <strong>Hakim</strong>
-                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
-                    </div>
-                    <p class="de-line">„Er braucht vor allem ein Sofa, ein Bett, einen Tisch und auch einen Kühlschrank.“</p>
-                    <p class="en-line">“Above all, he needs a sofa, a bed, a table, and also a refrigerator.”</p>
-                  </article>
-
-                  <article class="speech-bubble char-amirah" data-de="Sehr gern! Dieses braune Sofa ist sehr bequem und kostet 1.450 Ringgit. Der Kühlschrank ist energieeffizient.">
-                    <div class="bubble-meta">
-                      <span class="avatar-dot">Am</span>
-                      <strong>Amirah</strong>
-                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
-                    </div>
-                    <p class="de-line">„Sehr gern! Dieses braune Sofa ist sehr bequem und kostet 1.450 Ringgit. Der Kühlschrank ist energieeffizient.“</p>
-                    <p class="en-line">“Gladly! This brown sofa is very comfortable and costs 1,450 Ringgit. The refrigerator is energy-efficient.”</p>
-                  </article>
-
-                  <article class="speech-bubble char-alexander" data-de="Wunderbar! Ich nehme das Sofa, den Esstisch, das Bett, den Kühlschrank und eine Waschmaschine. Können Sie alles liefern?">
-                    <div class="bubble-meta">
-                      <span class="avatar-dot">A</span>
-                      <strong>Alexander</strong>
-                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
-                    </div>
-                    <p class="de-line">„Wunderbar! Ich nehme das Sofa, den Esstisch, das Bett, den Kühlschrank und eine Waschmaschine. Können Sie alles liefern?“</p>
-                    <p class="en-line">“Wonderful! I'll take the sofa, the dining table, the bed, the refrigerator, and a washing machine. Can you deliver everything?”</p>
-                  </article>
-
-                  <article class="speech-bubble char-amirah" data-de="Ja, natürlich! Wir liefern alle Möbel morgen Nachmittag direkt zu Ihrem Haus.">
-                    <div class="bubble-meta">
-                      <span class="avatar-dot">Am</span>
-                      <strong>Amirah</strong>
-                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
-                    </div>
-                    <p class="de-line">„Ja, natürlich! Wir liefern alle Möbel morgen Nachmittag direkt zu Ihrem Haus.“</p>
-                    <p class="en-line">“Yes, of course! We will deliver all the furniture tomorrow afternoon directly to your house.”</p>
-                  </article>
-                </div>
-              </div>
-            </div>
-
-            <div class="page-stack-right" aria-hidden="true"></div>
-          </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- PAGE 5 (PAGE 6): FINAL PAGE - VIELEN DANK!                -->
-        <!-- ========================================================= -->
-        <section class="book-page spread-page" data-page="5" data-scene="final" aria-label="Final Page: Vielen Dank!">
-          <div class="open-spread theme-final">
-            <div class="page-stack-left" aria-hidden="true"></div>
-
-            <div class="paper-half paper-left">
-              <div class="paper-border">
-                <div class="scene-header">
-                  <span class="scene-pill">ENDE DER GESCHICHTE · PAGE 6</span>
-                  <h2>Willkommen zu Hause!</h2>
-                  <p class="scene-en-title">Alexander's New Home in Malaysia · Celebration</p>
-                </div>
-
-                <div class="popup-diorama popup-tilt" data-diorama="final">
-                  <img class="custom-scene-img" src="images/final-house.png" alt="Alexander's completed home with all four characters celebrating" />
-                  <div class="svg-fallback diorama-layers">
-                    <div class="paper-layer layer-bg">
-                      <svg viewBox="0 0 480 280" class="popup-svg">
-                        <defs>
-                          <linearGradient id="finSky" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#f8d294" />
-                            <stop offset="100%" stop-color="#fcecc9" />
-                          </linearGradient>
-                        </defs>
-                        <rect x="0" y="0" width="480" height="230" rx="10" fill="url(#finSky)" />
-                        <path d="M 10 38 Q 240 82 470 38" fill="none" stroke="#8b5a2b" stroke-width="2" />
-                        <polygon points="50,46 72,50 58,68" fill="#c0392b" />
-                        <polygon points="105,54 128,57 114,75" fill="#d4af37" />
-                        <polygon points="165,60 188,62 175,80" fill="#2c7a63" />
-                        <polygon points="228,62 252,62 240,81" fill="#2e567b" />
-                        <polygon points="292,62 315,60 305,80" fill="#c0392b" />
-                        <polygon points="352,57 375,54 366,75" fill="#d4af37" />
-                        <polygon points="408,50 430,46 422,68" fill="#a25a7a" />
-                        <g transform="translate(135, 76)">
-                          <rect x="14" y="50" width="182" height="94" rx="4" fill="#fff7e5" stroke="#7d4a26" stroke-width="2.6" />
-                          <polygon points="0,56 105,4 210,56" fill="#9c3926" stroke="#f0d188" stroke-width="2.5" />
-                          <rect x="30" y="68" width="34" height="26" rx="2" fill="#ffe184" stroke="#7d4a26" stroke-width="2" />
-                          <rect x="146" y="68" width="34" height="26" rx="2" fill="#ffe184" stroke="#7d4a26" stroke-width="2" />
-                          <path d="M 88 144 L 88 102 A 17 17 0 0 1 122 102 L 122 144 Z" fill="#6f3b1e" stroke="#d4af37" stroke-width="2" />
-                          <rect x="52" y="34" width="106" height="18" rx="9" fill="#d4af37" />
-                          <text x="105" y="46.5" text-anchor="middle" fill="#3a1b0d" font-size="9.5" font-weight="800" font-family="Cinzel, serif">NEUES ZUHAUSE</text>
-                        </g>
-                      </svg>
-                    </div>
-
-                    <div class="paper-layer layer-fg">
-                      <svg viewBox="0 0 480 280" class="popup-svg">
-                        <path d="M 10 220 L 470 220 L 456 266 L 24 266 Z" fill="#7aa05e" stroke="#4f7439" stroke-width="2" />
-                        <g transform="translate(68, 162)">
-                          <circle cx="24" cy="18" r="14" fill="#f5cfb0" stroke="#8a5a32" stroke-width="1.6" />
-                          <path d="M 10 15 Q 24 1 38 15 Z" fill="#8b5a2b" />
-                          <rect x="10" y="32" width="28" height="36" rx="6" fill="#2e567b" />
-                          <text x="24" y="82" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800" font-family="Nunito, sans-serif">Alexander</text>
-                        </g>
-                        <g transform="translate(166, 162)">
-                          <circle cx="24" cy="18" r="14" fill="#d79f72" stroke="#7c5030" stroke-width="1.6" />
-                          <path d="M 10 15 Q 24 1 38 15 Z" fill="#231c18" />
-                          <rect x="10" y="32" width="28" height="36" rx="6" fill="#2c7a63" />
-                          <text x="24" y="82" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800" font-family="Nunito, sans-serif">Hakim</text>
-                        </g>
-                        <g transform="translate(264, 162)">
-                          <circle cx="24" cy="18" r="14" fill="#f3caa9" stroke="#996949" stroke-width="1.6" />
-                          <path d="M 10 15 Q 24 1 38 15 Z" fill="#5e331b" />
-                          <rect x="10" y="32" width="28" height="36" rx="6" fill="#8b3446" />
-                          <text x="24" y="82" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800" font-family="Nunito, sans-serif">Martina</text>
-                        </g>
-                        <g transform="translate(362, 162)">
-                          <circle cx="24" cy="18" r="15" fill="#d9a05b" stroke="#8a5a24" stroke-width="1.6" />
-                          <circle cx="24" cy="19" r="10.5" fill="#d9a47a" />
-                          <rect x="10" y="32" width="28" height="36" rx="6" fill="#a25a7a" />
-                          <text x="24" y="82" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800" font-family="Nunito, sans-serif">Amirah</text>
-                        </g>
-                      </svg>
-                    </div>
-                  </div>
-                  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
-                </div>
-
-                <div class="scene-footer-card">
-                  <div class="vocab-strip">
-                    <span><strong>Vielen Dank!</strong> (Thank you very much!)</span>
-                    <span><strong>Ende</strong> (The End)</span>
-                  </div>
-                  <button class="mini-sfx-btn" id="celebrateBtn" type="button">🎉 Celebrate</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="book-spine-crease" aria-hidden="true"></div>
-
-            <div class="paper-half paper-right">
-              <div class="paper-border final-right-layout">
-                <div class="final-banner">
-                  <p class="final-kicker">GROUP 1 · GERMAN ROLE-PLAY</p>
-                  <h2 class="final-title">Vielen Dank!</h2>
-                  <p class="final-sub">Thank You For Watching · Ende der Geschichte</p>
-                </div>
-
-                <div class="dialogue-topbar">
-                  <span class="chapter-mini">Abschluss · Finale</span>
-                  <button class="scene-play-btn" data-narrate="5" type="button">▶ Deutsch anhören</button>
-                </div>
-
-                <div class="dialogue-list">
-                  <article class="speech-bubble char-alexander" data-de="Endlich bin ich zu Hause! Mein neues Haus in Malaysia ist wunderschön.">
-                    <div class="bubble-meta">
-                      <span class="avatar-dot">A</span>
-                      <strong>Alexander</strong>
-                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
-                    </div>
-                    <p class="de-line">„Endlich bin ich zu Hause! Mein neues Haus in Malaysia ist wunderschön.“</p>
-                    <p class="en-line">“Finally I am home! My new house in Malaysia is wonderful.”</p>
-                  </article>
-
-                  <article class="speech-bubble char-hakim" data-de="Herzlichen Glückwunsch, Alexander! Willkommen in deinem neuen Zuhause!">
-                    <div class="bubble-meta">
-                      <span class="avatar-dot">H</span>
-                      <strong>Hakim</strong>
-                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
-                    </div>
-                    <p class="de-line">„Herzlichen Glückwunsch, Alexander! Willkommen in deinem neuen Zuhause!“</p>
-                    <p class="en-line">“Congratulations, Alexander! Welcome to your new home!”</p>
-                  </article>
-
-                  <article class="speech-bubble char-martina" data-de="Alles Gute im neuen Haus! Vielen Dank für Ihre Aufmerksamkeit und bis bald!">
-                    <div class="bubble-meta">
-                      <span class="avatar-dot">M</span>
-                      <strong>Martina &amp; Amirah</strong>
-                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
-                    </div>
-                    <p class="de-line">„Alles Gute im neuen Haus! Vielen Dank für Ihre Aufmerksamkeit und bis bald!“</p>
-                    <p class="en-line">“All the best in the new house! Thank you very much for your attention and see you soon!”</p>
-                  </article>
-                </div>
-
-                <div class="final-actions">
-                  <button class="restart-btn" id="restartBookBtn" type="button">↺ Close Book &amp; Return to Cover</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="page-stack-right" aria-hidden="true"></div>
-          </div>
-        </section>
-      </div>
-    </main>
-
-    <!-- BOTTOM NAVIGATION BAR -->
-    <footer class="bottom-nav" aria-label="Page Navigation">
-      <button class="nav-pill-btn" id="prevBtn" type="button" disabled>← Previous</button>
-
-      <div class="page-status">
-        <span class="page-indicator" id="pageIndicator">Cover · Page 1 / 6</span>
-        <div class="progress-dots" id="progressDots" aria-hidden="true">
-          <span class="dot is-active"></span>
-          <span class="dot"></span>
-          <span class="dot"></span>
-          <span class="dot"></span>
-          <span class="dot"></span>
-          <span class="dot"></span>
-        </div>
-      </div>
-
-      <button class="nav-pill-btn primary-nav" id="nextBtn" type="button">Open Book →</button>
-    </footer>
+      <button class="nav-btn" id="musicBtn" type="button" title="Toggle Adaptive Music (M)">
+        🎵 <span class="lbl">Musik</span>
+      </button>
+      <button class="nav-btn" id="fireworksBtn" type="button" title="Launch Fireworks (Space)">
+        🎆 <span class="lbl">Feuerwerk</span>
+      </button>
+      <button class="nav-btn" id="mixerToggleBtn" type="button" title="Open Sound Mixer">
+        🎛 <span class="lbl">Mixer</span>
+      </button>
+      <button class="nav-btn" id="fullscreenBtn" type="button" title="Fullscreen (F)">⛶</button>
+    </div>
+  </header>
+
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
   </div>
 
-  <!-- Optional Local Audio Files (auto-fallback to Web Audio / Web Speech if missing) -->
-  <audio id="bgMusicFile" src="audio/background.mp3" loop preload="none"></audio>
+  <!-- =================================================================== -->
+  <!-- ADJUSTABLE SOUND MIXER POPOVER                                      -->
+  <!-- =================================================================== -->
+  <aside class="mixer-popover" id="mixerPopover" aria-label="Sound Mixer">
+    <div class="mixer-header">
+      <h3>🎛 Sound Mixer &amp; FX</h3>
+      <button class="mixer-close" id="mixerCloseBtn" type="button" aria-label="Close Mixer">✕</button>
+    </div>
 
-  <script src="script.js"></script>
+    <div class="mixer-section">
+      <span class="mixer-section-title">Volume, Tempo &amp; Zoom</span>
+      <div class="slider-row">
+        <span>🔊 Master</span>
+        <input class="mixer-slider" id="masterSlider" type="range" min="0" max="1.5" step="0.05" value="1.15" />
+        <span class="slider-val" id="masterVal">115%</span>
+      </div>
+      <div class="slider-row">
+        <span>🎵 Musik</span>
+        <input class="mixer-slider" id="musicSlider" type="range" min="0" max="1.4" step="0.05" value="0.85" />
+        <span class="slider-val" id="musicVal">85%</span>
+      </div>
+      <div class="slider-row">
+        <span>🌿 Ambience</span>
+        <input class="mixer-slider" id="ambienceSlider" type="range" min="0" max="1.4" step="0.05" value="0.75" />
+        <span class="slider-val" id="ambienceVal">75%</span>
+      </div>
+      <div class="slider-row">
+        <span>✨ SFX</span>
+        <input class="mixer-slider" id="sfxSlider" type="range" min="0" max="1.5" step="0.05" value="1.2" />
+        <span class="slider-val" id="sfxVal">120%</span>
+      </div>
+      <div class="slider-row">
+        <span>⚡ Tempo</span>
+        <input class="mixer-slider" id="speedSlider" type="range" min="0.6" max="1.6" step="0.05" value="1.0" />
+        <span class="slider-val" id="speedVal">1.00x</span>
+      </div>
+      <div class="slider-row">
+        <span>🔍 Zoom</span>
+        <input class="mixer-slider" id="zoomSlider" type="range" min="0.85" max="1.40" step="0.05" value="1.15" />
+        <span class="slider-val" id="zoomSliderVal">115%</span>
+      </div>
+    </div>
+
+    <div class="mixer-section">
+      <span class="mixer-section-title">Adaptive Situation Audio</span>
+      <label class="toggle-row">
+        <span>Auto-Situation Music per Scene</span>
+        <input type="checkbox" id="autoMoodToggle" checked />
+      </label>
+      <label class="toggle-row">
+        <span>Auto Scene-Entry Sound Effect</span>
+        <input type="checkbox" id="autoSfxToggle" checked />
+      </label>
+      <div class="mood-select-row">
+        <select class="mood-select" id="moodSelect" aria-label="Manual Music Mood">
+          <option value="cover">Cover: Storybook Harp</option>
+          <option value="scene1">Scene 1: Upbeat City Call</option>
+          <option value="scene2">Scene 2: Office Bossa + Clock</option>
+          <option value="scene3a">Scene 3A: Grand Waltz</option>
+          <option value="scene3b">Scene 3B: Gentle Soft Piano</option>
+          <option value="scene3c">Scene 3C: Sunny Acoustic + Birds</option>
+          <option value="scene4">Scene 4: Upbeat Showroom Pop</option>
+          <option value="ende">Ende: Celebration Fanfare</option>
+        </select>
+        <button class="nav-btn" id="uploadMp3Btn" type="button" title="Upload Custom MP3">📁 MP3</button>
+        <input type="file" id="mp3FileInput" accept="audio/*" hidden />
+      </div>
+    </div>
+
+    <div class="mixer-section">
+      <span class="mixer-section-title">Situational Soundboard (9 Pads)</span>
+      <div class="sfx-grid">
+        <button class="sfx-pad" data-sfx="phone" type="button">📞 Telefon</button>
+        <button class="sfx-pad" data-sfx="doorbell" type="button">🔔 Klingel</button>
+        <button class="sfx-pad" data-sfx="expensive" type="button">😮 Zu teuer</button>
+        <button class="sfx-pad" data-sfx="rest" type="button">🤒 Ruhe</button>
+        <button class="sfx-pad" data-sfx="perfect" type="button">✨ Perfekt!</button>
+        <button class="sfx-pad" data-sfx="cash" type="button">💰 Kasse</button>
+        <button class="sfx-pad" data-sfx="firework" type="button">🎆 Feuerwerk</button>
+        <button class="sfx-pad" data-sfx="applause" type="button">👏 Applaus</button>
+        <button class="sfx-pad" data-sfx="page" type="button">📖 Seite</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =================================================================== -->
+  <!-- FULL-SCREEN 3D POP-UP BOOK STAGE                                    -->
+  <!-- =================================================================== -->
+  <main class="stage-viewport sky-cover" id="stageViewport">
+    <canvas id="fireworksCanvas" aria-hidden="true"></canvas>
+
+    <!-- Shared SVG Die-Cut Paper Filter Definitions -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <filter id="paperCut" x="-10%" y="-10%" width="120%" height="125%">
+          <feMorphology in="SourceAlpha" result="DILATED" operator="dilate" radius="4.5" />
+          <feFlood flood-color="#ffffff" flood-opacity="1" result="WHITE" />
+          <feComposite in="WHITE" in2="DILATED" operator="in" result="OUTLINE" />
+          <feDropShadow in="OUTLINE" dx="0" dy="9" stdDeviation="6" flood-color="#1b0d06" flood-opacity="0.34" result="SHADOW" />
+          <feMerge>
+            <feMergeNode in="SHADOW" />
+            <feMergeNode in="OUTLINE" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
+          <feDropShadow dx="0" dy="8" stdDeviation="5" flood-color="#1b0d06" flood-opacity="0.32" />
+        </filter>
+      </defs>
+    </svg>
+
+    <div class="book-rig" id="bookRig">
+      <!-- =============================================================== -->
+      <!-- PAGE 0: EMBOSSED LEATHER & GOLD-FOIL 3D POP-UP COVER            -->
+      <!-- =============================================================== -->
+      <section class="popup-scene is-active" data-scene="0" aria-label="Book Cover">
+        <div class="cover-stage">
+          <div class="cover-book">
+            <div class="cover-spine-ridges" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="cover-gold-frame">
+              <p class="cover-kicker">UiTM · TGC451 – Introductory German (Level II) · Group 1</p>
+              <div>
+                <h1 class="cover-title">A NEW HOME IN MALAYSIA</h1>
+                <p class="cover-sub">Ein neues Zuhause in Malaysia</p>
+              </div>
+
+              <!-- 3D Pop-Up House Emblem Bridging Berlin & Malaysia -->
+              <div class="cover-emblem-box">
+                <svg viewBox="0 0 520 240" width="100%" height="100%">
+                  <defs>
+                    <linearGradient id="covArch" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#fde8bc" />
+                      <stop offset="100%" stop-color="#e5b363" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M 28 222 L 28 112 A 232 104 0 0 1 492 112 L 492 222 Z" fill="url(#covArch)" stroke="#f5c542" stroke-width="4" />
+                  <!-- Berlin Silhouette Left -->
+                  <g fill="#9e6b3b" opacity="0.65">
+                    <rect x="64" y="138" width="66" height="48" rx="2" />
+                    <rect x="72" y="116" width="8" height="24" />
+                    <rect x="86" y="116" width="8" height="24" />
+                    <rect x="100" y="116" width="8" height="24" />
+                    <rect x="114" y="116" width="8" height="24" />
+                    <rect x="60" y="110" width="74" height="8" />
+                    <rect x="148" y="64" width="4" height="122" />
+                    <circle cx="150" cy="100" r="11" />
+                  </g>
+                  <!-- KL Petronas Silhouette Right -->
+                  <g fill="#9e6b3b" opacity="0.65">
+                    <polygon points="384,186 394,58 404,186" />
+                    <polygon points="418,186 428,58 438,186" />
+                    <rect x="394" y="122" width="34" height="6" />
+                  </g>
+                  <!-- Green Paper Hills -->
+                  <path d="M 28 222 Q 145 162 260 186 Q 375 162 492 222 Z" fill="#6d994e" />
+                  <path d="M 28 222 Q 180 190 260 202 Q 345 190 492 222 Z" fill="#4c7335" />
+                  <!-- Center 3D Pop-up House -->
+                  <g class="float-slow" filter="url(#paperCut)">
+                    <rect x="192" y="116" width="136" height="82" rx="4" fill="#fff7e6" stroke="#7c4620" stroke-width="3" />
+                    <polygon points="172,122 260,58 348,122" fill="#b33926" stroke="#f5c542" stroke-width="3" />
+                    <rect x="206" y="130" width="26" height="22" rx="3" fill="#ffe07d" stroke="#7c4620" stroke-width="2" />
+                    <rect x="288" y="130" width="26" height="22" rx="3" fill="#ffe07d" stroke="#7c4620" stroke-width="2" />
+                    <path d="M 244 198 L 244 156 A 16 16 0 0 1 276 156 L 276 198 Z" fill="#6e3619" stroke="#f5c542" stroke-width="2.5" />
+                    <rect x="218" y="92" width="84" height="19" rx="9.5" fill="#f5c542" />
+                    <text x="260" y="105" text-anchor="middle" font-family="Cinzel, serif" font-size="10.5" font-weight="800" fill="#3a1709">ZUHAUSE</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="cover-members">
+                <span>1. Ija Husna binti Ruslan</span>
+                <span>2. Danish Hakim bin Mohd Azziddin</span>
+                <span>3. Nur Nylam Balqis binti Mohd Nafis</span>
+                <span>4. Muhammad Farhan Hakimi bin Mohd Radzi</span>
+              </div>
+
+              <p class="cover-lecturer">Prepared for: Frau Siti Saleha binti Sanusi</p>
+
+              <button class="open-book-btn" id="openBookBtn" type="button">Buch öffnen →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- PAGE 1: 1. BERLIN ↔ MALAYSIA (SPLIT-WORLD TELEPHONE POP-UP)     -->
+      <!-- =============================================================== -->
+      <section class="popup-scene" data-scene="1" aria-label="1. Berlin und Malaysia">
+        <div class="scene-canvas">
+          <svg class="scene-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax meet">
+            <!-- Open 3D Book Base Spread -->
+            <g>
+              <polygon points="45,672 1155,672 1085,540 115,540" fill="#f7eed9" stroke="#d9c6a1" stroke-width="3" />
+              <polygon points="45,672 1155,672 1155,692 45,692" fill="#d9c39b" />
+              <polygon points="115,540 600,540 600,664 62,664" fill="#9bc29e" />
+              <polygon points="600,540 1085,540 1138,664 600,664" fill="#7ebd6e" />
+              <line x1="600" y1="538" x2="600" y2="692" stroke="#b89f76" stroke-width="4" />
+            </g>
+
+            <!-- Sky Paper Backdrop Cards -->
+            <g filter="url(#softShadow)">
+              <polygon points="118,540 90,72 595,72 598,540" fill="#cde6f7" stroke="#ffffff" stroke-width="6" />
+              <polygon points="602,540 605,72 1110,72 1082,540" fill="#ffe2a8" stroke="#ffffff" stroke-width="6" />
+            </g>
+
+            <!-- Clouds & Tropical Sun -->
+            <g filter="url(#paperCut)" class="float-slow">
+              <path d="M 165 148 Q 165 120 198 120 Q 214 96 248 106 Q 278 106 284 132 Q 305 135 300 156 L 165 156 Z" fill="#ffffff" />
+              <circle cx="985" cy="148" r="54" fill="#ffcf4d" />
+              <circle cx="985" cy="148" r="40" fill="#ffe785" />
+            </g>
+
+            <!-- LEFT WORLD: BERLIN (Fernsehturm, Brandenburg Gate, Buildings, German Flag) -->
+            <g filter="url(#paperCut)">
+              <!-- Fernsehturm -->
+              <rect x="468" y="135" width="12" height="395" fill="#90a4b7" />
+              <polygon points="464,530 484,530 478,430 470,430" fill="#73879b" />
+              <circle cx="474" cy="235" r="36" fill="#cfdbe6" stroke="#73879b" stroke-width="3" />
+              <rect x="472" y="88" width="4" height="52" fill="#d94e4e" />
+              <!-- European Buildings -->
+              <rect x="128" y="290" width="108" height="240" rx="4" fill="#e6d3b3" stroke="#9c7e54" stroke-width="3" />
+              <polygon points="122,294 182,238 242,294" fill="#a84a36" />
+              <rect x="148" y="318" width="24" height="32" fill="#6b9cc4" />
+              <rect x="192" y="318" width="24" height="32" fill="#6b9cc4" />
+              <rect x="148" y="370" width="24" height="32" fill="#6b9cc4" />
+              <rect x="192" y="370" width="24" height="32" fill="#6b9cc4" />
+              <rect x="148" y="422" width="24" height="32" fill="#ffe082" />
+              <rect x="192" y="422" width="24" height="32" fill="#ffe082" />
+              <!-- Brandenburg Gate -->
+              <rect x="242" y="378" width="210" height="152" fill="#e8dcc4" stroke="#9e8c6c" stroke-width="3" />
+              <rect x="234" y="352" width="226" height="28" fill="#d8c8a8" stroke="#9e8c6c" stroke-width="3" />
+              <rect x="292" y="328" width="110" height="24" fill="#cbb994" stroke="#9e8c6c" stroke-width="3" />
+              <!-- Columns -->
+              <rect x="255" y="380" width="16" height="150" fill="#f7f0e0" />
+              <rect x="294" y="380" width="16" height="150" fill="#f7f0e0" />
+              <rect x="334" y="380" width="16" height="150" fill="#f7f0e0" />
+              <rect x="374" y="380" width="16" height="150" fill="#f7f0e0" />
+              <rect x="414" y="380" width="16" height="150" fill="#f7f0e0" />
+              <!-- Quadriga silhouette -->
+              <path d="M 322 328 Q 347 296 372 328 Z" fill="#467a63" />
+            </g>
+
+            <!-- German Flag & Berlin Badge -->
+            <g filter="url(#paperCut)">
+              <rect x="125" y="555" width="230" height="58" rx="14" fill="#2b425c" />
+              <rect x="143" y="569" width="44" height="10" fill="#1a1a1a" />
+              <rect x="143" y="579" width="44" height="10" fill="#dd0000" />
+              <rect x="143" y="589" width="44" height="10" fill="#ffce00" />
+              <text x="268" y="592" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="25" font-weight="700">BERLIN</text>
+            </g>
+
+            <!-- RIGHT WORLD: MALAYSIA (Petronas Twin Towers, Palm Trees, Malaysian Flag) -->
+            <g filter="url(#paperCut)">
+              <!-- Petronas Twin Towers -->
+              <polygon points="695,530 715,180 735,120 755,180 775,530" fill="#d8e7f0" stroke="#6f91a8" stroke-width="3" />
+              <polygon points="825,530 845,180 865,120 885,180 905,530" fill="#d8e7f0" stroke="#6f91a8" stroke-width="3" />
+              <!-- Spires -->
+              <rect x="733" y="76" width="4" height="46" fill="#6f91a8" />
+              <rect x="863" y="76" width="4" height="46" fill="#6f91a8" />
+              <!-- Skybridge -->
+              <rect x="752" y="302" width="96" height="16" fill="#89a9bf" stroke="#537287" stroke-width="2" />
+              <polygon points="782,318 800,368 818,318" fill="none" stroke="#537287" stroke-width="4" />
+              <!-- Horizontal bands -->
+              <line x1="712" y1="240" x2="758" y2="240" stroke="#8eb0c7" stroke-width="4" />
+              <line x1="708" y1="300" x2="762" y2="300" stroke="#8eb0c7" stroke-width="4" />
+              <line x1="704" y1="360" x2="766" y2="360" stroke="#8eb0c7" stroke-width="4" />
+              <line x1="700" y1="420" x2="770" y2="420" stroke="#8eb0c7" stroke-width="4" />
+              <line x1="842" y1="240" x2="888" y2="240" stroke="#8eb0c7" stroke-width="4" />
+              <line x1="838" y1="300" x2="892" y2="300" stroke="#8eb0c7" stroke-width="4" />
+              <line x1="834" y1="360" x2="896" y2="360" stroke="#8eb0c7" stroke-width="4" />
+              <line x1="830" y1="420" x2="900" y2="420" stroke="#8eb0c7" stroke-width="4" />
+
+              <!-- Palm Trees Right -->
+              <path d="M 992 545 Q 982 440 1004 356" stroke="#7c4f2b" stroke-width="16" fill="none" stroke-linecap="round" />
+              <path d="M 1004 356 Q 930 330 905 375 M 1004 356 Q 960 288 1018 282 M 1004 356 Q 1072 315 1094 362 M 1004 356 Q 1054 378 1068 424" stroke="#3c8a47" stroke-width="16" fill="none" stroke-linecap="round" />
+            </g>
+
+            <!-- Malaysian Flag & Malaysia Badge -->
+            <g filter="url(#paperCut)">
+              <rect x="820" y="555" width="265" height="58" rx="14" fill="#9c3224" />
+              <!-- Simplified Jalur Gemilang -->
+              <rect x="838" y="569" width="48" height="30" fill="#ffffff" />
+              <rect x="838" y="569" width="48" height="5" fill="#cc0001" />
+              <rect x="838" y="579" width="48" height="5" fill="#cc0001" />
+              <rect x="838" y="589" width="48" height="5" fill="#cc0001" />
+              <rect x="838" y="569" width="24" height="16" fill="#010066" />
+              <circle cx="848" cy="577" r="4.5" fill="#ffcc00" />
+              <text x="984" y="592" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="25" font-weight="700">MALAYSIA</text>
+            </g>
+
+            <!-- Animated Telephone Call Signal Arc -->
+            <path class="signal-dash" d="M 330 290 Q 600 72 865 290" fill="none" stroke="#e0432b" stroke-width="8" stroke-linecap="round" />
+            <g filter="url(#paperCut)" class="pulse-ring">
+              <circle cx="600" cy="182" r="56" fill="#fff9ec" stroke="#e0432b" stroke-width="6" />
+              <text x="600" y="198" text-anchor="middle" font-size="48">📞</text>
+            </g>
+            <g filter="url(#paperCut)">
+              <rect x="470" y="560" width="260" height="48" rx="24" fill="#f5c542" />
+              <text x="600" y="591" text-anchor="middle" fill="#2b0f18" font-family="Fredoka, sans-serif" font-size="21" font-weight="700">Telefonat · Berlin ↔ MY</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- PAGE 2: 2. MARTINAS IMMOBILIENBÜRO                              -->
+      <!-- =============================================================== -->
+      <section class="popup-scene" data-scene="2" aria-label="2. Martinas Immobilienbüro">
+        <div class="scene-canvas">
+          <svg class="scene-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax meet">
+            <!-- Open Book Floor Spread -->
+            <g>
+              <polygon points="45,672 1155,672 1085,540 115,540" fill="#f7eed9" stroke="#d9c6a1" stroke-width="3" />
+              <polygon points="45,672 1155,672 1155,692 45,692" fill="#d9c39b" />
+              <polygon points="115,540 1085,540 1138,664 62,664" fill="#d8b482" />
+              <line x1="600" y1="538" x2="600" y2="692" stroke="#b89f76" stroke-width="4" />
+            </g>
+
+            <!-- Bright Agency Interior Wall -->
+            <g filter="url(#softShadow)">
+              <polygon points="110,540 90,72 1110,72 1090,540" fill="#fdf2dc" stroke="#ffffff" stroke-width="6" />
+              <!-- Office Sign Banner -->
+              <rect x="330" y="92" width="540" height="58" rx="14" fill="#7c2838" stroke="#f5c542" stroke-width="4" />
+              <text x="600" y="130" text-anchor="middle" fill="#fff7e6" font-family="Cinzel, serif" font-size="26" font-weight="800">MARTINAS IMMOBILIENBÜRO</text>
+            </g>
+
+            <!-- Sunlit Office Window (Left) -->
+            <g filter="url(#paperCut)">
+              <rect x="135" y="185" width="235" height="230" rx="10" fill="#bfe6fa" stroke="#8a562d" stroke-width="10" />
+              <circle cx="315" cy="235" r="28" fill="#ffd966" />
+              <path d="M 140 365 Q 205 320 265 352 Q 320 330 365 365 L 365 410 L 140 410 Z" fill="#79b36b" />
+              <line x1="252" y1="185" x2="252" y2="415" stroke="#8a562d" stroke-width="7" />
+              <line x1="135" y1="300" x2="370" y2="300" stroke="#8a562d" stroke-width="7" />
+            </g>
+
+            <!-- Property Listing Wall Board: "3 Reihenhäuser" (Center) -->
+            <g filter="url(#paperCut)">
+              <rect x="410" y="185" width="320" height="225" rx="12" fill="#fffdf7" stroke="#9e6d36" stroke-width="8" />
+              <rect x="410" y="185" width="320" height="44" rx="8" fill="#2c6e58" />
+              <text x="570" y="214" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="21" font-weight="700">3 REIHENHÄUSER</text>
+              <!-- 3 Mini House Cards -->
+              <g transform="translate(426, 245)">
+                <rect width="88" height="142" rx="8" fill="#f7e4d4" stroke="#c7523c" stroke-width="2.5" />
+                <polygon points="14,52 44,22 74,52" fill="#c7523c" />
+                <rect x="20" y="52" width="48" height="36" fill="#fff" />
+                <text x="44" y="108" text-anchor="middle" fill="#3a1910" font-size="13" font-weight="900">1. Haus</text>
+                <text x="44" y="128" text-anchor="middle" fill="#c7523c" font-size="12" font-weight="800">RM 2.500</text>
+              </g>
+              <g transform="translate(526, 245)">
+                <rect width="88" height="142" rx="8" fill="#e8f0f5" stroke="#537c99" stroke-width="2.5" />
+                <polygon points="18,58 44,34 70,58" fill="#537c99" />
+                <rect x="24" y="58" width="40" height="30" fill="#fff" />
+                <text x="44" y="108" text-anchor="middle" fill="#233747" font-size="13" font-weight="900">2. Haus</text>
+                <text x="44" y="128" text-anchor="middle" fill="#537c99" font-size="12" font-weight="800">RM 900</text>
+              </g>
+              <g transform="translate(626, 245)">
+                <rect width="88" height="142" rx="8" fill="#fff4cf" stroke="#d99a1e" stroke-width="3" />
+                <polygon points="14,52 44,22 74,52" fill="#2c7a5b" />
+                <rect x="20" y="52" width="48" height="36" fill="#fff" />
+                <text x="44" y="108" text-anchor="middle" fill="#2b1708" font-size="13" font-weight="900">3. Haus ★</text>
+                <text x="44" y="128" text-anchor="middle" fill="#2c7a5b" font-size="12" font-weight="800">RM 1.500</text>
+              </g>
+            </g>
+
+            <!-- Giant Crisp Pop-Up Wall Calendar (Right) -->
+            <g filter="url(#paperCut)" class="float-slow">
+              <rect x="772" y="178" width="295" height="260" rx="16" fill="#ffffff" stroke="#b52b27" stroke-width="6" />
+              <rect x="772" y="178" width="295" height="62" rx="12" fill="#b52b27" />
+              <circle cx="826" cy="178" r="10" fill="#f5c542" />
+              <circle cx="1012" cy="178" r="10" fill="#f5c542" />
+              <text x="920" y="218" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="25" font-weight="700">TERMINKALENDER</text>
+              <text x="920" y="286" text-anchor="middle" fill="#2b0f18" font-family="Cinzel, serif" font-size="30" font-weight="800">MONTAG</text>
+              <text x="920" y="340" text-anchor="middle" fill="#b52b27" font-family="Fredoka, sans-serif" font-size="42" font-weight="700">10. MAI</text>
+              <rect x="816" y="362" width="208" height="48" rx="24" fill="#f5c542" />
+              <text x="920" y="394" text-anchor="middle" fill="#2b0f18" font-family="Fredoka, sans-serif" font-size="26" font-weight="700">10:00 UHR</text>
+            </g>
+
+            <!-- Foreground 3D Office Desk with Phone & Keys -->
+            <g filter="url(#paperCut)">
+              <rect x="275" y="472" width="650" height="30" rx="8" fill="#8f5327" stroke="#572f13" stroke-width="3" />
+              <rect x="305" y="502" width="44" height="122" fill="#6b3b19" />
+              <rect x="851" y="502" width="44" height="122" fill="#6b3b19" />
+              <rect x="349" y="502" width="502" height="92" fill="#7d4720" />
+              <!-- Desk Props -->
+              <rect x="360" y="424" width="110" height="48" rx="10" fill="#2e3b4e" />
+              <text x="415" y="458" text-anchor="middle" font-size="30">☎️</text>
+              <rect x="520" y="440" width="160" height="32" rx="6" fill="#fffdf5" stroke="#c9921a" stroke-width="3" />
+              <text x="600" y="462" text-anchor="middle" fill="#3a1c0d" font-size="16" font-weight="800">Besichtigung</text>
+              <text x="770" y="462" text-anchor="middle" font-size="42">🔑</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- PAGE 3: 3A. 1. REIHENHAUS (180 m² · 4 SZ · 2 BZ · RM 2.500)     -->
+      <!-- =============================================================== -->
+      <section class="popup-scene" data-scene="3" aria-label="3A. Das erste Reihenhaus">
+        <div class="scene-canvas">
+          <svg class="scene-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax meet">
+            <!-- Open Book Spread -->
+            <g>
+              <polygon points="45,672 1155,672 1085,540 115,540" fill="#f7eed9" stroke="#d9c6a1" stroke-width="3" />
+              <polygon points="45,672 1155,672 1155,692 45,692" fill="#d9c39b" />
+              <polygon points="115,540 1085,540 1138,664 62,664" fill="#6db55b" />
+              <polygon points="510,540 690,540 740,664 460,664" fill="#dfd2b8" />
+              <line x1="600" y1="538" x2="600" y2="692" stroke="#b89f76" stroke-width="4" />
+            </g>
+
+            <!-- Sky Backdrop -->
+            <g filter="url(#softShadow)">
+              <polygon points="110,540 90,68 1110,68 1090,540" fill="#bce6fc" stroke="#ffffff" stroke-width="6" />
+              <circle cx="990" cy="142" r="52" fill="#ffd966" />
+            </g>
+
+            <!-- Palm Trees -->
+            <g filter="url(#paperCut)">
+              <path d="M 188 552 Q 174 430 205 322" stroke="#7c4f2b" stroke-width="18" fill="none" stroke-linecap="round" />
+              <path d="M 205 322 Q 124 295 102 346 M 205 322 Q 168 250 225 245 M 205 322 Q 280 284 300 336" stroke="#3c8a47" stroke-width="18" fill="none" stroke-linecap="round" />
+              <path d="M 1015 552 Q 1030 430 998 322" stroke="#7c4f2b" stroke-width="18" fill="none" stroke-linecap="round" />
+              <path d="M 998 322 Q 920 285 900 336 M 998 322 Q 980 250 1038 252 M 998 322 Q 1076 296 1098 346" stroke="#3c8a47" stroke-width="18" fill="none" stroke-linecap="round" />
+            </g>
+
+            <!-- Grand 2-Story Terrace House (180 m²) -->
+            <g filter="url(#paperCut)">
+              <!-- Main 2-story structure -->
+              <rect x="278" y="210" width="644" height="335" rx="8" fill="#fff7e8" stroke="#7d4a28" stroke-width="4" />
+              <!-- Pitched Grand Roof -->
+              <polygon points="244,218 600,86 956,218" fill="#9c3224" stroke="#f5c542" stroke-width="4" />
+              <!-- Upper Balcony -->
+              <rect x="448" y="232" width="304" height="106" rx="6" fill="#d9eef8" stroke="#7d4a28" stroke-width="4" />
+              <rect x="448" y="310" width="304" height="28" fill="#8a5a32" />
+              <!-- Side Upper Windows -->
+              <rect x="312" y="246" width="96" height="82" rx="6" fill="#ffe28a" stroke="#7d4a28" stroke-width="4" />
+              <rect x="792" y="246" width="96" height="82" rx="6" fill="#ffe28a" stroke="#7d4a28" stroke-width="4" />
+              <!-- Ground Floor Windows & Double Doors -->
+              <rect x="312" y="392" width="128" height="96" rx="6" fill="#ffe28a" stroke="#7d4a28" stroke-width="4" />
+              <rect x="760" y="392" width="128" height="96" rx="6" fill="#ffe28a" stroke="#7d4a28" stroke-width="4" />
+              <path d="M 544 545 L 544 412 A 56 56 0 0 1 656 412 L 656 545 Z" fill="#6b3418" stroke="#f5c542" stroke-width="4" />
+              <line x1="600" y1="360" x2="600" y2="545" stroke="#f5c542" stroke-width="3" />
+              <!-- Red Tag: "Zu teuer!" -->
+              <g transform="translate(815, 118) rotate(8)">
+                <rect width="190" height="58" rx="14" fill="#d92b2b" stroke="#ffffff" stroke-width="4" />
+                <text x="95" y="38" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="27" font-weight="700">Zu teuer!</text>
+              </g>
+            </g>
+
+            <!-- Die-Cut Property Signboard -->
+            <g filter="url(#paperCut)">
+              <rect x="148" y="562" width="904" height="92" rx="18" fill="#fffdf6" stroke="#9c3224" stroke-width="5" />
+              <text x="600" y="601" text-anchor="middle" fill="#9c3224" font-family="Fredoka, sans-serif" font-size="28" font-weight="700">1. Reihenhaus · 180 m² · RM 2.500 / Monat</text>
+              <text x="600" y="636" text-anchor="middle" fill="#462b1c" font-family="Nunito, sans-serif" font-size="22" font-weight="800">4 Schlafzimmer · 1 Wohnzimmer · 1 Küche · 2 Badezimmer</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- PAGE 4: 3B. 2. REIHENHAUS (80 m² · 2 SZ · 1 BZ · RM 900)        -->
+      <!-- =============================================================== -->
+      <section class="popup-scene" data-scene="4" aria-label="3B. Das zweite Reihenhaus">
+        <div class="scene-canvas">
+          <svg class="scene-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax meet">
+            <!-- Open Book Spread -->
+            <g>
+              <polygon points="45,672 1155,672 1085,540 115,540" fill="#f7eed9" stroke="#d9c6a1" stroke-width="3" />
+              <polygon points="45,672 1155,672 1155,692 45,692" fill="#d9c39b" />
+              <polygon points="115,540 1085,540 1138,664 62,664" fill="#82b872" />
+              <line x1="600" y1="538" x2="600" y2="692" stroke="#b89f76" stroke-width="4" />
+            </g>
+
+            <!-- Soft Overcast Sky Backdrop -->
+            <g filter="url(#softShadow)">
+              <polygon points="110,540 90,68 1110,68 1090,540" fill="#d9eaf5" stroke="#ffffff" stroke-width="6" />
+            </g>
+
+            <!-- Soft Clouds -->
+            <g filter="url(#paperCut)" class="float-slow">
+              <path d="M 190 164 Q 190 132 230 132 Q 250 106 290 118 Q 324 118 332 146 Q 354 150 348 172 L 190 172 Z" fill="#ffffff" />
+              <path d="M 800 156 Q 800 128 836 128 Q 854 104 892 116 Q 922 116 928 142 Q 948 146 942 166 L 800 166 Z" fill="#ffffff" />
+            </g>
+
+            <!-- Large Shade Tree (Left) -->
+            <g filter="url(#paperCut)">
+              <rect x="206" y="375" width="38" height="170" rx="8" fill="#7c4d2b" />
+              <circle cx="225" cy="312" r="96" fill="#4f9954" />
+              <circle cx="162" cy="346" r="64" fill="#5fb064" />
+              <circle cx="288" cy="346" r="64" fill="#448749" />
+            </g>
+
+            <!-- Wooden Resting Bench Outside (Right) -->
+            <g filter="url(#paperCut)">
+              <rect x="850" y="458" width="185" height="22" rx="6" fill="#a86834" stroke="#6b3e19" stroke-width="3" />
+              <rect x="850" y="492" width="185" height="18" rx="5" fill="#945828" stroke="#6b3e19" stroke-width="3" />
+              <rect x="872" y="458" width="16" height="92" fill="#6b3e19" />
+              <rect x="998" y="458" width="16" height="92" fill="#6b3e19" />
+            </g>
+
+            <!-- Smaller 1-Story Terrace House (80 m²) -->
+            <g filter="url(#paperCut)">
+              <rect x="405" y="328" width="390" height="218" rx="8" fill="#f7f2e8" stroke="#53758c" stroke-width="4" />
+              <polygon points="372,334 600,210 828,334" fill="#53758c" stroke="#d9eaf5" stroke-width="4" />
+              <!-- Windows & Front Door -->
+              <rect x="440" y="378" width="96" height="86" rx="6" fill="#b8dff5" stroke="#53758c" stroke-width="4" />
+              <rect x="664" y="378" width="96" height="86" rx="6" fill="#b8dff5" stroke="#53758c" stroke-width="4" />
+              <rect x="562" y="416" width="76" height="130" rx="6" fill="#7c5233" stroke="#53758c" stroke-width="3" />
+              <!-- Amber Tag: "Billig, aber zu klein" -->
+              <g transform="translate(650, 152) rotate(5)">
+                <rect width="290" height="58" rx="14" fill="#e6951d" stroke="#ffffff" stroke-width="4" />
+                <text x="145" y="38" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="24" font-weight="700">Billig, aber zu klein</text>
+              </g>
+            </g>
+
+            <!-- Die-Cut Property Signboard -->
+            <g filter="url(#paperCut)">
+              <rect x="148" y="562" width="904" height="92" rx="18" fill="#fffdf6" stroke="#53758c" stroke-width="5" />
+              <text x="600" y="601" text-anchor="middle" fill="#3a596e" font-family="Fredoka, sans-serif" font-size="28" font-weight="700">2. Reihenhaus · 80 m² · RM 900 / Monat</text>
+              <text x="600" y="636" text-anchor="middle" fill="#462b1c" font-family="Nunito, sans-serif" font-size="22" font-weight="800">2 Schlafzimmer · 1 Wohnzimmer · 1 Küche · 1 Badezimmer</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- PAGE 5: 3C. 3. REIHENHAUS ★ (120 m² · 3 SZ · RM 1.500 + SHOPS) -->
+      <!-- =============================================================== -->
+      <section class="popup-scene" data-scene="5" aria-label="3C. Das dritte Reihenhaus">
+        <div class="scene-canvas">
+          <svg class="scene-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax meet">
+            <!-- Open Book Spread -->
+            <g>
+              <polygon points="45,672 1155,672 1085,540 115,540" fill="#f7eed9" stroke="#d9c6a1" stroke-width="3" />
+              <polygon points="45,672 1155,672 1155,692 45,692" fill="#d9c39b" />
+              <polygon points="115,540 1085,540 1138,664 62,664" fill="#70bd64" />
+              <line x1="600" y1="538" x2="600" y2="692" stroke="#b89f76" stroke-width="4" />
+            </g>
+
+            <!-- Sunny Sky Backdrop -->
+            <g filter="url(#softShadow)">
+              <polygon points="110,540 90,68 1110,68 1090,540" fill="#c7ecff" stroke="#ffffff" stroke-width="6" />
+              <circle cx="195" cy="145" r="52" fill="#ffd952" />
+            </g>
+
+            <!-- SUPERMARKT (Left) -->
+            <g filter="url(#paperCut)">
+              <rect x="112" y="324" width="212" height="218" rx="8" fill="#fff6e0" stroke="#2c7a5b" stroke-width="4" />
+              <rect x="104" y="294" width="228" height="44" rx="8" fill="#2c7a5b" />
+              <text x="218" y="324" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="22" font-weight="700">SUPERMARKT</text>
+              <rect x="134" y="366" width="168" height="82" rx="6" fill="#bce6fa" stroke="#2c7a5b" stroke-width="3" />
+              <text x="218" y="422" text-anchor="middle" font-size="42">🛒</text>
+              <rect x="182" y="462" width="72" height="80" fill="#2c7a5b" />
+            </g>
+
+            <!-- COZY CAFÉ (Right) -->
+            <g filter="url(#paperCut)">
+              <rect x="876" y="336" width="212" height="206" rx="8" fill="#fff4e4" stroke="#8f4b28" stroke-width="4" />
+              <path d="M 866 340 L 1098 340 L 1084 296 L 880 296 Z" fill="#c7432e" />
+              <text x="982" y="328" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="24" font-weight="700">CAFÉ ☕</text>
+              <rect x="900" y="368" width="164" height="80" rx="6" fill="#ffe6a8" stroke="#8f4b28" stroke-width="3" />
+              <rect x="946" y="462" width="72" height="80" fill="#7c3e20" />
+            </g>
+
+            <!-- CHARMING 2-STORY 3. REIHENHAUS ★ (Center) -->
+            <g filter="url(#paperCut)">
+              <rect x="364" y="218" width="472" height="328" rx="8" fill="#fff9eb" stroke="#7d4a26" stroke-width="4" />
+              <polygon points="332,226 600,98 868,226" fill="#2c7a5b" stroke="#f5c542" stroke-width="4" />
+              <!-- Golden Ribbon: Alexanders Wahl ★ -->
+              <rect x="442" y="138" width="316" height="44" rx="22" fill="#f5c542" stroke="#7c4618" stroke-width="3" />
+              <text x="600" y="168" text-anchor="middle" fill="#2b0f18" font-family="Fredoka, sans-serif" font-size="23" font-weight="700">★ Alexanders Wahl ★</text>
+
+              <!-- Upper Bedrooms -->
+              <rect x="396" y="250" width="110" height="86" rx="6" fill="#ffe28a" stroke="#7d4a26" stroke-width="3.5" />
+              <rect x="545" y="250" width="110" height="86" rx="6" fill="#ffe28a" stroke="#7d4a26" stroke-width="3.5" />
+              <rect x="694" y="250" width="110" height="86" rx="6" fill="#ffe28a" stroke="#7d4a26" stroke-width="3.5" />
+
+              <!-- Ground Floor: Front Door + Visible Kitchen Window (Kühlschrank & Herd) -->
+              <path d="M 412 546 L 412 418 A 48 48 0 0 1 508 418 L 508 546 Z" fill="#6e3619" stroke="#f5c542" stroke-width="4" />
+              <!-- Kitchen Window -->
+              <rect x="545" y="382" width="260" height="122" rx="8" fill="#fff2cc" stroke="#7d4a26" stroke-width="4" />
+              <!-- Kühlschrank -->
+              <rect x="568" y="402" width="54" height="96" rx="5" fill="#d9eef7" stroke="#4a6c80" stroke-width="3" />
+              <line x1="568" y1="436" x2="622" y2="436" stroke="#4a6c80" stroke-width="3" />
+              <text x="595" y="492" text-anchor="middle" fill="#233747" font-size="11" font-weight="900">Kühlschrank</text>
+              <!-- Herd -->
+              <rect x="650" y="424" width="134" height="74" rx="5" fill="#eef4f7" stroke="#4a6c80" stroke-width="3" />
+              <rect x="668" y="446" width="98" height="40" rx="4" fill="#3a4c59" />
+              <text x="717" y="416" text-anchor="middle" fill="#233747" font-size="12" font-weight="900">Küche + Herd</text>
+            </g>
+
+            <!-- Die-Cut Property Signboard -->
+            <g filter="url(#paperCut)">
+              <rect x="122" y="562" width="956" height="92" rx="18" fill="#fffdf6" stroke="#2c7a5b" stroke-width="5" />
+              <text x="600" y="601" text-anchor="middle" fill="#216148" font-family="Fredoka, sans-serif" font-size="27" font-weight="700">3. Reihenhaus ★ · 120 m² · RM 1.500 / Monat · Ruhige Umgebung</text>
+              <text x="600" y="636" text-anchor="middle" fill="#462b1c" font-family="Nunito, sans-serif" font-size="21" font-weight="800">3 Schlafzimmer (15 m²) · 2 Badezimmer · Kühlschrank &amp; Herd · Supermarkt &amp; Café</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- PAGE 6: 4. AMIRAHS MÖBELHAUS (CLICKABLE FURNITURE SHOWROOM)     -->
+      <!-- =============================================================== -->
+      <section class="popup-scene" data-scene="6" aria-label="4. Amirahs Möbelhaus">
+        <div class="scene-canvas">
+          <svg class="scene-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax meet">
+            <!-- Open Book Showroom Floor -->
+            <g>
+              <polygon points="45,672 1155,672 1085,540 115,540" fill="#f7eed9" stroke="#d9c6a1" stroke-width="3" />
+              <polygon points="45,672 1155,672 1155,692 45,692" fill="#d9c39b" />
+              <polygon points="115,540 1085,540 1138,664 62,664" fill="#d6ae7b" />
+              <line x1="600" y1="538" x2="600" y2="692" stroke="#b89f76" stroke-width="4" />
+            </g>
+
+            <!-- Showroom Wall & Banner -->
+            <g filter="url(#softShadow)">
+              <polygon points="110,540 90,68 1110,68 1090,540" fill="#fff3de" stroke="#ffffff" stroke-width="6" />
+              <rect x="295" y="88" width="610" height="58" rx="14" fill="#8f3650" stroke="#f5c542" stroke-width="4" />
+              <text x="600" y="127" text-anchor="middle" fill="#fff9ec" font-family="Cinzel, serif" font-size="28" font-weight="800">AMIRAHS MÖBELHAUS</text>
+            </g>
+
+            <!-- 1. Kleiderschränke (Top Left) -->
+            <g class="furn-item" data-label="2 Kleiderschränke (Wardrobes)" filter="url(#paperCut)">
+              <rect x="130" y="192" width="128" height="190" rx="8" fill="#a86838" stroke="#663918" stroke-width="4" />
+              <line x1="194" y1="192" x2="194" y2="382" stroke="#663918" stroke-width="4" />
+              <circle cx="182" cy="288" r="5" fill="#f5c542" />
+              <circle cx="206" cy="288" r="5" fill="#f5c542" />
+              <text x="194" y="406" text-anchor="middle" fill="#462510" font-size="16" font-weight="900">Kleiderschränke</text>
+            </g>
+
+            <!-- 2. Kommode -->
+            <g class="furn-item" data-label="1 Kommode (Dresser)" filter="url(#paperCut)">
+              <rect x="282" y="276" width="124" height="106" rx="8" fill="#c7844c" stroke="#70431d" stroke-width="4" />
+              <line x1="282" y1="312" x2="406" y2="312" stroke="#70431d" stroke-width="3" />
+              <line x1="282" y1="348" x2="406" y2="348" stroke="#70431d" stroke-width="3" />
+              <text x="344" y="406" text-anchor="middle" fill="#462510" font-size="16" font-weight="900">Kommode</text>
+            </g>
+
+            <!-- 3. Bett (RM 800) -->
+            <g class="furn-item" data-label="3 Betten · Das Bett kostet RM 800!" filter="url(#paperCut)">
+              <rect x="430" y="264" width="210" height="118" rx="10" fill="#7c4522" stroke="#4f2810" stroke-width="4" />
+              <rect x="442" y="294" width="186" height="72" rx="8" fill="#3a89b5" />
+              <rect x="454" y="276" width="72" height="28" rx="8" fill="#ffffff" />
+              <rect x="540" y="276" width="72" height="28" rx="8" fill="#ffffff" />
+              <rect x="486" y="232" width="98" height="28" rx="14" fill="#f5c542" />
+              <text x="535" y="251" text-anchor="middle" fill="#2b0f18" font-size="15" font-weight="900">RM 800</text>
+              <text x="535" y="406" text-anchor="middle" fill="#462510" font-size="16" font-weight="900">Bett (3x)</text>
+            </g>
+
+            <!-- 4. Fernseher (TV) -->
+            <g class="furn-item" data-label="Der Fernseher (New TV)" filter="url(#paperCut)">
+              <rect x="676" y="216" width="194" height="118" rx="10" fill="#25303d" stroke="#141a21" stroke-width="4" />
+              <rect x="688" y="228" width="170" height="92" rx="4" fill="#5bc0eb" />
+              <rect x="752" y="334" width="42" height="22" fill="#25303d" />
+              <rect x="722" y="356" width="102" height="12" rx="6" fill="#25303d" />
+              <text x="773" y="394" text-anchor="middle" fill="#462510" font-size="16" font-weight="900">Fernseher</text>
+            </g>
+
+            <!-- 5. Waschmaschine -->
+            <g class="furn-item" data-label="Die Waschmaschine (Washing Machine)" filter="url(#paperCut)">
+              <rect x="910" y="238" width="142" height="146" rx="10" fill="#f0f6fa" stroke="#53758c" stroke-width="4" />
+              <rect x="926" y="252" width="110" height="20" rx="4" fill="#c9dce8" />
+              <circle cx="981" cy="326" r="40" fill="#89c9e8" stroke="#53758c" stroke-width="6" />
+              <text x="981" y="408" text-anchor="middle" fill="#462510" font-size="16" font-weight="900">Waschmaschine</text>
+            </g>
+
+            <!-- 6. Teppich (Rug) -->
+            <g class="furn-item" data-label="Der Teppich (Cozy Rug)" filter="url(#paperCut)">
+              <polygon points="355,542 845,542 885,590 315,590" fill="#c44536" stroke="#f5c542" stroke-width="4" />
+              <text x="600" y="574" text-anchor="middle" fill="#fff6e0" font-size="17" font-weight="900">Teppich</text>
+            </g>
+
+            <!-- 7. Sofa (Bottom Left) -->
+            <g class="furn-item" data-label="Das Sofa (Living Room Sofa)" filter="url(#paperCut)">
+              <rect x="148" y="456" width="234" height="84" rx="14" fill="#9c4527" stroke="#592210" stroke-width="4" />
+              <rect x="132" y="484" width="32" height="62" rx="10" fill="#7d321a" stroke="#592210" stroke-width="4" />
+              <rect x="366" y="484" width="32" height="62" rx="10" fill="#7d321a" stroke="#592210" stroke-width="4" />
+              <rect x="172" y="472" width="46" height="32" rx="8" fill="#f5c542" />
+              <rect x="312" y="472" width="46" height="32" rx="8" fill="#f5c542" />
+              <text x="265" y="566" text-anchor="middle" fill="#3a190d" font-size="17" font-weight="900">Sofa</text>
+            </g>
+
+            <!-- 8. Esstisch (Bottom Center) -->
+            <g class="furn-item" data-label="Der Esstisch (Dining Table)" filter="url(#paperCut)">
+              <rect x="466" y="468" width="246" height="24" rx="6" fill="#8f5327" stroke="#522c12" stroke-width="4" />
+              <rect x="488" y="492" width="18" height="62" fill="#6b3b19" />
+              <rect x="672" y="492" width="18" height="62" fill="#6b3b19" />
+              <text x="589" y="534" text-anchor="middle" fill="#fff6e0" font-size="17" font-weight="900">Esstisch</text>
+            </g>
+
+            <!-- 9. Bürostuhl (Bottom Right) -->
+            <g class="furn-item" data-label="Ergonomischer Bürostuhl (Office Chair)" filter="url(#paperCut)">
+              <rect x="860" y="424" width="84" height="72" rx="16" fill="#2c6e58" stroke="#184234" stroke-width="4" />
+              <rect x="846" y="494" width="112" height="20" rx="8" fill="#235745" stroke="#184234" stroke-width="4" />
+              <rect x="896" y="514" width="12" height="34" fill="#333" />
+              <line x1="864" y1="548" x2="940" y2="548" stroke="#333" stroke-width="7" stroke-linecap="round" />
+              <text x="902" y="572" text-anchor="middle" fill="#3a190d" font-size="17" font-weight="900">Bürostuhl</text>
+            </g>
+
+            <!-- Golden Price Banner -->
+            <g filter="url(#paperCut)">
+              <rect x="290" y="602" width="620" height="58" rx="29" fill="#f5c542" stroke="#6b3b19" stroke-width="4" />
+              <text x="600" y="639" text-anchor="middle" fill="#2b0f18" font-family="Fredoka, sans-serif" font-size="27" font-weight="700">Alles zusammen: RM 4.500 · Klick auf Möbel!</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- PAGE 7: ENDE — WILLKOMMEN ZU HAUSE! · VIELEN DANK!              -->
+      <!-- =============================================================== -->
+      <section class="popup-scene" data-scene="7" aria-label="Ende: Willkommen zu Hause">
+        <div class="scene-canvas">
+          <svg class="scene-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax meet">
+            <!-- Open Book Spread -->
+            <g>
+              <polygon points="45,672 1155,672 1085,540 115,540" fill="#f7eed9" stroke="#d9c6a1" stroke-width="3" />
+              <polygon points="45,672 1155,672 1155,692 45,692" fill="#d9c39b" />
+              <polygon points="115,540 1085,540 1138,664 62,664" fill="#467a44" />
+              <line x1="600" y1="538" x2="600" y2="692" stroke="#b89f76" stroke-width="4" />
+            </g>
+
+            <!-- Festive Twilight Sky Backdrop -->
+            <g filter="url(#softShadow)">
+              <polygon points="110,540 90,68 1110,68 1090,540" fill="#261b47" stroke="#ffffff" stroke-width="6" />
+              <!-- Twinkling Stars -->
+              <circle cx="195" cy="145" r="5" fill="#ffe58f" />
+              <circle cx="330" cy="115" r="4" fill="#ffffff" />
+              <circle cx="860" cy="128" r="5" fill="#ffe58f" />
+              <circle cx="1010" cy="160" r="4" fill="#ffffff" />
+              <circle cx="940" cy="215" r="3.5" fill="#ffe58f" />
+            </g>
+
+            <!-- Colorful Celebration Bunting -->
+            <g filter="url(#softShadow)">
+              <path d="M 102 150 Q 600 250 1098 150" fill="none" stroke="#f5c542" stroke-width="4" />
+              <polygon points="180,165 224,175 196,216" fill="#e0432b" />
+              <polygon points="295,186 340,192 314,234" fill="#f5c542" />
+              <polygon points="415,198 460,202 436,244" fill="#2c9c74" />
+              <polygon points="740,202 785,198 764,244" fill="#3a89b5" />
+              <polygon points="860,192 905,186 886,234" fill="#f5c542" />
+              <polygon points="976,175 1020,165 1004,216" fill="#e0432b" />
+            </g>
+
+            <!-- Alexander's Glowing New Home -->
+            <g filter="url(#paperCut)">
+              <rect x="335" y="268" width="530" height="278" rx="10" fill="#fff7e3" stroke="#7d4a26" stroke-width="4" />
+              <polygon points="298,276 600,140 902,276" fill="#a83524" stroke="#f5c542" stroke-width="4" />
+              <!-- Glowing Warm Windows -->
+              <rect x="380" y="314" width="110" height="90" rx="8" fill="#ffe27a" stroke="#7d4a26" stroke-width="4" />
+              <rect x="710" y="314" width="110" height="90" rx="8" fill="#ffe27a" stroke="#7d4a26" stroke-width="4" />
+              <path d="M 548 546 L 548 410 A 52 52 0 0 1 652 410 L 652 546 Z" fill="#6e3619" stroke="#f5c542" stroke-width="4" />
+
+              <!-- Malaysian & German Flags Flanking the House -->
+              <rect x="218" y="370" width="8" height="176" fill="#e8dcc4" />
+              <rect x="226" y="376" width="76" height="46" fill="#1a1a1a" />
+              <rect x="226" y="391" width="76" height="16" fill="#dd0000" />
+              <rect x="226" y="407" width="76" height="15" fill="#ffce00" />
+
+              <rect x="974" y="370" width="8" height="176" fill="#e8dcc4" />
+              <rect x="898" y="376" width="76" height="46" fill="#ffffff" />
+              <rect x="898" y="376" width="76" height="8" fill="#cc0001" />
+              <rect x="898" y="392" width="76" height="8" fill="#cc0001" />
+              <rect x="898" y="408" width="76" height="8" fill="#cc0001" />
+              <rect x="898" y="376" width="38" height="24" fill="#010066" />
+              <circle cx="914" cy="388" r="7" fill="#ffcc00" />
+            </g>
+
+            <!-- Golden "Vielen Dank!" Ribbon -->
+            <g filter="url(#paperCut)" class="float-slow">
+              <rect x="330" y="96" width="540" height="72" rx="36" fill="#f5c542" stroke="#ffffff" stroke-width="4" />
+              <text x="600" y="144" text-anchor="middle" fill="#2b0f18" font-family="Cinzel, serif" font-size="38" font-weight="800">VIELEN DANK!</text>
+            </g>
+
+            <!-- Bottom Celebration Banner -->
+            <g filter="url(#paperCut)">
+              <rect x="210" y="568" width="780" height="82" rx="18" fill="#fffdf6" stroke="#f5c542" stroke-width="5" />
+              <text x="600" y="606" text-anchor="middle" fill="#2b0f18" font-family="Fredoka, sans-serif" font-size="28" font-weight="700">Willkommen zu Hause in Malaysia! 🇩🇪 ❤️ 🇲🇾</text>
+              <text x="600" y="636" text-anchor="middle" fill="#7c2838" font-family="Nunito, sans-serif" font-size="18" font-weight="800">UiTM TGC451 · Group 1 · Ende der Geschichte</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+    </div>
+
+    <div class="prop-toast" id="propToast" role="status" aria-live="polite"></div>
+    <div class="stage-hint">← / →: Pages · Space: Fireworks · + / −: Zoom · M: Music · F: Fullscreen · 🎛 Mixer</div>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* ===================================================================
+         1. SCENE METADATA & SITUATION AUDIO MAPPING
+         =================================================================== */
+      const SCENES = [
+        { title: "Cover · A New Home", sub: "UiTM TGC451 · Group 1", sky: "sky-cover", mood: "cover", sfx: "page", sfxIcon: "📖", sfxLabel: "Buch" },
+        { title: "1. Berlin ↔ Malaysia", sub: "Telefonat · Alexander & Hakim", sky: "sky-berlin-my", mood: "scene1", sfx: "phone", sfxIcon: "📞", sfxLabel: "Telefon" },
+        { title: "2. Martinas Büro", sub: "Termin: Montag, 10. Mai · 10:00", sky: "sky-office", mood: "scene2", sfx: "doorbell", sfxIcon: "🔔", sfxLabel: "Termin" },
+        { title: "3A. 1. Reihenhaus", sub: "180 m² · 4 SZ · RM 2.500", sky: "sky-house1", mood: "scene3a", sfx: "expensive", sfxIcon: "😮", sfxLabel: "Zu teuer!" },
+        { title: "3B. 2. Reihenhaus", sub: "80 m² · 2 SZ · RM 900", sky: "sky-house2", mood: "scene3b", sfx: "rest", sfxIcon: "🤒", sfxLabel: "Ruhe" },
+        { title: "3C. 3. Reihenhaus ★", sub: "120 m² · 3 SZ · RM 1.500", sky: "sky-house3", mood: "scene3c", sfx: "perfect", sfxIcon: "✨", sfxLabel: "Perfekt!" },
+        { title: "4. Amirahs Möbelhaus", sub: "Möbel & Geräte · RM 4.500", sky: "sky-showroom", mood: "scene4", sfx: "cash", sfxIcon: "💰", sfxLabel: "Kasse" },
+        { title: "Ende · Vielen Dank!", sub: "Willkommen zu Hause!", sky: "sky-twilight", mood: "ende", sfx: "firework", sfxIcon: "🎆", sfxLabel: "Feuerwerk" }
+      ];
+
+      /* ===================================================================
+         2. DOM REFERENCES & STATE
+         =================================================================== */
+      const stageViewport = document.getElementById("stageViewport");
+      const bookRig = document.getElementById("bookRig");
+      const sceneEls = Array.from(document.querySelectorAll(".popup-scene"));
+      const scenePills = Array.from(document.querySelectorAll(".scene-pill"));
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const openBookBtn = document.getElementById("openBookBtn");
+      const placeTitle = document.getElementById("placeTitle");
+      const placeSub = document.getElementById("placeSub");
+      const progressFill = document.getElementById("progressFill");
+      const contextSfxBtn = document.getElementById("contextSfxBtn");
+      const contextSfxLabel = document.getElementById("contextSfxLabel");
+
+      const zoomOutBtn = document.getElementById("zoomOutBtn");
+      const zoomInBtn = document.getElementById("zoomInBtn");
+      const zoomReadout = document.getElementById("zoomReadout");
+      const zoomSlider = document.getElementById("zoomSlider");
+      const zoomSliderVal = document.getElementById("zoomSliderVal");
+
+      const musicBtn = document.getElementById("musicBtn");
+      const fireworksBtn = document.getElementById("fireworksBtn");
+      const mixerToggleBtn = document.getElementById("mixerToggleBtn");
+      const mixerPopover = document.getElementById("mixerPopover");
+      const mixerCloseBtn = document.getElementById("mixerCloseBtn");
+      const fullscreenBtn = document.getElementById("fullscreenBtn");
+      const propToast = document.getElementById("propToast");
+
+      const masterSlider = document.getElementById("masterSlider");
+      const musicSlider = document.getElementById("musicSlider");
+      const ambienceSlider = document.getElementById("ambienceSlider");
+      const sfxSlider = document.getElementById("sfxSlider");
+      const speedSlider = document.getElementById("speedSlider");
+      const masterVal = document.getElementById("masterVal");
+      const musicVal = document.getElementById("musicVal");
+      const ambienceVal = document.getElementById("ambienceVal");
+      const sfxVal = document.getElementById("sfxVal");
+      const speedVal = document.getElementById("speedVal");
+
+      const autoMoodToggle = document.getElementById("autoMoodToggle");
+      const autoSfxToggle = document.getElementById("autoSfxToggle");
+      const moodSelect = document.getElementById("moodSelect");
+      const uploadMp3Btn = document.getElementById("uploadMp3Btn");
+      const mp3FileInput = document.getElementById("mp3FileInput");
+
+      let currentIndex = 0;
+      let sceneZoom = 1.15;
+      let toastTimer = null;
+
+      /* ===================================================================
+         3. ADAPTIVE WEB AUDIO ENGINE (COMPRESSOR + MASTER/MUSIC/AMB/SFX)
+         =================================================================== */
+      let audioCtx = null;
+      let compressor = null;
+      let masterGain = null;
+      let musicGain = null;
+      let ambienceGain = null;
+      let sfxGain = null;
+
+      let masterVol = 1.15;
+      let musicVol = 0.85;
+      let ambienceVol = 0.75;
+      let sfxVol = 1.2;
+      let musicSpeed = 1.0;
+
+      let musicPlaying = false;
+      let currentMood = "cover";
+      let musicTimer = null;
+      let ambienceTimer = null;
+      let stepIdx = 0;
+      let customAudioEl = null;
+
+      const MOOD_PATTERNS = {
+        cover:   { bpm: 108, wave: "triangle", notes: [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 392.00] },
+        scene1:  { bpm: 132, wave: "sine",     notes: [392.00, 440.00, 493.88, 587.33, 493.88, 440.00, 392.00, 329.63] },
+        scene2:  { bpm: 116, wave: "triangle", notes: [329.63, 392.00, 440.00, 523.25, 493.88, 440.00, 392.00, 349.23] },
+        scene3a: { bpm: 104, wave: "triangle", notes: [261.63, 392.00, 392.00, 293.66, 440.00, 440.00, 329.63, 493.88] },
+        scene3b: { bpm: 84,  wave: "sine",     notes: [261.63, 293.66, 329.63, 293.66, 220.00, 261.63, 246.94, 196.00] },
+        scene3c: { bpm: 124, wave: "triangle", notes: [329.63, 392.00, 523.25, 659.25, 587.33, 523.25, 392.00, 440.00] },
+        scene4:  { bpm: 136, wave: "square",   notes: [349.23, 440.00, 523.25, 587.33, 523.25, 440.00, 392.00, 523.25] },
+        ende:    { bpm: 134, wave: "triangle", notes: [523.25, 659.25, 783.99, 1046.50, 783.99, 880.00, 987.77, 1046.50] }
+      };
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          audioCtx = new AC();
+          compressor = audioCtx.createDynamicsCompressor();
+          compressor.threshold.value = -14;
+          compressor.ratio.value = 6;
+
+          masterGain = audioCtx.createGain();
+          musicGain = audioCtx.createGain();
+          ambienceGain = audioCtx.createGain();
+          sfxGain = audioCtx.createGain();
+
+          musicGain.connect(compressor);
+          ambienceGain.connect(compressor);
+          sfxGain.connect(compressor);
+          compressor.connect(masterGain);
+          masterGain.connect(audioCtx.destination);
+          syncGains();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function syncGains() {
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        masterGain.gain.setTargetAtTime(masterVol, now, 0.03);
+        musicGain.gain.setTargetAtTime(musicVol, now, 0.03);
+        ambienceGain.gain.setTargetAtTime(ambienceVol, now, 0.03);
+        sfxGain.gain.setTargetAtTime(sfxVol, now, 0.03);
+      }
+
+      function playTone(freq, dur, type, vol, delay, destNode) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const t = ctx.currentTime + (delay || 0);
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = type || "sine";
+        osc.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        osc.connect(g);
+        g.connect(destNode || sfxGain);
+        osc.start(t);
+        osc.stop(t + dur + 0.02);
+      }
+
+      function playNoise(dur, vol, filterFreq, delay, destNode) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+        }
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        const flt = ctx.createBiquadFilter();
+        flt.type = "bandpass";
+        flt.frequency.value = filterFreq || 1200;
+        const g = ctx.createGain();
+        const t = ctx.currentTime + (delay || 0);
+        g.gain.setValueAtTime(vol, t);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        src.connect(flt);
+        flt.connect(g);
+        g.connect(destNode || sfxGain);
+        src.start(t);
+      }
+
+      function playSFX(kind) {
+        ensureAudio();
+        switch (kind) {
+          case "page":
+            playNoise(0.22, 0.22, 1600, 0, sfxGain);
+            playTone(340, 0.08, "triangle", 0.08, 0.04, sfxGain);
+            break;
+          case "phone":
+            playTone(740, 0.14, "sine", 0.22, 0, sfxGain);
+            playTone(920, 0.14, "sine", 0.22, 0.15, sfxGain);
+            playTone(740, 0.14, "sine", 0.22, 0.36, sfxGain);
+            playTone(920, 0.18, "sine", 0.22, 0.51, sfxGain);
+            break;
+          case "doorbell":
+            playTone(659.25, 0.32, "sine", 0.26, 0, sfxGain);
+            playTone(523.25, 0.45, "sine", 0.26, 0.26, sfxGain);
+            break;
+          case "expensive":
+            playTone(466.16, 0.22, "sawtooth", 0.12, 0, sfxGain);
+            playTone(415.30, 0.22, "sawtooth", 0.12, 0.2, sfxGain);
+            playTone(349.23, 0.45, "sawtooth", 0.14, 0.4, sfxGain);
+            break;
+          case "rest":
+            playTone(329.63, 0.4, "sine", 0.16, 0, sfxGain);
+            playTone(261.63, 0.6, "sine", 0.16, 0.28, sfxGain);
+            break;
+          case "perfect":
+            [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => {
+              playTone(n, 0.28, "triangle", 0.2, i * 0.08, sfxGain);
+            });
+            break;
+          case "cash":
+            playTone(1174.66, 0.1, "sine", 0.24, 0, sfxGain);
+            playTone(1760.0, 0.32, "sine", 0.24, 0.09, sfxGain);
+            break;
+          case "firework":
+            playNoise(0.45, 0.32, 650, 0, sfxGain);
+            playTone(120, 0.28, "sine", 0.3, 0, sfxGain);
+            playNoise(0.32, 0.18, 3200, 0.08, sfxGain);
+            break;
+          case "applause":
+            for (let i = 0; i < 8; i++) {
+              playNoise(0.14, 0.16, 1800 + i * 160, i * 0.08, sfxGain);
+            }
+            break;
+        }
+      }
+
+      function stopMusicLoops() {
+        if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+        if (ambienceTimer) { clearInterval(ambienceTimer); ambienceTimer = null; }
+      }
+
+      function startMusicLoops() {
+        stopMusicLoops();
+        if (!musicPlaying || customAudioEl) return;
+        const cfg = MOOD_PATTERNS[currentMood] || MOOD_PATTERNS.cover;
+        const stepMs = Math.max(130, Math.round((60000 / (cfg.bpm * musicSpeed)) / 2));
+
+        musicTimer = setInterval(() => {
+          if (!musicPlaying) return;
+          const note = cfg.notes[stepIdx % cfg.notes.length];
+          const vol = cfg.wave === "square" ? 0.055 : 0.11;
+          playTone(note, stepMs / 1000 * 1.15, cfg.wave, vol, 0, musicGain);
+          if (stepIdx % 2 === 0) {
+            playTone(note / 2, stepMs / 1000 * 1.4, "sine", 0.09, 0, musicGain);
+          }
+          stepIdx++;
+        }, stepMs);
+
+        // Situation-specific Ambience Layer
+        ambienceTimer = setInterval(() => {
+          if (!musicPlaying) return;
+          if (currentMood === "scene2") {
+            playTone(1200, 0.03, "triangle", 0.06, 0, ambienceGain); // Gentle office clock tick
+          } else if (currentMood === "scene3c") {
+            playTone(1760, 0.07, "sine", 0.05, 0, ambienceGain);    // Soft birdsong chirp
+            playTone(2093, 0.09, "sine", 0.05, 0.09, ambienceGain);
+          } else if (currentMood === "scene1") {
+            playTone(440, 0.06, "sine", 0.04, 0, ambienceGain);     // Soft city call pulse
+          }
+        }, currentMood === "scene2" ? 1000 : 2800);
+      }
+
+      function toggleMusic() {
+        ensureAudio();
+        musicPlaying = !musicPlaying;
+        musicBtn.classList.toggle("is-on", musicPlaying);
+        if (customAudioEl) {
+          if (musicPlaying) {
+            customAudioEl.playbackRate = musicSpeed;
+            customAudioEl.play().catch(() => {});
+          } else {
+            customAudioEl.pause();
+          }
+          return;
+        }
+        if (musicPlaying) {
+          startMusicLoops();
+        } else {
+          stopMusicLoops();
+        }
+      }
+
+      /* ===================================================================
+         4. ANIMATED HTML5 CANVAS FIREWORKS
+         =================================================================== */
+      const fwCanvas = document.getElementById("fireworksCanvas");
+      const fwCtx = fwCanvas.getContext("2d");
+      let particles = [];
+      let fwAutoTimer = null;
+
+      function resizeCanvas() {
+        fwCanvas.width = window.innerWidth;
+        fwCanvas.height = window.innerHeight - 50;
+      }
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      function launchFirework(x, y, withSound = true) {
+        const cx = x ?? (fwCanvas.width * (0.2 + Math.random() * 0.6));
+        const cy = y ?? (fwCanvas.height * (0.14 + Math.random() * 0.32));
+        const colors = ["#ffdf5d", "#ff5e5b", "#5ce1e6", "#ff9f1c", "#c77dff", "#7ae582"];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        for (let i = 0; i < 48; i++) {
+          const angle = (Math.PI * 2 * i) / 48 + Math.random() * 0.12;
+          const speed = 2.2 + Math.random() * 4.8;
+          particles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: 0.015 + Math.random() * 0.012,
+            color,
+            size: 2.5 + Math.random() * 2.5
+          });
+        }
+        if (withSound) playSFX("firework");
+      }
+
+      function animateFireworks() {
+        fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.065;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          fwCtx.globalAlpha = p.alpha;
+          fwCtx.fillStyle = p.color;
+          fwCtx.beginPath();
+          fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          fwCtx.fill();
+        }
+        fwCtx.globalAlpha = 1;
+        requestAnimationFrame(animateFireworks);
+      }
+
+      /* ===================================================================
+         5. NAVIGATION, ZOOM, PARALLAX & INTERACTIVE PROPS
+         =================================================================== */
+      function showToast(msg) {
+        propToast.textContent = msg;
+        propToast.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => propToast.classList.remove("is-visible"), 2200);
+      }
+
+      function applyZoom(val) {
+        sceneZoom = Math.min(1.40, Math.max(0.85, Number(val)));
+        document.documentElement.style.setProperty("--scene-zoom", sceneZoom.toFixed(2));
+        const pct = `${Math.round(sceneZoom * 100)}%`;
+        zoomReadout.textContent = pct;
+        zoomSlider.value = sceneZoom.toFixed(2);
+        zoomSliderVal.textContent = pct;
+      }
+
+      function goToScene(index) {
+        const target = Math.max(0, Math.min(SCENES.length - 1, index));
+        if (target === currentIndex) return;
+        currentIndex = target;
+
+        sceneEls.forEach((el, idx) => el.classList.toggle("is-active", idx === currentIndex));
+        scenePills.forEach((pill, idx) => pill.classList.toggle("is-active", idx === currentIndex));
+
+        const info = SCENES[currentIndex];
+        placeTitle.textContent = info.title;
+        placeSub.textContent = info.sub;
+        progressFill.style.width = `${((currentIndex + 1) / SCENES.length) * 100}%`;
+
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.disabled = currentIndex === SCENES.length - 1;
+
+        stageViewport.className = `stage-viewport ${info.sky}`;
+        contextSfxBtn.firstChild.textContent = `${info.sfxIcon} `;
+        contextSfxLabel.textContent = info.sfxLabel;
+
+        if (autoSfxToggle.checked) {
+          playSFX("page");
+          setTimeout(() => playSFX(info.sfx), 240);
+        }
+
+        if (autoMoodToggle.checked) {
+          currentMood = info.mood;
+          moodSelect.value = currentMood;
+          if (musicPlaying) startMusicLoops();
+        }
+
+        if (fwAutoTimer) { clearInterval(fwAutoTimer); fwAutoTimer = null; }
+        if (currentIndex === 7) {
+          launchFirework(fwCanvas.width * 0.3, fwCanvas.height * 0.22, false);
+          setTimeout(() => launchFirework(fwCanvas.width * 0.7, fwCanvas.height * 0.2, false), 350);
+          fwAutoTimer = setInterval(() => launchFirework(null, null, false), 1900);
+        }
+      }
+
+      // Event Listeners
+      prevBtn.addEventListener("click", () => goToScene(currentIndex - 1));
+      nextBtn.addEventListener("click", () => goToScene(currentIndex + 1));
+      openBookBtn.addEventListener("click", () => goToScene(1));
+      scenePills.forEach((pill) => {
+        pill.addEventListener("click", () => goToScene(Number(pill.dataset.goto)));
+      });
+
+      contextSfxBtn.addEventListener("click", () => {
+        const sfx = SCENES[currentIndex].sfx;
+        if (sfx === "firework") launchFirework();
+        else playSFX(sfx);
+      });
+
+      zoomOutBtn.addEventListener("click", () => applyZoom(sceneZoom - 0.05));
+      zoomInBtn.addEventListener("click", () => applyZoom(sceneZoom + 0.05));
+      zoomReadout.addEventListener("click", () => applyZoom(1.15));
+      zoomSlider.addEventListener("input", () => applyZoom(zoomSlider.value));
+
+      musicBtn.addEventListener("click", toggleMusic);
+      fireworksBtn.addEventListener("click", () => {
+        launchFirework();
+        setTimeout(() => launchFirework(null, null, false), 220);
+      });
+
+      mixerToggleBtn.addEventListener("click", () => {
+        mixerPopover.classList.toggle("is-open");
+        mixerToggleBtn.classList.toggle("is-on", mixerPopover.classList.contains("is-open"));
+      });
+      mixerCloseBtn.addEventListener("click", () => {
+        mixerPopover.classList.remove("is-open");
+        mixerToggleBtn.classList.remove("is-on");
+      });
+
+      fullscreenBtn.addEventListener("click", () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      });
+
+      // Mixer Sliders
+      masterSlider.addEventListener("input", () => {
+        masterVol = Number(masterSlider.value);
+        masterVal.textContent = `${Math.round(masterVol * 100)}%`;
+        syncGains();
+      });
+      musicSlider.addEventListener("input", () => {
+        musicVol = Number(musicSlider.value);
+        musicVal.textContent = `${Math.round(musicVol * 100)}%`;
+        if (customAudioEl) customAudioEl.volume = Math.min(1, musicVol);
+        syncGains();
+      });
+      ambienceSlider.addEventListener("input", () => {
+        ambienceVol = Number(ambienceSlider.value);
+        ambienceVal.textContent = `${Math.round(ambienceVol * 100)}%`;
+        syncGains();
+      });
+      sfxSlider.addEventListener("input", () => {
+        sfxVol = Number(sfxSlider.value);
+        sfxVal.textContent = `${Math.round(sfxVol * 100)}%`;
+        syncGains();
+      });
+      speedSlider.addEventListener("input", () => {
+        musicSpeed = Number(speedSlider.value);
+        speedVal.textContent = `${musicSpeed.toFixed(2)}x`;
+        if (customAudioEl) customAudioEl.playbackRate = musicSpeed;
+        if (musicPlaying) startMusicLoops();
+      });
+
+      moodSelect.addEventListener("change", () => {
+        currentMood = moodSelect.value;
+        if (musicPlaying) startMusicLoops();
+      });
+
+      uploadMp3Btn.addEventListener("click", () => mp3FileInput.click());
+      mp3FileInput.addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        stopMusicLoops();
+        if (customAudioEl) customAudioEl.pause();
+        customAudioEl = new Audio(URL.createObjectURL(file));
+        customAudioEl.loop = true;
+        customAudioEl.volume = Math.min(1, musicVol);
+        customAudioEl.playbackRate = musicSpeed;
+        musicPlaying = true;
+        musicBtn.classList.add("is-on");
+        customAudioEl.play().catch(() => {});
+        showToast(`🎵 Loaded: ${file.name}`);
+      });
+
+      document.querySelectorAll(".sfx-pad").forEach((pad) => {
+        pad.addEventListener("click", () => {
+          const s = pad.dataset.sfx;
+          if (s === "firework") launchFirework();
+          else playSFX(s);
+        });
+      });
+
+      // Clickable Furniture in Scene 4
+      document.querySelectorAll(".furn-item").forEach((item) => {
+        item.addEventListener("click", () => {
+          item.classList.remove("is-bouncing");
+          void item.offsetWidth;
+          item.classList.add("is-bouncing");
+          playSFX("cash");
+          showToast(`🛋️ ${item.dataset.label}`);
+        });
+      });
+
+      // Subtle Mouse Parallax
+      stageViewport.addEventListener("mousemove", (e) => {
+        const rx = ((e.clientY / window.innerHeight) - 0.5) * -4;
+        const ry = ((e.clientX / window.innerWidth) - 0.5) * 5;
+        bookRig.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+      });
+      stageViewport.addEventListener("mouseleave", () => {
+        bookRig.style.transform = "rotateX(0deg) rotateY(0deg)";
+      });
+
+      // Keyboard Shortcuts
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          goToScene(currentIndex + 1);
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          goToScene(currentIndex - 1);
+        } else if (e.key === " ") {
+          e.preventDefault();
+          launchFirework();
+        } else if (e.key === "+" || e.key === "=") {
+          e.preventDefault();
+          applyZoom(sceneZoom + 0.05);
+        } else if (e.key === "-" || e.key === "_") {
+          e.preventDefault();
+          applyZoom(sceneZoom - 0.05);
+        } else if (e.key.toLowerCase() === "m") {
+          toggleMusic();
+        } else if (e.key.toLowerCase() === "f") {
+          fullscreenBtn.click();
+        }
+      });
+
+      window.onload = () => {
+        applyZoom(1.15);
+        prevBtn.disabled = true;
+        animateFireworks();
+      };
+    })();
+  </script>
 </body>
 </html>
