@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Group 1 – A New Home in Malaysia | 3D Pop-Up Storybook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Nunito:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient warm desk & presentation shell -->
+  <div class="app-shell" id="appShell">
+    <!-- TOP PRESENTATION TOOLBAR -->
+    <header class="top-bar" aria-label="Storybook Controls">
+      <div class="brand-badge">
+        <span class="brand-crest" aria-hidden="true">DE</span>
+        <div class="brand-text">
+          <strong>GROUP 1</strong>
+          <span>German Role-Play · Pop-Up Book</span>
+        </div>
+      </div>
+
+      <!-- Scene Navigation Menu -->
+      <nav class="scene-menu" aria-label="Scene Navigation">
+        <button class="scene-tab is-active" data-goto="0" type="button">Cover</button>
+        <button class="scene-tab" data-goto="1" type="button">1. Telefonat</button>
+        <button class="scene-tab" data-goto="2" type="button">2. Termin</button>
+        <button class="scene-tab" data-goto="3" type="button">3. Häuser</button>
+        <button class="scene-tab" data-goto="4" type="button">4. Möbel</button>
+        <button class="scene-tab" data-goto="5" type="button">Vielen Dank</button>
+      </nav>
+
+      <!-- Functional Media & Display Controls -->
+      <div class="media-controls">
+        <button class="tool-btn" id="narrationBtn" type="button" title="Play or Pause German Narration">
+          <span class="btn-icon" aria-hidden="true">🔊</span>
+          <span class="btn-label">Narration</span>
+        </button>
+        <button class="tool-btn is-on" id="translateBtn" type="button" title="Toggle English Translations">
+          <span class="btn-icon" aria-hidden="true">EN</span>
+          <span class="btn-label">Subtitles</span>
+        </button>
+        <button class="tool-btn" id="musicBtn" type="button" title="Toggle Background Music (M)">
+          <span class="btn-icon" aria-hidden="true">🎵</span>
+          <span class="btn-label">Music</span>
+        </button>
+        <button class="tool-btn is-on" id="sfxBtn" type="button" title="Toggle Sound Effects">
+          <span class="btn-icon" aria-hidden="true">✨</span>
+          <span class="btn-label">SFX</span>
+        </button>
+        <button class="tool-btn" id="fullscreenBtn" type="button" title="Fullscreen Presentation Mode (F)">
+          <span class="btn-icon" aria-hidden="true">⛶</span>
+          <span class="btn-label">Full</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN 3D STORYBOOK STAGE -->
+    <main class="book-stage" id="bookStage">
+      <div class="book-wrapper is-closed" id="bookWrapper">
+        <!-- Decorative 3D Page-Flip Leaf Overlay -->
+        <div class="flip-leaf" id="flipLeaf" aria-hidden="true">
+          <div class="flip-face flip-front">
+            <div class="flip-paper-lines"></div>
+          </div>
+          <div class="flip-face flip-back">
+            <div class="flip-paper-lines"></div>
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 0 (PAGE 1): BOOK COVER                               -->
+        <!-- ========================================================= -->
+        <section class="book-page cover-page is-active" data-page="0" aria-label="Book Cover">
+          <div class="leather-book" id="leatherBook">
+            <div class="leather-spine" aria-hidden="true">
+              <span class="spine-band"></span>
+              <span class="spine-band"></span>
+              <span class="spine-band"></span>
+              <span class="spine-band"></span>
+            </div>
+
+            <div class="leather-front">
+              <div class="gold-frame">
+                <span class="corner tl" aria-hidden="true"></span>
+                <span class="corner tr" aria-hidden="true"></span>
+                <span class="corner bl" aria-hidden="true"></span>
+                <span class="corner br" aria-hidden="true"></span>
+
+                <p class="cover-kicker">GROUP 1 · GERMAN ROLE-PLAY STORYBOOK</p>
+                <h1 class="cover-title">A NEW HOME IN MALAYSIA</h1>
+                <p class="cover-subtitle">Eine Geschichte über ein neues Zuhause</p>
+
+                <!-- 3D Pop-Up Cover Emblem -->
+                <div class="cover-popup-stage popup-tilt">
+                  <img
+                    class="custom-scene-img"
+                    src="images/cover-house.png"
+                    alt="3D pop-up house bridging Germany and Malaysia"
+                  />
+                  <div class="svg-fallback cover-svg-scene" aria-hidden="true">
+                    <svg viewBox="0 0 460 230" class="popup-svg">
+                      <defs>
+                        <linearGradient id="covSky" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#f7dfb3" />
+                          <stop offset="100%" stop-color="#e7be7c" />
+                        </linearGradient>
+                        <linearGradient id="covRoof" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#9e3927" />
+                          <stop offset="100%" stop-color="#6b1f14" />
+                        </linearGradient>
+                        <filter id="paperShadow" x="-15%" y="-15%" width="130%" height="140%">
+                          <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#2b1206" flood-opacity="0.32" />
+                        </filter>
+                      </defs>
+                      <!-- Arch backdrop -->
+                      <path d="M 35 215 L 35 110 A 195 100 0 0 1 425 110 L 425 215 Z" fill="url(#covSky)" stroke="#d4af37" stroke-width="3" />
+                      <!-- Berlin silhouette left -->
+                      <g fill="#b57f49" opacity="0.55">
+                        <rect x="65" y="135" width="58" height="45" rx="2" />
+                        <rect x="72" y="118" width="8" height="22" />
+                        <rect x="86" y="118" width="8" height="22" />
+                        <rect x="100" y="118" width="8" height="22" />
+                        <rect x="114" y="118" width="8" height="22" />
+                        <rect x="62" y="112" width="64" height="8" />
+                        <circle cx="94" cy="106" r="6" />
+                      </g>
+                      <!-- KL Petronas silhouette right -->
+                      <g fill="#b57f49" opacity="0.55">
+                        <polygon points="348,180 356,74 364,180" />
+                        <polygon points="376,180 384,74 392,180" />
+                        <rect x="357" y="128" width="26" height="5" />
+                      </g>
+                      <!-- Paper fold hills -->
+                      <path d="M 35 215 Q 130 160 230 185 Q 335 162 425 215 Z" fill="#6f8b52" filter="url(#paperShadow)" />
+                      <path d="M 35 215 Q 160 188 230 198 Q 310 185 425 215 Z" fill="#4f6c3c" />
+                      <!-- Palm trees -->
+                      <g filter="url(#paperShadow)">
+                        <path d="M 118 194 Q 112 155 124 128" stroke="#6b4423" stroke-width="6" fill="none" stroke-linecap="round" />
+                        <path d="M 124 128 Q 95 118 84 134 M 124 128 Q 108 102 128 96 M 124 128 Q 152 112 158 130 M 124 128 Q 142 135 148 150" stroke="#3c6e3b" stroke-width="5" fill="none" stroke-linecap="round" />
+                        <path d="M 342 195 Q 348 160 338 134" stroke="#6b4423" stroke-width="6" fill="none" stroke-linecap="round" />
+                        <path d="M 338 134 Q 312 124 304 140 M 338 134 Q 334 108 354 106 M 338 134 Q 368 122 376 140" stroke="#3c6e3b" stroke-width="5" fill="none" stroke-linecap="round" />
+                      </g>
+                      <!-- 3D Center Pop-up House -->
+                      <g class="svg-float" filter="url(#paperShadow)">
+                        <!-- Main body -->
+                        <rect x="166" y="122" width="128" height="74" rx="3" fill="#fff6e3" stroke="#7a4c28" stroke-width="2.5" />
+                        <!-- Half-timbered German accent + Malaysian veranda -->
+                        <line x1="205" y1="122" x2="205" y2="196" stroke="#8a5a32" stroke-width="3" />
+                        <line x1="255" y1="122" x2="255" y2="196" stroke="#8a5a32" stroke-width="3" />
+                        <line x1="166" y1="154" x2="294" y2="154" stroke="#8a5a32" stroke-width="2.5" />
+                        <!-- Warm roof -->
+                        <polygon points="150,126 230,68 310,126" fill="url(#covRoof)" stroke="#f0d188" stroke-width="2.5" />
+                        <!-- Chimney -->
+                        <rect x="266" y="78" width="16" height="30" fill="#7c2f22" stroke="#f0d188" stroke-width="1.5" />
+                        <!-- Glowing windows -->
+                        <rect x="176" y="132" width="20" height="16" rx="2" fill="#ffd97d" stroke="#7a4c28" stroke-width="2" />
+                        <rect x="264" y="132" width="20" height="16" rx="2" fill="#ffd97d" stroke="#7a4c28" stroke-width="2" />
+                        <rect x="176" y="164" width="20" height="18" rx="2" fill="#ffd97d" stroke="#7a4c28" stroke-width="2" />
+                        <rect x="264" y="164" width="20" height="18" rx="2" fill="#ffd97d" stroke="#7a4c28" stroke-width="2" />
+                        <!-- Arched Front Door -->
+                        <path d="M 216 196 L 216 164 A 14 14 0 0 1 244 164 L 244 196 Z" fill="#6f3b1e" stroke="#d4af37" stroke-width="2" />
+                        <circle cx="238" cy="180" r="2.2" fill="#f3d27a" />
+                        <!-- Golden German-Malaysian Ribbon Banner -->
+                        <rect x="194" y="100" width="72" height="16" rx="8" fill="#d4af37" />
+                        <text x="230" y="111.5" text-anchor="middle" font-family="Cinzel, serif" font-size="9" font-weight="700" fill="#3a1b0d">ZUHAUSE</text>
+                      </g>
+                      <!-- Cobblestone pathway -->
+                      <polygon points="214,196 246,196 266,215 194,215" fill="#d9c39b" />
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Cast Lineup -->
+                <div class="cover-cast">
+                  <span>Alexander</span>
+                  <span>Hakim</span>
+                  <span>Martina</span>
+                  <span>Amirah</span>
+                </div>
+
+                <button class="start-book-btn" id="startBookBtn" type="button">
+                  <span>Buch öffnen · Open Book</span>
+                  <span class="arrow" aria-hidden="true">→</span>
+                </button>
+              </div>
+              <div class="ribbon-bookmark" aria-hidden="true"></div>
+            </div>
+            <div class="book-thickness-right" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 1 (PAGE 2): SCENE 1 - TELEFONAT                      -->
+        <!-- ========================================================= -->
+        <section class="book-page spread-page" data-page="1" data-scene="scene1" aria-label="Scene 1: Telefonat">
+          <div class="open-spread theme-scene1">
+            <div class="page-stack-left" aria-hidden="true"></div>
+
+            <!-- LEFT PAGE: 3D Pop-Up Illustration -->
+            <div class="paper-half paper-left">
+              <div class="paper-border">
+                <div class="scene-header">
+                  <span class="scene-pill">SZENE 1 · PAGE 2</span>
+                  <h2>Telefonat</h2>
+                  <p class="scene-en-title">The Telephone Conversation · Berlin ↔ Malaysia</p>
+                </div>
+
+                <div class="popup-diorama popup-tilt" data-diorama="scene1">
+                  <img class="custom-scene-img" src="images/scene1.png" alt="Alexander in Berlin calling Hakim in Malaysia" />
+                  <div class="svg-fallback diorama-layers">
+                    <!-- Background paper layer -->
+                    <div class="paper-layer layer-bg">
+                      <svg viewBox="0 0 480 280" class="popup-svg">
+                        <defs>
+                          <linearGradient id="s1LeftSky" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#c9ddf0" />
+                            <stop offset="100%" stop-color="#f2e6cf" />
+                          </linearGradient>
+                          <linearGradient id="s1RightSky" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#f7cf92" />
+                            <stop offset="100%" stop-color="#fae9c8" />
+                          </linearGradient>
+                        </defs>
+                        <!-- Split Berlin / Kuala Lumpur backdrops -->
+                        <rect x="0" y="0" width="238" height="230" rx="10" fill="url(#s1LeftSky)" />
+                        <rect x="242" y="0" width="238" height="230" rx="10" fill="url(#s1RightSky)" />
+                        <!-- Berlin Fernsehturm & Brandenburg Gate -->
+                        <g fill="#6d7f93">
+                          <rect x="44" y="138" width="90" height="58" rx="2" />
+                          <rect x="52" y="114" width="10" height="28" />
+                          <rect x="70" y="114" width="10" height="28" />
+                          <rect x="88" y="114" width="10" height="28" />
+                          <rect x="106" y="114" width="10" height="28" />
+                          <rect x="120" y="114" width="10" height="28" />
+                          <rect x="40" y="106" width="98" height="10" />
+                          <rect x="178" y="45" width="5" height="150" />
+                          <circle cx="180.5" cy="92" r="14" fill="#899cb0" />
+                        </g>
+                        <!-- Kuala Lumpur Petronas Towers & Sun -->
+                        <circle cx="424" cy="52" r="22" fill="#f3a64b" opacity="0.85" />
+                        <g fill="#c98542">
+                          <polygon points="315,198 327,48 339,198" />
+                          <polygon points="355,198 367,48 379,198" />
+                          <rect x="328" y="122" width="38" height="7" />
+                          <rect x="275" y="148" width="30" height="50" rx="2" />
+                          <rect x="392" y="140" width="36" height="58" rx="2" />
+                        </g>
+                        <!-- Labels -->
+                        <rect x="18" y="16" width="84" height="24" rx="12" fill="#2d4059" />
+                        <text x="60" y="32" text-anchor="middle" fill="#fff7e6" font-size="11" font-weight="700" font-family="Nunito, sans-serif">BERLIN 🇩🇪</text>
+                        <rect x="364" y="16" width="98" height="24" rx="12" fill="#8d4925" />
+                        <text x="413" y="32" text-anchor="middle" fill="#fff7e6" font-size="11" font-weight="700" font-family="Nunito, sans-serif">MALAYSIA 🇲🇾</text>
+                      </svg>
+                    </div>
+
+                    <!-- Pop-up Foreground Layer (Characters + Phone Signal Arc) -->
+                    <div class="paper-layer layer-fg">
+                      <svg viewBox="0 0 480 280" class="popup-svg">
+                        <!-- Paper ground fold -->
+                        <path d="M 10 225 L 470 225 L 455 268 L 25 268 Z" fill="#e8d4ad" stroke="#c7a974" stroke-width="2" />
+                        <!-- Animated Call Signal Wave -->
+                        <path class="signal-arc" d="M 142 135 Q 240 52 338 135" fill="none" stroke="#c85a32" stroke-width="3.5" stroke-dasharray="8 7" stroke-linecap="round" />
+                        <circle cx="240" cy="92" r="20" fill="#fff7e5" stroke="#c85a32" stroke-width="3" />
+                        <text x="240" y="99" text-anchor="middle" font-size="18">📞</text>
+
+                        <!-- Alexander (Left) -->
+                        <g transform="translate(86, 128)" class="char-pop">
+                          <ellipse cx="32" cy="112" rx="34" ry="8" fill="rgba(50,25,10,0.18)" />
+                          <!-- Coat & body -->
+                          <path d="M 6 108 L 12 58 Q 32 48 52 58 L 58 108 Z" fill="#2e567b" stroke="#1e3a54" stroke-width="2" />
+                          <polygon points="24,55 32,76 40,55" fill="#f6efe2" />
+                          <!-- Head -->
+                          <circle cx="32" cy="30" r="22" fill="#f5cfb0" stroke="#9d6d4c" stroke-width="2" />
+                          <!-- Blonde/Brown Hair -->
+                          <path d="M 10 26 Q 14 4 35 6 Q 52 8 54 26 Q 42 16 28 18 Q 18 18 10 26 Z" fill="#8b5a2b" />
+                          <!-- Eyes & smile -->
+                          <circle cx="25" cy="30" r="2.3" fill="#2c1d13" />
+                          <circle cx="39" cy="30" r="2.3" fill="#2c1d13" />
+                          <path d="M 26 39 Q 32 44 38 39" fill="none" stroke="#6c3a24" stroke-width="2" stroke-linecap="round" />
+                          <!-- Phone in hand -->
+                          <rect x="46" y="28" width="12" height="22" rx="3" fill="#222" stroke="#d4af37" stroke-width="1.5" />
+                          <!-- Suitcase -->
+                          <rect x="-26" y="76" width="28" height="32" rx="4" fill="#9c4527" stroke="#5b2412" stroke-width="2" />
+                          <rect x="-18" y="68" width="12" height="8" rx="2" fill="none" stroke="#5b2412" stroke-width="2.5" />
+                          <rect x="2" y="114" width="62" height="19" rx="9" fill="#2e567b" />
+                          <text x="33" y="127" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="Nunito, sans-serif">Alexander</text>
+                        </g>
+
+                        <!-- Hakim (Right) -->
+                        <g transform="translate(330, 128)" class="char-pop">
+                          <ellipse cx="32" cy="112" rx="34" ry="8" fill="rgba(50,25,10,0.18)" />
+                          <!-- Batik/Teal shirt -->
+                          <path d="M 6 108 L 12 58 Q 32 48 52 58 L 58 108 Z" fill="#2c7a63" stroke="#194d3e" stroke-width="2" />
+                          <path d="M 22 62 L 42 62 M 18 76 L 46 76 M 16 90 L 48 90" stroke="#a6decb" stroke-width="1.6" stroke-dasharray="4 4" />
+                          <!-- Head -->
+                          <circle cx="32" cy="30" r="22" fill="#d79f72" stroke="#7c5030" stroke-width="2" />
+                          <!-- Dark Hair -->
+                          <path d="M 10 26 Q 12 5 32 6 Q 52 6 54 26 Q 42 15 32 16 Q 20 15 10 26 Z" fill="#231c18" />
+                          <!-- Eyes & smile -->
+                          <circle cx="25" cy="30" r="2.3" fill="#1e130c" />
+                          <circle cx="39" cy="30" r="2.3" fill="#1e130c" />
+                          <path d="M 25 39 Q 32 45 39 39" fill="none" stroke="#5b2f18" stroke-width="2" stroke-linecap="round" />
+                          <!-- Phone in hand -->
+                          <rect x="6" y="28" width="12" height="22" rx="3" fill="#222" stroke="#d4af37" stroke-width="1.5" />
+                          <rect x="2" y="114" width="62" height="19" rx="9" fill="#2c7a63" />
+                          <text x="33" y="127" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="Nunito, sans-serif">Hakim</text>
+                        </g>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="scene-footer-card">
+                  <div class="vocab-strip">
+                    <span><strong>das Telefonat</strong> (phone call)</span>
+                    <span><strong>umziehen</strong> (to move)</span>
+                    <span><strong>das Haus</strong> (house)</span>
+                  </div>
+                  <button class="mini-sfx-btn" data-sfx="phone" type="button">📞 Ring Phone</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="book-spine-crease" aria-hidden="true"></div>
+
+            <!-- RIGHT PAGE: Character Dialogue -->
+            <div class="paper-half paper-right">
+              <div class="paper-border">
+                <div class="dialogue-topbar">
+                  <span class="chapter-mini">Dialog · Szene 1</span>
+                  <button class="scene-play-btn" data-narrate="1" type="button">▶ Deutsch anhören</button>
+                </div>
+
+                <div class="dialogue-list">
+                  <article class="speech-bubble char-alexander" data-de="Hallo Hakim! Wie geht es dir? Ich habe große Neuigkeiten!">
+                    <div class="bubble-meta">
+                      <span class="avatar-dot">A</span>
+                      <strong>Alexander</strong>
+                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
+                    </div>
+                    <p class="de-line">„Hallo Hakim! Wie geht es dir? Ich habe große Neuigkeiten!“</p>
+                    <p class="en-line">“Hello Hakim! How are you? I have big news!”</p>
+                  </article>
+
+                  <article class="speech-bubble char-hakim" data-de="Hallo Alexander! Mir geht es gut, danke. Was gibt es Neues?">
+                    <div class="bubble-meta">
+                      <span class="avatar-dot">H</span>
+                      <strong>Hakim</strong>
+                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
+                    </div>
+                    <p class="de-line">„Hallo Alexander! Mir geht es gut, danke. Was gibt es Neues?“</p>
+                    <p class="en-line">“Hello Alexander! I'm doing well, thanks. What's new?”</p>
+                  </article>
+
+                  <article class="speech-bubble char-alexander" data-de="Ich ziehe nächsten Monat von Berlin nach Malaysia! Ich habe dort eine neue Arbeit.">
+                    <div class="bubble-meta">
+                      <span class="avatar-dot">A</span>
+                      <strong>Alexander</strong>
+                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
+                    </div>
+                    <p class="de-line">„Ich ziehe nächsten Monat von Berlin nach Malaysia! Ich habe dort eine neue Arbeit.“</p>
+                    <p class="en-line">“I am moving from Berlin to Malaysia next month! I have a new job there.”</p>
+                  </article>
+
+                  <article class="speech-bubble char-hakim" data-de="Das ist wunderbar! Willkommen in Malaysia! Hast du schon ein Haus gefunden?">
+                    <div class="bubble-meta">
+                      <span class="avatar-dot">H</span>
+                      <strong>Hakim</strong>
+                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
+                    </div>
+                    <p class="de-line">„Das ist wunderbar! Willkommen in Malaysia! Hast du schon ein Haus gefunden?“</p>
+                    <p class="en-line">“That is wonderful! Welcome to Malaysia! Have you found a house yet?”</p>
+                  </article>
+
+                  <article class="speech-bubble char-alexander" data-de="Noch nicht. Kannst du mir bitte helfen? Ich suche ein schönes und ruhiges Haus.">
+                    <div class="bubble-meta">
+                      <span class="avatar-dot">A</span>
+                      <strong>Alexander</strong>
+                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
+                    </div>
+                    <p class="de-line">„Noch nicht. Kannst du mir bitte helfen? Ich suche ein schönes und ruhiges Haus.“</p>
+                    <p class="en-line">“Not yet. Can you please help me? I am looking for a nice and quiet house.”</p>
+                  </article>
+
+                  <article class="speech-bubble char-hakim" data-de="Natürlich, sehr gern! Ich kenne eine gute Immobilienmaklerin. Sie heißt Martina.">
+                    <div class="bubble-meta">
+                      <span class="avatar-dot">H</span>
+                      <strong>Hakim</strong>
+                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
+                    </div>
+                    <p class="de-line">„Natürlich, sehr gern! Ich kenne eine gute Immobilienmaklerin. Sie heißt Martina.“</p>
+                    <p class="en-line">“Of course, gladly! I know a good real estate agent. Her name is Martina.”</p>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <div class="page-stack-right" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 2 (PAGE 3): SCENE 2 - TERMIN VEREINBAREN             -->
+        <!-- ========================================================= -->
+        <section class="book-page spread-page" data-page="2" data-scene="scene2" aria-label="Scene 2: Termin vereinbaren">
+          <div class="open-spread theme-scene2">
+            <div class="page-stack-left" aria-hidden="true"></div>
+
+            <div class="paper-half paper-left">
+              <div class="paper-border">
+                <div class="scene-header">
+                  <span class="scene-pill">SZENE 2 · PAGE 3</span>
+                  <h2>Termin vereinbaren</h2>
+                  <p class="scene-en-title">Making an Appointment with Real Estate Agent Martina</p>
+                </div>
+
+                <div class="popup-diorama popup-tilt" data-diorama="scene2">
+                  <img class="custom-scene-img" src="images/scene2.png" alt="Alexander and Hakim arranging an appointment with Martina" />
+                  <div class="svg-fallback diorama-layers">
+                    <div class="paper-layer layer-bg">
+                      <svg viewBox="0 0 480 280" class="popup-svg">
+                        <defs>
+                          <linearGradient id="s2Bg" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#f7ebd2" />
+                            <stop offset="100%" stop-color="#e5cda3" />
+                          </linearGradient>
+                        </defs>
+                        <rect x="0" y="0" width="480" height="230" rx="10" fill="url(#s2Bg)" />
+                        <!-- Cozy Office / Cafe Window -->
+                        <rect x="28" y="24" width="160" height="120" rx="6" fill="#d9edf7" stroke="#8a5a32" stroke-width="4" />
+                        <line x1="108" y1="24" x2="108" y2="144" stroke="#8a5a32" stroke-width="3" />
+                        <line x1="28" y1="84" x2="188" y2="84" stroke="#8a5a32" stroke-width="3" />
+                        <!-- Wall Calendar Pop-up Card -->
+                        <g transform="translate(278, 22)" class="svg-float">
+                          <rect x="0" y="0" width="168" height="108" rx="8" fill="#fffdf7" stroke="#b68736" stroke-width="2.5" />
+                          <rect x="0" y="0" width="168" height="28" rx="8" fill="#9d3726" />
+                          <text x="84" y="19" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800" font-family="Nunito, sans-serif">TERMINKALENDER</text>
+                          <text x="84" y="54" text-anchor="middle" fill="#462413" font-size="15" font-weight="800" font-family="Cinzel, serif">SAMSTAG</text>
+                          <text x="84" y="76" text-anchor="middle" fill="#9d3726" font-size="16" font-weight="800" font-family="Nunito, sans-serif">10:00 Uhr</text>
+                          <text x="84" y="96" text-anchor="middle" fill="#6b5037" font-size="10.5" font-family="Nunito, sans-serif">Hausbesichtigung · 3 Häuser</text>
+                        </g>
+                      </svg>
+                    </div>
+
+                    <div class="paper-layer layer-fg">
+                      <svg viewBox="0 0 480 280" class="popup-svg">
+                        <!-- Floor & Meeting Table -->
+                        <path d="M 10 225 L 470 225 L 455 268 L 25 268 Z" fill="#dfc496" stroke="#b8945c" stroke-width="2" />
+                        <!-- Alexander -->
+                        <g transform="translate(52, 128)" class="char-pop">
+                          <path d="M 6 104 L 12 58 Q 32 48 52 58 L 58 104 Z" fill="#2e567b" stroke="#1e3a54" stroke-width="2" />
+                          <circle cx="32" cy="30" r="21" fill="#f5cfb0" stroke="#9d6d4c" stroke-width="2" />
+                          <path d="M 11 26 Q 14 5 35 7 Q 51 9 53 26 Q 42 16 28 18 Q 18 18 11 26 Z" fill="#8b5a2b" />
+                          <circle cx="25" cy="30" r="2.2" fill="#2c1d13" />
+                          <circle cx="39" cy="30" r="2.2" fill="#2c1d13" />
+                          <path d="M 26 38 Q 32 43 38 38" fill="none" stroke="#6c3a24" stroke-width="2" stroke-linecap="round" />
+                          <rect x="2" y="110" width="60" height="18" rx="9" fill="#2e567b" />
+                          <text x="32" y="123" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="Nunito, sans-serif">Alexander</text>
+                        </g>
+
+                        <!-- Hakim -->
+                        <g transform="translate(148, 126)" class="char-pop">
+                          <path d="M 6 106 L 12 58 Q 32 48 52 58 L 58 106 Z" fill="#2c7a63" stroke="#194d3e" stroke-width="2" />
+                          <circle cx="32" cy="30" r="21" fill="#d79f72" stroke="#7c5030" stroke-width="2" />
+                          <path d="M 11 26 Q 13 6 32 6 Q 51 6 53 26 Q 42 15 32 16 Q 20 15 11 26 Z" fill="#231c18" />
+                          <circle cx="25" cy="30" r="2.2" fill="#1e130c" />
+                          <circle cx="39" cy="30" r="2.2" fill="#1e130c" />
+                          <path d="M 25 38 Q 32 44 39 38" fill="none" stroke="#5b2f18" stroke-width="2" stroke-linecap="round" />
+                          <rect x="2" y="112" width="60" height="18" rx="9" fill="#2c7a63" />
+                          <text x="32" y="125" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="Nunito, sans-serif">Hakim</text>
+                        </g>
+
+                        <!-- Martina (Real Estate Agent) -->
+                        <g transform="translate(334, 126)" class="char-pop">
+                          <!-- Blazer -->
+                          <path d="M 4 106 L 12 58 Q 32 48 52 58 L 60 106 Z" fill="#8b3446" stroke="#5c1e2b" stroke-width="2" />
+                          <polygon points="24,54 32,78 40,54" fill="#fff5e6" />
+                          <!-- Hair back -->
+                          <path d="M 8 28 Q 6 62 18 64 L 46 64 Q 58 62 56 28 Z" fill="#5e331b" />
+                          <!-- Head -->
+                          <circle cx="32" cy="30" r="21" fill="#f3caa9" stroke="#996949" stroke-width="2" />
+                          <path d="M 11 24 Q 16 6 34 7 Q 50 8 53 24 Q 40 16 26 19 Z" fill="#5e331b" />
+                          <circle cx="25" cy="30" r="2.2" fill="#2c1d13" />
+                          <circle cx="39" cy="30" r="2.2" fill="#2c1d13" />
+                          <path d="M 26 38 Q 32 43 38 38" fill="none" stroke="#8b3446" stroke-width="2" stroke-linecap="round" />
+                          <!-- Clipboard -->
+                          <rect x="-12" y="64" width="24" height="30" rx="3" fill="#c79557" stroke="#6f471f" stroke-width="1.8" />
+                          <rect x="-8" y="70" width="16" height="20" fill="#fffdf6" />
+                          <rect x="2" y="112" width="60" height="18" rx="9" fill="#8b3446" />
+                          <text x="32" y="125" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="Nunito, sans-serif">Martina</text>
+                        </g>
+
+                        <!-- Wooden Cafe Table in center -->
+                        <rect x="220" y="184" width="96" height="12" rx="4" fill="#87522b" stroke="#532f14" stroke-width="2" />
+                        <rect x="262" y="196" width="12" height="38" fill="#6b3e1e" />
+                        <rect x="242" y="232" width="52" height="7" rx="3" fill="#532f14" />
+                        <!-- Key & Brochure on table -->
+                        <rect x="234" y="176" width="28" height="8" rx="2" fill="#fff7e2" stroke="#b68736" stroke-width="1.2" />
+                        <text x="290" y="182" font-size="15">🔑</text>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="scene-footer-card">
+                  <div class="vocab-strip">
+                    <span><strong>der Termin</strong> (appointment)</span>
+                    <span><strong>die Maklerin</strong> (agent)</span>
+                    <span><strong>am Samstag</strong> (on Saturday)</span>
+                  </div>
+                  <button class="mini-sfx-btn" data-sfx="calendar" type="button">📅 Confirm Date</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="book-spine-crease" aria-hidden="true"></div>
+
+            <div class="paper-half paper-right">
+              <div class="paper-border">
+                <div class="dialogue-topbar">
+                  <span class="chapter-mini">Dialog · Szene 2</span>
+                  <button class="scene-play-btn" data-narrate="2" type="button">▶ Deutsch anhören</button>
+                </div>
+
+                <div class="dialogue-list">
+                  <article class="speech-bubble char-hakim" data-de="Guten Tag, Martina! Das ist mein Freund Alexander aus Deutschland. Er sucht ein Haus in Malaysia.">
+                    <div class="bubble-meta">
+                      <span class="avatar-dot">H</span>
+                      <strong>Hakim</strong>
+                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
+                    </div>
+                    <p class="de-line">„Guten Tag, Martina! Das ist mein Freund Alexander aus Deutschland. Er sucht ein Haus in Malaysia.“</p>
+                    <p class="en-line">“Good day, Martina! This is my friend Alexander from Germany. He is looking for a house in Malaysia.”</p>
+                  </article>
+
+                  <article class="speech-bubble char-martina" data-de="Guten Tag, Alexander! Herzlich willkommen! Was für ein Haus suchen Sie?">
+                    <div class="bubble-meta">
+                      <span class="avatar-dot">M</span>
+                      <strong>Martina</strong>
+                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
+                    </div>
+                    <p class="de-line">„Guten Tag, Alexander! Herzlich willkommen! Was für ein Haus suchen Sie?“</p>
+                    <p class="en-line">“Good day, Alexander! Welcome! What kind of house are you looking for?”</p>
+                  </article>
+
+                  <article class="speech-bubble char-alexander" data-de="Guten Tag! Ich suche ein Haus mit zwei oder drei Schlafzimmern, einer Küche und einem kleinen Garten.">
+                    <div class="bubble-meta">
+                      <span class="avatar-dot">A</span>
+                      <strong>Alexander</strong>
+                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
+                    </div>
+                    <p class="de-line">„Guten Tag! Ich suche ein Haus mit zwei oder drei Schlafzimmern, einer Küche und einem kleinen Garten.“</p>
+                    <p class="en-line">“Good day! I am looking for a house with two or three bedrooms, a kitchen, and a small garden.”</p>
+                  </article>
+
+                  <article class="speech-bubble char-martina" data-de="Kein Problem! Ich habe drei sehr gute Häuser für Sie. Wann haben Sie Zeit für eine Besichtigung?">
+                    <div class="bubble-meta">
+                      <span class="avatar-dot">M</span>
+                      <strong>Martina</strong>
+                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
+                    </div>
+                    <p class="de-line">„Kein Problem! Ich habe drei sehr gute Häuser für Sie. Wann haben Sie Zeit für eine Besichtigung?“</p>
+                    <p class="en-line">“No problem! I have three very good houses for you. When do you have time for a viewing?”</p>
+                  </article>
+
+                  <article class="speech-bubble char-alexander" data-de="Passt es Ihnen am Samstag um zehn Uhr morgens?">
+                    <div class="bubble-meta">
+                      <span class="avatar-dot">A</span>
+                      <strong>Alexander</strong>
+                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
+                    </div>
+                    <p class="de-line">„Passt es Ihnen am Samstag um zehn Uhr morgens?“</p>
+                    <p class="en-line">“Does Saturday at ten o'clock in the morning suit you?”</p>
+                  </article>
+
+                  <article class="speech-bubble char-martina" data-de="Ja, Samstag um zehn Uhr ist perfekt! Wir treffen uns direkt vor dem ersten Haus.">
+                    <div class="bubble-meta">
+                      <span class="avatar-dot">M</span>
+                      <strong>Martina</strong>
+                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
+                    </div>
+                    <p class="de-line">„Ja, Samstag um zehn Uhr ist perfekt! Wir treffen uns direkt vor dem ersten Haus.“</p>
+                    <p class="en-line">“Yes, Saturday at ten o'clock is perfect! We will meet right in front of the first house.”</p>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <div class="page-stack-right" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 3 (PAGE 4): SCENE 3 - HÄUSER BESICHTIGEN             -->
+        <!-- ========================================================= -->
+        <section class="book-page spread-page" data-page="3" data-scene="scene3" aria-label="Scene 3: Häuser besichtigen">
+          <div class="open-spread theme-scene3">
+            <div class="page-stack-left" aria-hidden="true"></div>
+
+            <div class="paper-half paper-left">
+              <div class="paper-border">
+                <div class="scene-header">
+                  <span class="scene-pill">SZENE 3 · PAGE 4</span>
+                  <h2>Häuser besichtigen</h2>
+                  <p class="scene-en-title">Viewing & Comparing Three Malaysian Homes</p>
+                </div>
+
+                <!-- Interactive 3-House Selector -->
+                <div class="house-switcher" role="tablist" aria-label="Compare 3 Houses">
+                  <button class="house-chip" data-house="0" type="button">1. Apartment (KL)</button>
+                  <button class="house-chip is-selected" data-house="1" type="button">2. Reihenhaus ★</button>
+                  <button class="house-chip" data-house="2" type="button">3. Bungalow</button>
+                </div>
+
+                <div class="popup-diorama popup-tilt compact-diorama" data-diorama="scene3">
+                  <img class="custom-scene-img" src="images/scene3.png" alt="Three Malaysian houses compared by Alexander and Martina" />
+                  <div class="svg-fallback diorama-layers">
+                    <div class="paper-layer layer-bg">
+                      <svg viewBox="0 0 480 230" class="popup-svg">
+                        <defs>
+                          <linearGradient id="s3Sky" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#c6e5f5" />
+                            <stop offset="100%" stop-color="#f7ecd2" />
+                          </linearGradient>
+                        </defs>
+                        <rect x="0" y="0" width="480" height="190" rx="10" fill="url(#s3Sky)" />
+                        <circle cx="425" cy="40" r="18" fill="#f7c552" />
+                        <ellipse cx="100" cy="42" rx="34" ry="12" fill="#ffffff" opacity="0.78" />
+                        <ellipse cx="290" cy="34" rx="28" ry="10" fill="#ffffff" opacity="0.75" />
+                        <!-- Lush Malaysian hills -->
+                        <path d="M 0 190 Q 120 140 240 165 Q 370 135 480 190 Z" fill="#7da063" />
+                      </svg>
+                    </div>
+
+                    <div class="paper-layer layer-fg">
+                      <svg viewBox="0 0 480 230" class="popup-svg">
+                        <path d="M 10 185 L 470 185 L 456 222 L 24 222 Z" fill="#d8c39b" stroke="#b3945f" stroke-width="2" />
+
+                        <!-- House 1: Modern Apartment -->
+                        <g class="svg-house" data-svg-house="0" transform="translate(28, 56)">
+                          <rect x="0" y="10" width="96" height="122" rx="4" fill="#eef4f8" stroke="#47667c" stroke-width="2.2" />
+                          <rect x="0" y="10" width="96" height="16" fill="#47667c" />
+                          <rect x="12" y="36" width="22" height="16" fill="#8ec6e6" stroke="#47667c" />
+                          <rect x="62" y="36" width="22" height="16" fill="#8ec6e6" stroke="#47667c" />
+                          <rect x="12" y="62" width="22" height="16" fill="#8ec6e6" stroke="#47667c" />
+                          <rect x="62" y="62" width="22" height="16" fill="#8ec6e6" stroke="#47667c" />
+                          <rect x="12" y="88" width="22" height="16" fill="#ffd97d" stroke="#47667c" />
+                          <rect x="62" y="88" width="22" height="16" fill="#ffd97d" stroke="#47667c" />
+                          <rect x="38" y="102" width="20" height="30" fill="#5e3a22" />
+                          <rect x="8" y="136" width="80" height="18" rx="9" fill="#47667c" />
+                          <text x="48" y="149" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700" font-family="Nunito, sans-serif">Apartment</text>
+                        </g>
+
+                        <!-- House 2: Cozy Terrace House (Selected Star!) -->
+                        <g class="svg-house is-highlighted" data-svg-house="1" transform="translate(174, 72)">
+                          <rect x="8" y="42" width="118" height="76" rx="3" fill="#fff5df" stroke="#854b25" stroke-width="2.5" />
+                          <polygon points="0,46 67,4 134,46" fill="#a83e2b" stroke="#f0d188" stroke-width="2" />
+                          <!-- Balcony + Porch -->
+                          <rect x="20" y="54" width="24" height="20" fill="#ffd97d" stroke="#854b25" stroke-width="1.8" />
+                          <rect x="90" y="54" width="24" height="20" fill="#ffd97d" stroke="#854b25" stroke-width="1.8" />
+                          <rect x="54" y="82" width="26" height="36" rx="2" fill="#6f3b1e" stroke="#d4af37" stroke-width="1.8" />
+                          <!-- Little garden bushes -->
+                          <circle cx="14" cy="114" r="10" fill="#4f8342" />
+                          <circle cx="122" cy="114" r="10" fill="#4f8342" />
+                          <!-- Winner Badge -->
+                          <circle cx="120" cy="22" r="14" fill="#d4af37" stroke="#5c3114" stroke-width="2" />
+                          <text x="120" y="27" text-anchor="middle" font-size="14" fill="#3a1b0d">★</text>
+                          <rect x="14" y="121" width="106" height="18" rx="9" fill="#9c3926" />
+                          <text x="67" y="134" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700" font-family="Nunito, sans-serif">Reihenhaus · Wahl!</text>
+                        </g>
+
+                        <!-- House 3: Large Bungalow -->
+                        <g class="svg-house" data-svg-house="2" transform="translate(336, 78)">
+                          <rect x="6" y="42" width="114" height="68" rx="3" fill="#f9eedb" stroke="#6c5234" stroke-width="2.2" />
+                          <polygon points="-2,46 63,8 128,46" fill="#5d6e47" stroke="#e4cfa0" stroke-width="2" />
+                          <rect x="16" y="56" width="22" height="18" fill="#ffd97d" stroke="#6c5234" />
+                          <rect x="50" y="56" width="22" height="18" fill="#ffd97d" stroke="#6c5234" />
+                          <rect x="86" y="64" width="26" height="46" fill="#8b6944" />
+                          <rect x="24" y="114" width="80" height="18" rx="9" fill="#5d6e47" />
+                          <text x="64" y="127" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700" font-family="Nunito, sans-serif">Bungalow</text>
+                        </g>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Dynamic House Comparison Details Card -->
+                <div class="house-info-card" id="houseInfoCard">
+                  <div class="house-info-head">
+                    <h3 id="houseName">Gemütliches Reihenhaus · Shah Alam</h3>
+                    <span class="price-tag" id="housePrice">RM 2.200 / Monat</span>
+                  </div>
+                  <p class="house-de" id="houseDe">3 Schlafzimmer, moderne Küche, Wohnzimmer, kleiner Garten und ruhige Nachbarschaft.</p>
+                  <p class="house-en en-line" id="houseEn">3 bedrooms, modern kitchen, living room, small garden, and a quiet neighborhood.</p>
+                  <div class="house-meta-row">
+                    <span class="house-verdict" id="houseVerdict">✓ Alexanders Wahl (Alexander's Choice)</span>
+                    <button class="mini-sfx-btn" data-sfx="doorbell" type="button">🔔 Doorbell</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="book-spine-crease" aria-hidden="true"></div>
+
+            <div class="paper-half paper-right">
+              <div class="paper-border">
+                <div class="dialogue-topbar">
+                  <span class="chapter-mini">Dialog · Szene 3</span>
+                  <button class="scene-play-btn" data-narrate="3" type="button">▶ Deutsch anhören</button>
+                </div>
+
+                <div class="dialogue-list">
+                  <article class="speech-bubble char-martina" data-de="Hier sind die drei Häuser. Das Apartment in KL Sentral ist sehr modern, aber es hat keinen Garten.">
+                    <div class="bubble-meta">
+                      <span class="avatar-dot">M</span>
+                      <strong>Martina</strong>
+                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
+                    </div>
+                    <p class="de-line">„Hier sind die drei Häuser. Das Apartment in KL Sentral ist sehr modern, aber es hat keinen Garten.“</p>
+                    <p class="en-line">“Here are the three houses. The apartment in KL Sentral is very modern, but it has no garden.”</p>
+                  </article>
+
+                  <article class="speech-bubble char-alexander" data-de="Das stimmt. Wie ist das Reihenhaus in Shah Alam?">
+                    <div class="bubble-meta">
+                      <span class="avatar-dot">A</span>
+                      <strong>Alexander</strong>
+                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
+                    </div>
+                    <p class="de-line">„Das stimmt. Wie ist das Reihenhaus in Shah Alam?“</p>
+                    <p class="en-line">“That's true. How is the terrace house in Shah Alam?”</p>
+                  </article>
+
+                  <article class="speech-bubble char-martina" data-de="Es hat drei Schlafzimmer, eine moderne Küche und einen kleinen Garten. Die Miete ist 2.200 Ringgit pro Monat.">
+                    <div class="bubble-meta">
+                      <span class="avatar-dot">M</span>
+                      <strong>Martina</strong>
+                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
+                    </div>
+                    <p class="de-line">„Es hat drei Schlafzimmer, eine moderne Küche und einen kleinen Garten. Die Miete ist 2.200 Ringgit pro Monat.“</p>
+                    <p class="en-line">“It has three bedrooms, a modern kitchen, and a small garden. The rent is 2,200 Ringgit per month.”</p>
+                  </article>
+
+                  <article class="speech-bubble char-alexander" data-de="Und der Bungalow in Subang Jaya? Er ist sehr schön, aber für mich allein zu groß und zu teuer.">
+                    <div class="bubble-meta">
+                      <span class="avatar-dot">A</span>
+                      <strong>Alexander</strong>
+                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
+                    </div>
+                    <p class="de-line">„Und der Bungalow in Subang Jaya? Er ist sehr schön, aber für mich allein zu groß und zu teuer.“</p>
+                    <p class="en-line">“And the bungalow in Subang Jaya? It is very nice, but too big and too expensive for me alone.”</p>
+                  </article>
+
+                  <article class="speech-bubble char-martina" data-de="Also, welches Haus gefällt Ihnen am besten?">
+                    <div class="bubble-meta">
+                      <span class="avatar-dot">M</span>
+                      <strong>Martina</strong>
+                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
+                    </div>
+                    <p class="de-line">„Also, welches Haus gefällt Ihnen am besten?“</p>
+                    <p class="en-line">“So, which house do you like best?”</p>
+                  </article>
+
+                  <article class="speech-bubble char-alexander" data-de="Das Reihenhaus in Shah Alam ist perfekt! Es ist ruhig, gemütlich und der Preis ist gut. Ich nehme dieses Haus!">
+                    <div class="bubble-meta">
+                      <span class="avatar-dot">A</span>
+                      <strong>Alexander</strong>
+                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
+                    </div>
+                    <p class="de-line">„Das Reihenhaus in Shah Alam ist perfekt! Es ist ruhig, gemütlich und der Preis ist gut. Ich nehme dieses Haus!“</p>
+                    <p class="en-line">“The terrace house in Shah Alam is perfect! It is quiet, cozy, and the price is good. I'll take this house!”</p>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <div class="page-stack-right" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 4 (PAGE 5): SCENE 4 - MÖBEL UND HAUSHALTSGERÄTE      -->
+        <!-- ========================================================= -->
+        <section class="book-page spread-page" data-page="4" data-scene="scene4" aria-label="Scene 4: Möbel und Haushaltsgeräte kaufen">
+          <div class="open-spread theme-scene4">
+            <div class="page-stack-left" aria-hidden="true"></div>
+
+            <div class="paper-half paper-left">
+              <div class="paper-border">
+                <div class="scene-header">
+                  <span class="scene-pill">SZENE 4 · PAGE 5</span>
+                  <h2>Möbel &amp; Haushaltsgeräte</h2>
+                  <p class="scene-en-title">Shopping at Amirah's Furniture &amp; Appliance Showroom</p>
+                </div>
+
+                <div class="popup-diorama popup-tilt compact-diorama" data-diorama="scene4">
+                  <img class="custom-scene-img" src="images/scene4.png" alt="Alexander and Hakim buying furniture from Amirah" />
+                  <div class="svg-fallback diorama-layers">
+                    <div class="paper-layer layer-bg">
+                      <svg viewBox="0 0 480 230" class="popup-svg">
+                        <rect x="0" y="0" width="480" height="190" rx="10" fill="#f5e6cc" />
+                        <!-- Showroom awning banner -->
+                        <rect x="120" y="14" width="240" height="32" rx="6" fill="#7c3e26" stroke="#d4af37" stroke-width="2" />
+                        <text x="240" y="34" text-anchor="middle" fill="#fff6e0" font-size="12" font-weight="700" font-family="Cinzel, serif">AMIRAHS MÖBELHAUS</text>
+                        <!-- Hanging warm lamps -->
+                        <line x1="78" y1="0" x2="78" y2="42" stroke="#5b341d" stroke-width="2" />
+                        <path d="M 62 42 L 94 42 L 86 28 L 70 28 Z" fill="#d4af37" />
+                        <line x1="402" y1="0" x2="402" y2="42" stroke="#5b341d" stroke-width="2" />
+                        <path d="M 386 42 L 418 42 L 410 28 L 394 28 Z" fill="#d4af37" />
+                      </svg>
+                    </div>
+
+                    <div class="paper-layer layer-fg">
+                      <svg viewBox="0 0 480 230" class="popup-svg">
+                        <path d="M 10 185 L 470 185 L 456 222 L 24 222 Z" fill="#d9bc8e" stroke="#b38e54" stroke-width="2" />
+
+                        <!-- Refrigerator -->
+                        <g transform="translate(26, 74)">
+                          <rect x="0" y="0" width="48" height="114" rx="5" fill="#e6eef2" stroke="#5c7684" stroke-width="2" />
+                          <line x1="0" y1="42" x2="48" y2="42" stroke="#5c7684" stroke-width="2" />
+                          <rect x="38" y="14" width="4" height="18" rx="2" fill="#89a2b0" />
+                          <rect x="38" y="54" width="4" height="28" rx="2" fill="#89a2b0" />
+                        </g>
+
+                        <!-- Washing Machine -->
+                        <g transform="translate(86, 126)">
+                          <rect x="0" y="0" width="52" height="62" rx="4" fill="#f2f6f8" stroke="#5c7684" stroke-width="2" />
+                          <rect x="6" y="6" width="40" height="8" rx="2" fill="#cddbe3" />
+                          <circle cx="26" cy="38" r="16" fill="#a8d1e7" stroke="#5c7684" stroke-width="3" />
+                        </g>
+
+                        <!-- Cozy Brown Sofa -->
+                        <g transform="translate(154, 118)">
+                          <rect x="10" y="12" width="114" height="44" rx="8" fill="#9a502c" stroke="#5b2b15" stroke-width="2" />
+                          <rect x="0" y="28" width="18" height="36" rx="6" fill="#823f20" stroke="#5b2b15" stroke-width="2" />
+                          <rect x="116" y="28" width="18" height="36" rx="6" fill="#823f20" stroke="#5b2b15" stroke-width="2" />
+                          <rect x="18" y="42" width="98" height="22" rx="4" fill="#b4633a" stroke="#5b2b15" stroke-width="1.8" />
+                          <rect x="26" y="24" width="22" height="16" rx="4" fill="#f2d28b" />
+                          <rect x="86" y="24" width="22" height="16" rx="4" fill="#f2d28b" />
+                        </g>
+
+                        <!-- Dining Table -->
+                        <g transform="translate(302, 134)">
+                          <rect x="0" y="0" width="66" height="10" rx="3" fill="#8c542b" stroke="#532d14" stroke-width="2" />
+                          <rect x="8" y="10" width="7" height="44" fill="#6f401f" />
+                          <rect x="51" y="10" width="7" height="44" fill="#6f401f" />
+                        </g>
+
+                        <!-- Amirah (Furniture Seller) -->
+                        <g transform="translate(390, 88)" class="char-pop">
+                          <!-- Scarf/Hijab & Tunic -->
+                          <path d="M 6 100 L 14 54 Q 32 46 50 54 L 58 100 Z" fill="#a25a7a" stroke="#6b324c" stroke-width="2" />
+                          <path d="M 10 34 Q 10 6 32 6 Q 54 6 54 34 L 52 58 Q 32 64 12 58 Z" fill="#d9a05b" stroke="#8a5a24" stroke-width="2" />
+                          <circle cx="32" cy="30" r="16" fill="#d9a47a" />
+                          <circle cx="26" cy="29" r="2" fill="#23170f" />
+                          <circle cx="38" cy="29" r="2" fill="#23170f" />
+                          <path d="M 27 36 Q 32 40 37 36" fill="none" stroke="#6c3620" stroke-width="1.8" stroke-linecap="round" />
+                          <rect x="2" y="104" width="60" height="18" rx="9" fill="#a25a7a" />
+                          <text x="32" y="117" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="Nunito, sans-serif">Amirah</text>
+                        </g>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Interactive Click-to-Hear Furniture Catalog -->
+                <div class="furniture-shelf" aria-label="Click furniture to pronounce in German">
+                  <button class="item-tag" data-speak-word="Das Sofa kostet eintausend vierhundertfünfzig Ringgit." type="button">
+                    <strong>das Sofa</strong><span>RM 1.450</span>
+                  </button>
+                  <button class="item-tag" data-speak-word="Der Esstisch kostet achthundertneunzig Ringgit." type="button">
+                    <strong>der Esstisch</strong><span>RM 890</span>
+                  </button>
+                  <button class="item-tag" data-speak-word="Das Bett kostet eintausend zweihundert Ringgit." type="button">
+                    <strong>das Bett</strong><span>RM 1.200</span>
+                  </button>
+                  <button class="item-tag" data-speak-word="Der Kühlschrank kostet eintausend sechshundert Ringgit." type="button">
+                    <strong>der Kühlschrank</strong><span>RM 1.600</span>
+                  </button>
+                  <button class="item-tag" data-speak-word="Die Waschmaschine kostet eintausend einhundertfünfzig Ringgit." type="button">
+                    <strong>die Waschmaschine</strong><span>RM 1.150</span>
+                  </button>
+                  <button class="mini-sfx-btn" data-sfx="cash" type="button">🛒 Checkout SFX</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="book-spine-crease" aria-hidden="true"></div>
+
+            <div class="paper-half paper-right">
+              <div class="paper-border">
+                <div class="dialogue-topbar">
+                  <span class="chapter-mini">Dialog · Szene 4</span>
+                  <button class="scene-play-btn" data-narrate="4" type="button">▶ Deutsch anhören</button>
+                </div>
+
+                <div class="dialogue-list">
+                  <article class="speech-bubble char-amirah" data-de="Guten Tag! Willkommen in meinem Möbelgeschäft. Wie kann ich Ihnen helfen?">
+                    <div class="bubble-meta">
+                      <span class="avatar-dot">Am</span>
+                      <strong>Amirah</strong>
+                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
+                    </div>
+                    <p class="de-line">„Guten Tag! Willkommen in meinem Möbelgeschäft. Wie kann ich Ihnen helfen?“</p>
+                    <p class="en-line">“Good day! Welcome to my furniture shop. How can I help you?”</p>
+                  </article>
+
+                  <article class="speech-bubble char-alexander" data-de="Guten Tag! Ich habe ein neues Haus gemietet und brauche Möbel und Haushaltsgeräte.">
+                    <div class="bubble-meta">
+                      <span class="avatar-dot">A</span>
+                      <strong>Alexander</strong>
+                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
+                    </div>
+                    <p class="de-line">„Guten Tag! Ich habe ein neues Haus gemietet und brauche Möbel und Haushaltsgeräte.“</p>
+                    <p class="en-line">“Good day! I have rented a new house and need furniture and home appliances.”</p>
+                  </article>
+
+                  <article class="speech-bubble char-hakim" data-de="Er braucht vor allem ein Sofa, ein Bett, einen Tisch und auch einen Kühlschrank.">
+                    <div class="bubble-meta">
+                      <span class="avatar-dot">H</span>
+                      <strong>Hakim</strong>
+                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
+                    </div>
+                    <p class="de-line">„Er braucht vor allem ein Sofa, ein Bett, einen Tisch und auch einen Kühlschrank.“</p>
+                    <p class="en-line">“Above all, he needs a sofa, a bed, a table, and also a refrigerator.”</p>
+                  </article>
+
+                  <article class="speech-bubble char-amirah" data-de="Sehr gern! Dieses braune Sofa ist sehr bequem und kostet 1.450 Ringgit. Der Kühlschrank ist energieeffizient.">
+                    <div class="bubble-meta">
+                      <span class="avatar-dot">Am</span>
+                      <strong>Amirah</strong>
+                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
+                    </div>
+                    <p class="de-line">„Sehr gern! Dieses braune Sofa ist sehr bequem und kostet 1.450 Ringgit. Der Kühlschrank ist energieeffizient.“</p>
+                    <p class="en-line">“Gladly! This brown sofa is very comfortable and costs 1,450 Ringgit. The refrigerator is energy-efficient.”</p>
+                  </article>
+
+                  <article class="speech-bubble char-alexander" data-de="Wunderbar! Ich nehme das Sofa, den Esstisch, das Bett, den Kühlschrank und eine Waschmaschine. Können Sie alles liefern?">
+                    <div class="bubble-meta">
+                      <span class="avatar-dot">A</span>
+                      <strong>Alexander</strong>
+                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
+                    </div>
+                    <p class="de-line">„Wunderbar! Ich nehme das Sofa, den Esstisch, das Bett, den Kühlschrank und eine Waschmaschine. Können Sie alles liefern?“</p>
+                    <p class="en-line">“Wonderful! I'll take the sofa, the dining table, the bed, the refrigerator, and a washing machine. Can you deliver everything?”</p>
+                  </article>
+
+                  <article class="speech-bubble char-amirah" data-de="Ja, natürlich! Wir liefern alle Möbel morgen Nachmittag direkt zu Ihrem Haus.">
+                    <div class="bubble-meta">
+                      <span class="avatar-dot">Am</span>
+                      <strong>Amirah</strong>
+                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
+                    </div>
+                    <p class="de-line">„Ja, natürlich! Wir liefern alle Möbel morgen Nachmittag direkt zu Ihrem Haus.“</p>
+                    <p class="en-line">“Yes, of course! We will deliver all the furniture tomorrow afternoon directly to your house.”</p>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <div class="page-stack-right" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 5 (PAGE 6): FINAL PAGE - VIELEN DANK!                -->
+        <!-- ========================================================= -->
+        <section class="book-page spread-page" data-page="5" data-scene="final" aria-label="Final Page: Vielen Dank!">
+          <div class="open-spread theme-final">
+            <div class="page-stack-left" aria-hidden="true"></div>
+
+            <div class="paper-half paper-left">
+              <div class="paper-border">
+                <div class="scene-header">
+                  <span class="scene-pill">ENDE DER GESCHICHTE · PAGE 6</span>
+                  <h2>Willkommen zu Hause!</h2>
+                  <p class="scene-en-title">Alexander's New Home in Malaysia · Celebration</p>
+                </div>
+
+                <div class="popup-diorama popup-tilt" data-diorama="final">
+                  <img class="custom-scene-img" src="images/final-house.png" alt="Alexander's completed home with all four characters celebrating" />
+                  <div class="svg-fallback diorama-layers">
+                    <div class="paper-layer layer-bg">
+                      <svg viewBox="0 0 480 280" class="popup-svg">
+                        <defs>
+                          <linearGradient id="finSky" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#f8d294" />
+                            <stop offset="100%" stop-color="#fcecc9" />
+                          </linearGradient>
+                        </defs>
+                        <rect x="0" y="0" width="480" height="230" rx="10" fill="url(#finSky)" />
+                        <!-- Celebration Bunting Flags -->
+                        <path d="M 10 38 Q 240 82 470 38" fill="none" stroke="#8b5a2b" stroke-width="2" />
+                        <polygon points="50,46 72,50 58,68" fill="#c0392b" />
+                        <polygon points="105,54 128,57 114,75" fill="#d4af37" />
+                        <polygon points="165,60 188,62 175,80" fill="#2c7a63" />
+                        <polygon points="228,62 252,62 240,81" fill="#2e567b" />
+                        <polygon points="292,62 315,60 305,80" fill="#c0392b" />
+                        <polygon points="352,57 375,54 366,75" fill="#d4af37" />
+                        <polygon points="408,50 430,46 422,68" fill="#a25a7a" />
+                        <!-- Completed Home -->
+                        <g transform="translate(135, 76)">
+                          <rect x="14" y="50" width="182" height="94" rx="4" fill="#fff7e5" stroke="#7d4a26" stroke-width="2.6" />
+                          <polygon points="0,56 105,4 210,56" fill="#9c3926" stroke="#f0d188" stroke-width="2.5" />
+                          <rect x="30" y="68" width="34" height="26" rx="2" fill="#ffe184" stroke="#7d4a26" stroke-width="2" />
+                          <rect x="146" y="68" width="34" height="26" rx="2" fill="#ffe184" stroke="#7d4a26" stroke-width="2" />
+                          <path d="M 88 144 L 88 102 A 17 17 0 0 1 122 102 L 122 144 Z" fill="#6f3b1e" stroke="#d4af37" stroke-width="2" />
+                          <rect x="52" y="34" width="106" height="18" rx="9" fill="#d4af37" />
+                          <text x="105" y="46.5" text-anchor="middle" fill="#3a1b0d" font-size="9.5" font-weight="800" font-family="Cinzel, serif">NEUES ZUHAUSE</text>
+                        </g>
+                      </svg>
+                    </div>
+
+                    <div class="paper-layer layer-fg">
+                      <svg viewBox="0 0 480 280" class="popup-svg">
+                        <path d="M 10 220 L 470 220 L 456 266 L 24 266 Z" fill="#7aa05e" stroke="#4f7439" stroke-width="2" />
+                        <!-- All 4 Characters Celebrating Together -->
+                        <!-- Alexander -->
+                        <g transform="translate(68, 162)">
+                          <circle cx="24" cy="18" r="14" fill="#f5cfb0" stroke="#8a5a32" stroke-width="1.6" />
+                          <path d="M 10 15 Q 24 1 38 15 Z" fill="#8b5a2b" />
+                          <rect x="10" y="32" width="28" height="36" rx="6" fill="#2e567b" />
+                          <text x="24" y="82" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800" font-family="Nunito, sans-serif">Alexander</text>
+                        </g>
+                        <!-- Hakim -->
+                        <g transform="translate(166, 162)">
+                          <circle cx="24" cy="18" r="14" fill="#d79f72" stroke="#7c5030" stroke-width="1.6" />
+                          <path d="M 10 15 Q 24 1 38 15 Z" fill="#231c18" />
+                          <rect x="10" y="32" width="28" height="36" rx="6" fill="#2c7a63" />
+                          <text x="24" y="82" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800" font-family="Nunito, sans-serif">Hakim</text>
+                        </g>
+                        <!-- Martina -->
+                        <g transform="translate(264, 162)">
+                          <circle cx="24" cy="18" r="14" fill="#f3caa9" stroke="#996949" stroke-width="1.6" />
+                          <path d="M 10 15 Q 24 1 38 15 Z" fill="#5e331b" />
+                          <rect x="10" y="32" width="28" height="36" rx="6" fill="#8b3446" />
+                          <text x="24" y="82" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800" font-family="Nunito, sans-serif">Martina</text>
+                        </g>
+                        <!-- Amirah -->
+                        <g transform="translate(362, 162)">
+                          <circle cx="24" cy="18" r="15" fill="#d9a05b" stroke="#8a5a24" stroke-width="1.6" />
+                          <circle cx="24" cy="19" r="10.5" fill="#d9a47a" />
+                          <rect x="10" y="32" width="28" height="36" rx="6" fill="#a25a7a" />
+                          <text x="24" y="82" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800" font-family="Nunito, sans-serif">Amirah</text>
+                        </g>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+                </div>
+
+                <div class="scene-footer-card">
+                  <div class="vocab-strip">
+                    <span><strong>Vielen Dank!</strong> (Thank you very much!)</span>
+                    <span><strong>Ende</strong> (The End)</span>
+                  </div>
+                  <button class="mini-sfx-btn" id="celebrateBtn" type="button">🎉 Celebrate</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="book-spine-crease" aria-hidden="true"></div>
+
+            <div class="paper-half paper-right">
+              <div class="paper-border final-right-layout">
+                <div class="final-banner">
+                  <p class="final-kicker">GROUP 1 · GERMAN ROLE-PLAY</p>
+                  <h2 class="final-title">Vielen Dank!</h2>
+                  <p class="final-sub">Thank You For Watching · Ende der Geschichte</p>
+                </div>
+
+                <div class="dialogue-topbar">
+                  <span class="chapter-mini">Abschluss · Finale</span>
+                  <button class="scene-play-btn" data-narrate="5" type="button">▶ Deutsch anhören</button>
+                </div>
+
+                <div class="dialogue-list">
+                  <article class="speech-bubble char-alexander" data-de="Endlich bin ich zu Hause! Mein neues Haus in Malaysia ist wunderschön.">
+                    <div class="bubble-meta">
+                      <span class="avatar-dot">A</span>
+                      <strong>Alexander</strong>
+                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
+                    </div>
+                    <p class="de-line">„Endlich bin ich zu Hause! Mein neues Haus in Malaysia ist wunderschön.“</p>
+                    <p class="en-line">“Finally I am home! My new house in Malaysia is wonderful.”</p>
+                  </article>
+
+                  <article class="speech-bubble char-hakim" data-de="Herzlichen Glückwunsch, Alexander! Willkommen in deinem neuen Zuhause!">
+                    <div class="bubble-meta">
+                      <span class="avatar-dot">H</span>
+                      <strong>Hakim</strong>
+                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
+                    </div>
+                    <p class="de-line">„Herzlichen Glückwunsch, Alexander! Willkommen in deinem neuen Zuhause!“</p>
+                    <p class="en-line">“Congratulations, Alexander! Welcome to your new home!”</p>
+                  </article>
+
+                  <article class="speech-bubble char-martina" data-de="Alles Gute im neuen Haus! Vielen Dank für Ihre Aufmerksamkeit und bis bald!">
+                    <div class="bubble-meta">
+                      <span class="avatar-dot">M</span>
+                      <strong>Martina &amp; Amirah</strong>
+                      <button class="speak-line-btn" type="button" title="Speak this line">🔊</button>
+                    </div>
+                    <p class="de-line">„Alles Gute im neuen Haus! Vielen Dank für Ihre Aufmerksamkeit und bis bald!“</p>
+                    <p class="en-line">“All the best in the new house! Thank you very much for your attention and see you soon!”</p>
+                  </article>
+                </div>
+
+                <div class="final-actions">
+                  <button class="restart-btn" id="restartBookBtn" type="button">↺ Close Book &amp; Return to Cover</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="page-stack-right" aria-hidden="true"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- BOTTOM NAVIGATION BAR -->
+    <footer class="bottom-nav" aria-label="Page Navigation">
+      <button class="nav-pill-btn" id="prevBtn" type="button" disabled>← Previous</button>
+
+      <div class="page-status">
+        <span class="page-indicator" id="pageIndicator">Cover · Page 1 / 6</span>
+        <div class="progress-dots" id="progressDots" aria-hidden="true">
+          <span class="dot is-active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+      </div>
+
+      <button class="nav-pill-btn primary-nav" id="nextBtn" type="button">Open Book →</button>
+    </footer>
+  </div>
+
+  <!-- Optional Local Audio Files (auto-fallback to Web Audio / Web Speech if missing) -->
+  <audio id="bgMusicFile" src="audio/background.mp3" loop preload="none"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
