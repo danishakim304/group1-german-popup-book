@@ -72,7 +72,6 @@
   let musicPlaying = false;
   let audioCtx = null;
   let musicInterval = null;
-  let usingSynthMusic = false;
 
   // Narration State
   let activeNarrationAudio = null;
@@ -207,7 +206,6 @@
   // Gentle Music-Box Storybook Waltz (Fallback if audio/background.mp3 is absent)
   function startSynthMusic() {
     if (musicInterval) return;
-    usingSynthMusic = true;
     const notes = [
       392.0, 493.88, 587.33, 493.88,
       329.63, 493.88, 587.33, 493.88,
@@ -229,7 +227,6 @@
       clearInterval(musicInterval);
       musicInterval = null;
     }
-    usingSynthMusic = false;
   }
 
   function toggleMusic() {
@@ -364,9 +361,166 @@
     syncNarrationButtons(true);
 
     // Try pre-recorded narration MP3 first; fall back to German Web Speech API
-    const mp3 = new Audio(`audio/narration/${sceneKey}.mp3`); activeNarrationAudio = mp3;  mp3.addEventListener("ended", () => stopNarration()); mp3.addEventListener("error", () => { if (!isNarrating) return; activeNarrationAudio = null; narrationQueue = bubbles; narrationIndex = 0; runNextQueuedLine(); });  const p = mp3.play(); if (p && typeof p.catch === "function") { p.catch(() => { if (!isNarrating) return; activeNarrationAudio = null; narrationQueue = bubbles; narrationIndex = 0; runNextQueuedLine(); }); } }  /* ========================================================= 4. PAGE TRANSITION & 3D FLIP NAVIGATION ========================================================= */ function updateUI() { pageIndicator.textContent = PAGE_LABELS[currentPage];  sceneTabs.forEach((tab) => { tab.classList.toggle("is-active", Number(tab.dataset.goto) === currentPage); });  progressDots.forEach((dot, idx) => { dot.classList.toggle("is-active", idx === currentPage); });  prevBtn.disabled = currentPage === 0; nextBtn.disabled = currentPage === TOTAL_PAGES - 1;  prevBtn.textContent = currentPage === 1 ? "← Close Cover" : "← Previous"; nextBtn.textContent = currentPage === 0 ? "Open Book →" : "Next →"; }  function triggerSceneAtmosphere(pageNum) { if (pageNum === 1) window.setTimeout(() => playSFX("phone"), 380); if (pageNum === 2) window.setTimeout(() => playSFX("calendar"), 380); if (pageNum === 3) window.setTimeout(() => playSFX("doorbell"), 380); if (pageNum === 4) window.setTimeout(() => playSFX("cash"), 380); if (pageNum === 5) { window.setTimeout(() => { playSFX("celebrate"); launchConfetti(); }, 360); } }  function goToPage(targetPage) { if ( isTransitioning \vert{}\vert{} targetPage < 0 \vert{}\vert{} targetPage >= TOTAL_PAGES \vert{}\vert{} targetPage === currentPage ) { return; }  stopNarration(); isTransitioning = true; const goingForward = targetPage > currentPage; const fromCover = currentPage === 0; const toCover = targetPage === 0;  if (fromCover) { // Dramatic 3D Leather Cover Opening playSFX("cover"); leatherBook.classList.add("is-opening");  window.setTimeout(() => { pages[currentPage].classList.remove("is-active"); leatherBook.classList.remove("is-opening"); bookWrapper.classList.remove("is-closed"); currentPage = targetPage; pages[currentPage].classList.add("is-active"); updateUI(); triggerSceneAtmosphere(currentPage); isTransitioning = false; }, 460); return; }  if (toCover) { // Closing the book back to the leather cover playSFX("cover"); pages[currentPage].classList.remove("is-active"); bookWrapper.classList.add("is-closed");  window.setTimeout(() => { currentPage = 0; pages[0].classList.add("is-active"); updateUI(); isTransitioning = false; }, 380); return; }  // 3D Paper Leaf Flip between open spreads playSFX("page"); flipLeaf.classList.remove("animate-next", "animate-prev"); void flipLeaf.offsetWidth; // force reflow flipLeaf.classList.add(goingForward ? "animate-next" : "animate-prev");  window.setTimeout(() => { pages[currentPage].classList.remove("is-active"); currentPage = targetPage; pages[currentPage].classList.add("is-active"); updateUI(); triggerSceneAtmosphere(currentPage); }, 260);  window.setTimeout(() => { flipLeaf.classList.remove("animate-next", "animate-prev"); isTransitioning = false; }, 690); }  /* ========================================================= 5. INTERACTIVE EXTRAS (HOUSES, FURNITURE, 3D TILT, CONFETTI) ========================================================= */ function selectHouse(index) { const h = HOUSES[index]; if (!h) return;  document.getElementById("houseName").textContent = h.name; document.getElementById("housePrice").textContent = h.price; document.getElementById("houseDe").textContent = h.de; document.getElementById("houseEn").textContent = h.en; document.getElementById("houseVerdict").textContent = h.verdict;  document.querySelectorAll(".house-chip").forEach((btn) => { btn.classList.toggle("is-selected", Number(btn.dataset.house) === index); });  document.querySelectorAll(".svg-house").forEach((svgGroup) => { svgGroup.classList.toggle("is-highlighted", Number(svgGroup.dataset.svgHouse) === index); });  playSFX("calendar"); }  function launchConfetti() { if (!confettiLayer) return; confettiLayer.innerHTML = ""; const colors = ["#d4af37", "#c0392b", "#2c7a63", "#2e567b", "#f39c12", "#a25a7a"]; for (let i = 0; i < 34; i++) { const piece = document.createElement("span"); piece.className = "confetti-piece"; piece.style.left = `${Math.random() * 96}%`;
+    const mp3 = new Audio(`audio/narration/${sceneKey}.mp3`);
+    activeNarrationAudio = mp3;
+
+    mp3.addEventListener("ended", () => stopNarration());
+    mp3.addEventListener("error", () => {
+      if (!isNarrating) return;
+      activeNarrationAudio = null;
+      narrationQueue = bubbles;
+      narrationIndex = 0;
+      runNextQueuedLine();
+    });
+
+    const p = mp3.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(() => {
+        if (!isNarrating) return;
+        activeNarrationAudio = null;
+        narrationQueue = bubbles;
+        narrationIndex = 0;
+        runNextQueuedLine();
+      });
+    }
+  }
+
+  /* =========================================================
+     4. PAGE TRANSITION & 3D FLIP NAVIGATION
+     ========================================================= */
+  function updateUI() {
+    pageIndicator.textContent = PAGE_LABELS[currentPage];
+
+    sceneTabs.forEach((tab) => {
+      tab.classList.toggle("is-active", Number(tab.dataset.goto) === currentPage);
+    });
+
+    progressDots.forEach((dot, idx) => {
+      dot.classList.toggle("is-active", idx === currentPage);
+    });
+
+    prevBtn.disabled = currentPage === 0;
+    nextBtn.disabled = currentPage === TOTAL_PAGES - 1;
+
+    prevBtn.textContent = currentPage === 1 ? "← Close Cover" : "← Previous";
+    nextBtn.textContent = currentPage === 0 ? "Open Book →" : "Next →";
+  }
+
+  function triggerSceneAtmosphere(pageNum) {
+    if (pageNum === 1) window.setTimeout(() => playSFX("phone"), 380);
+    if (pageNum === 2) window.setTimeout(() => playSFX("calendar"), 380);
+    if (pageNum === 3) window.setTimeout(() => playSFX("doorbell"), 380);
+    if (pageNum === 4) window.setTimeout(() => playSFX("cash"), 380);
+    if (pageNum === 5) {
+      window.setTimeout(() => {
+        playSFX("celebrate");
+        launchConfetti();
+      }, 360);
+    }
+  }
+
+  function goToPage(targetPage) {
+    if (
+      isTransitioning ||
+      targetPage < 0 ||
+      targetPage >= TOTAL_PAGES ||
+      targetPage === currentPage
+    ) {
+      return;
+    }
+
+    stopNarration();
+    isTransitioning = true;
+    const goingForward = targetPage > currentPage;
+    const fromCover = currentPage === 0;
+    const toCover = targetPage === 0;
+
+    if (fromCover) {
+      playSFX("cover");
+      leatherBook.classList.add("is-opening");
+
+      window.setTimeout(() => {
+        pages[currentPage].classList.remove("is-active");
+        leatherBook.classList.remove("is-opening");
+        bookWrapper.classList.remove("is-closed");
+        currentPage = targetPage;
+        pages[currentPage].classList.add("is-active");
+        updateUI();
+        triggerSceneAtmosphere(currentPage);
+        isTransitioning = false;
+      }, 460);
+      return;
+    }
+
+    if (toCover) {
+      playSFX("cover");
+      pages[currentPage].classList.remove("is-active");
+      bookWrapper.classList.add("is-closed");
+
+      window.setTimeout(() => {
+        currentPage = 0;
+        pages[0].classList.add("is-active");
+        updateUI();
+        isTransitioning = false;
+      }, 380);
+      return;
+    }
+
+    // 3D Paper Leaf Flip between open spreads
+    playSFX("page");
+    flipLeaf.classList.remove("animate-next", "animate-prev");
+    void flipLeaf.offsetWidth;
+    flipLeaf.classList.add(goingForward ? "animate-next" : "animate-prev");
+
+    window.setTimeout(() => {
+      pages[currentPage].classList.remove("is-active");
+      currentPage = targetPage;
+      pages[currentPage].classList.add("is-active");
+      updateUI();
+      triggerSceneAtmosphere(currentPage);
+    }, 260);
+
+    window.setTimeout(() => {
+      flipLeaf.classList.remove("animate-next", "animate-prev");
+      isTransitioning = false;
+    }, 690);
+  }
+
+  /* =========================================================
+     5. INTERACTIVE EXTRAS (HOUSES, FURNITURE, 3D TILT, CONFETTI)
+     ========================================================= */
+  function selectHouse(index) {
+    const h = HOUSES[index];
+    if (!h) return;
+
+    document.getElementById("houseName").textContent = h.name;
+    document.getElementById("housePrice").textContent = h.price;
+    document.getElementById("houseDe").textContent = h.de;
+    document.getElementById("houseEn").textContent = h.en;
+    document.getElementById("houseVerdict").textContent = h.verdict;
+
+    document.querySelectorAll(".house-chip").forEach((btn) => {
+      btn.classList.toggle("is-selected", Number(btn.dataset.house) === index);
+    });
+
+    document.querySelectorAll(".svg-house").forEach((svgGroup) => {
+      svgGroup.classList.toggle("is-highlighted", Number(svgGroup.dataset.svgHouse) === index);
+    });
+
+    playSFX("calendar");
+  }
+
+  function launchConfetti() {
+    if (!confettiLayer) return;
+    confettiLayer.innerHTML = "";
+    const colors = ["#d4af37", "#c0392b", "#2c7a63", "#2e567b", "#f39c12", "#a25a7a"];
+    for (let i = 0; i < 34; i++) {
+      const piece = document.createElement("span");
+      piece.className = "confetti-piece";
+      piece.style.left = `${Math.random() * 96}%`;
       piece.style.backgroundColor = colors[i % colors.length];
-      piece.style.animationDelay = `${Math.random() * 0.65}s`; piece.style.animationDuration = `${2 + Math.random() * 1.4}s`;
+      piece.style.animationDelay = `${Math.random() * 0.65}s`;
+      piece.style.animationDuration = `${2 + Math.random() * 1.4}s`;
       confettiLayer.appendChild(piece);
     }
   }
@@ -404,7 +558,6 @@
     tab.addEventListener("click", () => goToPage(Number(tab.dataset.goto)));
   });
 
-  // Top toolbar controls
   narrationBtn.addEventListener("click", () => startSceneNarration(currentPage));
 
   translateBtn.addEventListener("click", () => {
@@ -432,7 +585,6 @@
     fullscreenBtn.classList.toggle("is-on", Boolean(document.fullscreenElement));
   });
 
-  // Per-scene narration & individual speech bubble click-to-speak
   document.querySelectorAll(".scene-play-btn").forEach((btn) => {
     btn.addEventListener("click", () => startSceneNarration(Number(btn.dataset.narrate)));
   });
@@ -446,7 +598,6 @@
     });
   });
 
-  // Scene SFX buttons
   document.querySelectorAll(".mini-sfx-btn[data-sfx]").forEach((btn) => {
     btn.addEventListener("click", () => playSFX(btn.dataset.sfx));
   });
@@ -456,7 +607,6 @@
     launchConfetti();
   });
 
-  // Scene 3 House Selector (buttons + clickable SVG houses)
   document.querySelectorAll(".house-chip").forEach((btn) => {
     btn.addEventListener("click", () => selectHouse(Number(btn.dataset.house)));
   });
@@ -465,7 +615,6 @@
     svgGroup.addEventListener("click", () => selectHouse(Number(svgGroup.dataset.svgHouse)));
   });
 
-  // Scene 4 Furniture Pronunciation Buttons
   document.querySelectorAll(".item-tag").forEach((btn) => {
     btn.addEventListener("click", () => {
       playSFX("cash");
@@ -473,7 +622,6 @@
     });
   });
 
-  // Keyboard Navigation
   document.addEventListener("keydown", (e) => {
     if (e.key === "ArrowRight") {
       e.preventDefault();
@@ -495,12 +643,10 @@
     }
   });
 
-  // Preload German voice list in Chrome/Edge
   if ("speechSynthesis" in window) {
     window.speechSynthesis.onvoiceschanged = () => getGermanVoice();
   }
 
-  // Initialize
   initImageFallbacks();
   initParallaxTilt();
   updateUI();
