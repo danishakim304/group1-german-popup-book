@@ -251,7 +251,7 @@
       position: fixed;
       top: 58px;
       right: 12px;
-      width: min(94vw, 395px);
+      width: min(94vw, 398px);
       max-height: calc(100vh - 72px);
       overflow-y: auto;
       background: linear-gradient(180deg, #2f101a 0%, #1d0910 100%);
@@ -316,6 +316,17 @@
       letter-spacing: 0.8px;
       color: #f5c542;
       font-weight: 800;
+    }
+
+    .now-playing-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #ffe89e;
+      background: rgba(245, 197, 66, 0.12);
+      border: 1px solid rgba(245, 197, 66, 0.3);
+      border-radius: 8px;
+      padding: 6px 9px;
+      line-height: 1.3;
     }
 
     .slider-row {
@@ -536,17 +547,17 @@
       50% { transform: scale(1.08); }
     }
 
-    /* Clickable Furniture Items in Scene 4 */
-    .furn-item {
+    /* Clickable Furniture Items & Checkout Banner in Scene 4 */
+    .furn-item, .checkout-banner {
       cursor: pointer;
       transform-box: fill-box;
       transform-origin: center bottom;
       transition: transform 0.18s cubic-bezier(0.2, 1.3, 0.4, 1);
     }
-    .furn-item:hover {
+    .furn-item:hover, .checkout-banner:hover {
       transform: translateY(-6px) scale(1.04);
     }
-    .furn-item.is-bouncing {
+    .furn-item.is-bouncing, .checkout-banner.is-bouncing {
       animation: furnBounce 0.45s cubic-bezier(0.2, 1.5, 0.4, 1);
     }
     @keyframes furnBounce {
@@ -810,7 +821,7 @@
         <button class="zoom-btn" id="zoomInBtn" type="button" aria-label="Zoom In">+</button>
       </div>
 
-      <button class="nav-btn" id="ambienceBtn" type="button" title="Toggle Environment Soundscape (M)">
+      <button class="nav-btn" id="ambienceBtn" type="button" title="Toggle Automatic Situational Ambience (M)">
         🌿 <span class="lbl">Ambience</span>
       </button>
       <button class="nav-btn" id="fireworksBtn" type="button" title="Launch Fireworks (Space)">
@@ -832,31 +843,35 @@
   <!-- =================================================================== -->
   <aside class="mixer-popover" id="mixerPopover" aria-label="Sound Mixer">
     <div class="mixer-header">
-      <h3>🎛 Environment Sound Mixer</h3>
+      <h3>🎛 Situational Sound Mixer</h3>
       <button class="mixer-close" id="mixerCloseBtn" type="button" aria-label="Close Mixer">✕</button>
+    </div>
+
+    <div class="now-playing-pill" id="nowPlayingPill">
+      🎧 Active: Warm Breeze &amp; Soft Birds
     </div>
 
     <div class="mixer-section">
       <span class="mixer-section-title">Volume, Activity &amp; Zoom</span>
       <div class="slider-row">
         <span>🔊 Master</span>
-        <input class="mixer-slider" id="masterSlider" type="range" min="0" max="1.5" step="0.05" value="1.15" />
-        <span class="slider-val" id="masterVal">115%</span>
+        <input class="mixer-slider" id="masterSlider" type="range" min="0" max="1.5" step="0.05" value="1.20" />
+        <span class="slider-val" id="masterVal">120%</span>
       </div>
       <div class="slider-row">
-        <span>🌬️ Background</span>
+        <span>🌬️ Room/Air</span>
         <input class="mixer-slider" id="bedSlider" type="range" min="0" max="1.5" step="0.05" value="0.90" />
         <span class="slider-val" id="bedVal">90%</span>
       </div>
       <div class="slider-row">
-        <span>🐦 Details</span>
-        <input class="mixer-slider" id="detailSlider" type="range" min="0" max="1.5" step="0.05" value="1.05" />
-        <span class="slider-val" id="detailVal">105%</span>
+        <span>🗣️ Crowd/Env</span>
+        <input class="mixer-slider" id="detailSlider" type="range" min="0" max="1.5" step="0.05" value="1.15" />
+        <span class="slider-val" id="detailVal">115%</span>
       </div>
       <div class="slider-row">
         <span>✨ SFX</span>
-        <input class="mixer-slider" id="sfxSlider" type="range" min="0" max="1.5" step="0.05" value="1.20" />
-        <span class="slider-val" id="sfxVal">120%</span>
+        <input class="mixer-slider" id="sfxSlider" type="range" min="0" max="1.5" step="0.05" value="1.25" />
+        <span class="slider-val" id="sfxVal">125%</span>
       </div>
       <div class="slider-row">
         <span>⚡ Activity</span>
@@ -871,7 +886,7 @@
     </div>
 
     <div class="mixer-section">
-      <span class="mixer-section-title">Situational Environment Soundscape</span>
+      <span class="mixer-section-title">Automatic Situation Soundscape</span>
       <label class="toggle-row">
         <span>Auto-Switch Soundscape per Scene</span>
         <input type="checkbox" id="autoEnvToggle" checked />
@@ -883,13 +898,13 @@
       <div class="mood-select-row">
         <select class="mood-select" id="envSelect" aria-label="Manual Environment Soundscape">
           <option value="cover">Cover: Warm Breeze &amp; Soft Birds</option>
-          <option value="scene1">1: City Air &amp; Distant Traffic</option>
-          <option value="scene2">2: Office Clock, Typing &amp; Paper</option>
+          <option value="scene1">1: City Air, Traffic &amp; Call Voices</option>
+          <option value="scene2">2: Office Clock, Typing, Paper &amp; Voices</option>
           <option value="scene3a">3A: Sunny Garden Birds &amp; Breeze</option>
           <option value="scene3b">3B: Quiet Wind &amp; Soft Distant Birds</option>
           <option value="scene3c">3C: Neighborhood Birds &amp; Café Clinks</option>
-          <option value="scene4">4: Shopping Crowd, Beeps &amp; Store</option>
-          <option value="ende">Ende: Night Crickets &amp; Celebration</option>
+          <option value="scene4">4: People Shopping, Chatter, Beeps &amp; Kasse</option>
+          <option value="ende">Ende: Night Crickets, Party Crowd &amp; Fireworks</option>
         </select>
         <button class="nav-btn" id="uploadMp3Btn" type="button" title="Upload Custom Audio">📁 MP3</button>
         <input type="file" id="mp3FileInput" accept="audio/*" hidden />
@@ -902,10 +917,10 @@
         <button class="sfx-pad" data-sfx="phone" type="button">📞 Telefon</button>
         <button class="sfx-pad" data-sfx="doorbell" type="button">🔔 Klingel</button>
         <button class="sfx-pad" data-sfx="bird" type="button">🐦 Vögel</button>
-        <button class="sfx-pad" data-sfx="expensive" type="button">😮 Zu teuer</button>
-        <button class="sfx-pad" data-sfx="rest" type="button">🤒 Ruhe</button>
-        <button class="sfx-pad" data-sfx="perfect" type="button">✨ Perfekt!</button>
+        <button class="sfx-pad" data-sfx="shoppers" type="button">🛍️ Einkauf</button>
+        <button class="sfx-pad" data-sfx="scanner" type="button">🛒 Scanner</button>
         <button class="sfx-pad" data-sfx="cash" type="button">💰 Kasse</button>
+        <button class="sfx-pad" data-sfx="expensive" type="button">😮 Zu teuer</button>
         <button class="sfx-pad" data-sfx="firework" type="button">🎆 Feuerwerk</button>
         <button class="sfx-pad" data-sfx="applause" type="button">👏 Applaus</button>
       </div>
@@ -1389,7 +1404,7 @@
             </g>
 
             <!-- 1. Kleiderschränke -->
-            <g class="furn-item" data-label="2 Kleiderschränke (Wardrobes)" filter="url(#paperCut)">
+            <g class="furn-item" data-item-sfx="wood" data-label="2 Kleiderschränke (Wardrobes)" filter="url(#paperCut)">
               <rect x="130" y="192" width="128" height="190" rx="8" fill="#a86838" stroke="#663918" stroke-width="4" />
               <line x1="194" y1="192" x2="194" y2="382" stroke="#663918" stroke-width="4" />
               <circle cx="182" cy="288" r="5" fill="#f5c542" />
@@ -1398,7 +1413,7 @@
             </g>
 
             <!-- 2. Kommode -->
-            <g class="furn-item" data-label="1 Kommode (Dresser)" filter="url(#paperCut)">
+            <g class="furn-item" data-item-sfx="drawer" data-label="1 Kommode (Dresser)" filter="url(#paperCut)">
               <rect x="282" y="276" width="124" height="106" rx="8" fill="#c7844c" stroke="#70431d" stroke-width="4" />
               <line x1="282" y1="312" x2="406" y2="312" stroke="#70431d" stroke-width="3" />
               <line x1="282" y1="348" x2="406" y2="348" stroke="#70431d" stroke-width="3" />
@@ -1406,7 +1421,7 @@
             </g>
 
             <!-- 3. Bett (RM 800) -->
-            <g class="furn-item" data-label="3 Betten · Das Bett kostet RM 800!" filter="url(#paperCut)">
+            <g class="furn-item" data-item-sfx="bed" data-label="3 Betten · Das Bett kostet RM 800!" filter="url(#paperCut)">
               <rect x="430" y="264" width="210" height="118" rx="10" fill="#7c4522" stroke="#4f2810" stroke-width="4" />
               <rect x="442" y="294" width="186" height="72" rx="8" fill="#3a89b5" />
               <rect x="454" y="276" width="72" height="28" rx="8" fill="#ffffff" />
@@ -1417,7 +1432,7 @@
             </g>
 
             <!-- 4. Fernseher (TV) -->
-            <g class="furn-item" data-label="Der Fernseher (New TV)" filter="url(#paperCut)">
+            <g class="furn-item" data-item-sfx="tv" data-label="Der Fernseher (New TV)" filter="url(#paperCut)">
               <rect x="676" y="216" width="194" height="118" rx="10" fill="#25303d" stroke="#141a21" stroke-width="4" />
               <rect x="688" y="228" width="170" height="92" rx="4" fill="#5bc0eb" />
               <rect x="752" y="334" width="42" height="22" fill="#25303d" />
@@ -1426,7 +1441,7 @@
             </g>
 
             <!-- 5. Waschmaschine -->
-            <g class="furn-item" data-label="Die Waschmaschine (Washing Machine)" filter="url(#paperCut)">
+            <g class="furn-item" data-item-sfx="washer" data-label="Die Waschmaschine (Washing Machine)" filter="url(#paperCut)">
               <rect x="910" y="238" width="142" height="146" rx="10" fill="#f0f6fa" stroke="#53758c" stroke-width="4" />
               <rect x="926" y="252" width="110" height="20" rx="4" fill="#c9dce8" />
               <circle cx="981" cy="326" r="40" fill="#89c9e8" stroke="#53758c" stroke-width="6" />
@@ -1434,13 +1449,13 @@
             </g>
 
             <!-- 6. Teppich (Rug) -->
-            <g class="furn-item" data-label="Der Teppich (Cozy Rug)" filter="url(#paperCut)">
+            <g class="furn-item" data-item-sfx="fabric" data-label="Der Teppich (Cozy Rug)" filter="url(#paperCut)">
               <polygon points="355,542 845,542 885,590 315,590" fill="#c44536" stroke="#f5c542" stroke-width="4" />
               <text x="600" y="574" text-anchor="middle" fill="#fff6e0" font-size="17" font-weight="900">Teppich</text>
             </g>
 
             <!-- 7. Sofa -->
-            <g class="furn-item" data-label="Das Sofa (Living Room Sofa)" filter="url(#paperCut)">
+            <g class="furn-item" data-item-sfx="cushion" data-label="Das Sofa (Living Room Sofa)" filter="url(#paperCut)">
               <rect x="148" y="456" width="234" height="84" rx="14" fill="#9c4527" stroke="#592210" stroke-width="4" />
               <rect x="132" y="484" width="32" height="62" rx="10" fill="#7d321a" stroke="#592210" stroke-width="4" />
               <rect x="366" y="484" width="32" height="62" rx="10" fill="#7d321a" stroke="#592210" stroke-width="4" />
@@ -1449,16 +1464,16 @@
               <text x="265" y="566" text-anchor="middle" fill="#3a190d" font-size="17" font-weight="900">Sofa</text>
             </g>
 
-            <!-- 8. Esstisch -->
-            <g class="furn-item" data-label="Der Esstisch (Dining Table)" filter="url(#paperCut)">
+            <!-- 8. Esstisch (Fixed dark readable label) -->
+            <g class="furn-item" data-item-sfx="wood" data-label="Der Esstisch (Dining Table)" filter="url(#paperCut)">
               <rect x="466" y="468" width="246" height="24" rx="6" fill="#8f5327" stroke="#522c12" stroke-width="4" />
               <rect x="488" y="492" width="18" height="62" fill="#6b3b19" />
               <rect x="672" y="492" width="18" height="62" fill="#6b3b19" />
-              <text x="589" y="534" text-anchor="middle" fill="#fff6e0" font-size="17" font-weight="900">Esstisch</text>
+              <text x="589" y="534" text-anchor="middle" fill="#462510" font-size="17" font-weight="900">Esstisch</text>
             </g>
 
             <!-- 9. Bürostuhl -->
-            <g class="furn-item" data-label="Ergonomischer Bürostuhl (Office Chair)" filter="url(#paperCut)">
+            <g class="furn-item" data-item-sfx="chair" data-label="Ergonomischer Bürostuhl (Office Chair)" filter="url(#paperCut)">
               <rect x="860" y="424" width="84" height="72" rx="16" fill="#2c6e58" stroke="#184234" stroke-width="4" />
               <rect x="846" y="494" width="112" height="20" rx="8" fill="#235745" stroke="#184234" stroke-width="4" />
               <rect x="896" y="514" width="12" height="34" fill="#333" />
@@ -1466,9 +1481,10 @@
               <text x="902" y="572" text-anchor="middle" fill="#3a190d" font-size="17" font-weight="900">Bürostuhl</text>
             </g>
 
-            <g filter="url(#paperCut)">
+            <!-- Clickable Checkout Banner -->
+            <g class="checkout-banner" id="checkoutBanner" filter="url(#paperCut)">
               <rect x="290" y="602" width="620" height="58" rx="29" fill="#f5c542" stroke="#6b3b19" stroke-width="4" />
-              <text x="600" y="639" text-anchor="middle" fill="#2b0f18" font-family="Fredoka, sans-serif" font-size="27" font-weight="700">Alles zusammen: RM 4.500 · Klick auf Möbel!</text>
+              <text x="600" y="639" text-anchor="middle" fill="#2b0f18" font-family="Fredoka, sans-serif" font-size="27" font-weight="700">Alles zusammen: RM 4.500 · Klick zum Bezahlen! 🛍️</text>
             </g>
           </svg>
         </div>
@@ -1551,17 +1567,17 @@
       "use strict";
 
       /* ===================================================================
-         1. SCENE METADATA & SITUATIONAL SOUNDSCAPE MAPPING
+         1. SCENE METADATA & AUTOMATIC SITUATIONAL SOUNDSCAPE MAPPING
          =================================================================== */
       const SCENES = [
-        { title: "Cover · A New Home", sub: "UiTM TGC451 · Group 1", sky: "sky-cover", env: "cover", sfx: "page", sfxIcon: "📖", sfxLabel: "Buch" },
-        { title: "1. Berlin ↔ Malaysia", sub: "Telefonat · Alexander & Hakim", sky: "sky-berlin-my", env: "scene1", sfx: "phone", sfxIcon: "📞", sfxLabel: "Telefon" },
-        { title: "2. Martinas Büro", sub: "Termin: Montag, 10. Mai · 10:00", sky: "sky-office", env: "scene2", sfx: "doorbell", sfxIcon: "🔔", sfxLabel: "Termin" },
-        { title: "3A. 1. Reihenhaus", sub: "180 m² · 4 SZ · RM 2.500", sky: "sky-house1", env: "scene3a", sfx: "expensive", sfxIcon: "😮", sfxLabel: "Zu teuer!" },
-        { title: "3B. 2. Reihenhaus", sub: "80 m² · 2 SZ · RM 900", sky: "sky-house2", env: "scene3b", sfx: "rest", sfxIcon: "🤒", sfxLabel: "Ruhe" },
-        { title: "3C. 3. Reihenhaus ★", sub: "120 m² · 3 SZ · RM 1.500", sky: "sky-house3", env: "scene3c", sfx: "perfect", sfxIcon: "✨", sfxLabel: "Perfekt!" },
-        { title: "4. Amirahs Möbelhaus", sub: "Möbel & Geräte · RM 4.500", sky: "sky-showroom", env: "scene4", sfx: "cash", sfxIcon: "💰", sfxLabel: "Kasse" },
-        { title: "Ende · Vielen Dank!", sub: "Willkommen zu Hause!", sky: "sky-twilight", env: "ende", sfx: "firework", sfxIcon: "🎆", sfxLabel: "Feuerwerk" }
+        { title: "Cover · A New Home", sub: "UiTM TGC451 · Group 1", sky: "sky-cover", env: "cover", envDesc: "Warm Breeze & Soft Birds", sfx: "page", sfxIcon: "📖", sfxLabel: "Buch" },
+        { title: "1. Berlin ↔ Malaysia", sub: "Telefonat · Alexander & Hakim", sky: "sky-berlin-my", env: "scene1", envDesc: "City Traffic, Air & Call Voices", sfx: "phone", sfxIcon: "📞", sfxLabel: "Telefon" },
+        { title: "2. Martinas Büro", sub: "Termin: Montag, 10. Mai · 10:00", sky: "sky-office", env: "scene2", envDesc: "Office Clock, Typing, Paper & Voices", sfx: "doorbell", sfxIcon: "🔔", sfxLabel: "Termin" },
+        { title: "3A. 1. Reihenhaus", sub: "180 m² · 4 SZ · RM 2.500", sky: "sky-house1", env: "scene3a", envDesc: "Sunny Garden Birds, Breeze & Footsteps", sfx: "expensive", sfxIcon: "😮", sfxLabel: "Zu teuer!" },
+        { title: "3B. 2. Reihenhaus", sub: "80 m² · 2 SZ · RM 900", sky: "sky-house2", env: "scene3b", envDesc: "Quiet Wind & Soft Distant Birds", sfx: "rest", sfxIcon: "🤒", sfxLabel: "Ruhe" },
+        { title: "3C. 3. Reihenhaus ★", sub: "120 m² · 3 SZ · RM 1.500", sky: "sky-house3", env: "scene3c", envDesc: "Birds, Espresso Steam, Café Clinks & Chatter", sfx: "perfect", sfxIcon: "✨", sfxLabel: "Perfekt!" },
+        { title: "4. Amirahs Möbelhaus", sub: "Möbel & Geräte · RM 4.500", sky: "sky-showroom", env: "scene4", envDesc: "Shoppers Talking, Scanner Beeps, Bags & Cash Register", sfx: "checkout", sfxIcon: "🛍️", sfxLabel: "Kasse" },
+        { title: "Ende · Vielen Dank!", sub: "Willkommen zu Hause!", sky: "sky-twilight", env: "ende", envDesc: "Night Crickets, Celebration Crowd & Fireworks", sfx: "firework", sfxIcon: "🎆", sfxLabel: "Feuerwerk" }
       ];
 
       /* ===================================================================
@@ -1580,6 +1596,8 @@
       const contextSfxBtn = document.getElementById("contextSfxBtn");
       const contextSfxIcon = document.getElementById("contextSfxIcon");
       const contextSfxLabel = document.getElementById("contextSfxLabel");
+      const nowPlayingPill = document.getElementById("nowPlayingPill");
+      const checkoutBanner = document.getElementById("checkoutBanner");
 
       const zoomOutBtn = document.getElementById("zoomOutBtn");
       const zoomInBtn = document.getElementById("zoomInBtn");
@@ -1617,7 +1635,7 @@
       let toastTimer = null;
 
       /* ===================================================================
-         3. PROCEDURAL ENVIRONMENT SOUNDSCAPE ENGINE (NO MUSIC)
+         3. PROCEDURAL SITUATIONAL SOUNDSCAPE ENGINE (SHOPPING, BIRDS, ETC.)
          =================================================================== */
       let audioCtx = null;
       let compressor = null;
@@ -1627,10 +1645,10 @@
       let sfxGain = null;
       let pinkNoiseBuffer = null;
 
-      let masterVol = 1.15;
+      let masterVol = 1.20;
       let bedVol = 0.90;
-      let detailVol = 1.05;
-      let sfxVol = 1.20;
+      let detailVol = 1.15;
+      let sfxVol = 1.25;
       let activityRate = 1.0;
 
       let ambiencePlaying = false;
@@ -1698,7 +1716,6 @@
         sfxGain.gain.setTargetAtTime(sfxVol, now, 0.04);
       }
 
-      // Utility tones & filtered bursts
       function playTone(freq, dur, type, vol, delay, destNode) {
         const ctx = ensureAudio();
         if (!ctx) return;
@@ -1708,7 +1725,7 @@
         osc.type = type || "sine";
         osc.frequency.setValueAtTime(freq, t);
         g.gain.setValueAtTime(0.0001, t);
-        g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+        g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t + 0.014);
         g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
         osc.connect(g);
         g.connect(destNode || sfxGain);
@@ -1733,7 +1750,7 @@
         flt.Q.value = qVal;
         const g = ctx.createGain();
         const t = ctx.currentTime + (delay || 0);
-        g.gain.setValueAtTime(vol, t);
+        g.gain.setValueAtTime(Math.max(0.0002, vol), t);
         g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
         src.connect(flt);
         flt.connect(g);
@@ -1742,19 +1759,160 @@
       }
 
       /* -------------------------------------------------------------------
-         REALISTIC NATURAL & SITUATIONAL DETAIL GENERATORS
+         FORMANT-SYNTHESIZED HUMAN CHATTER (PEOPLE TALKING & SHOPPING)
+         ------------------------------------------------------------------- */
+      const VOWEL_FORMANTS = [
+        [700, 1220], // "ah"
+        [500, 1850], // "eh"
+        [340, 2200], // "ee"
+        [480, 920],  // "oh"
+        [380, 780]   // "oo"
+      ];
+
+      function playVoiceMurmur(dest = detailGain, volume = 0.075, excited = false) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const syllables = 3 + Math.floor(Math.random() * 4);
+        const isFemale = Math.random() > 0.45;
+        const basePitch = isFemale ? (185 + Math.random() * 55) : (110 + Math.random() * 35);
+
+        const osc = ctx.createOscillator();
+        osc.type = "sawtooth";
+
+        // Dual vowel formant filters (creates recognizable human speech texture)
+        const f1 = ctx.createBiquadFilter();
+        f1.type = "bandpass";
+        f1.Q.value = 5.5;
+
+        const f2 = ctx.createBiquadFilter();
+        f2.type = "bandpass";
+        f2.Q.value = 7.0;
+
+        // Soft lowpass to keep chatter warm and natural (never harsh)
+        const warmth = ctx.createBiquadFilter();
+        warmth.type = "lowpass";
+        warmth.frequency.value = 2200;
+
+        const env = ctx.createGain();
+        env.gain.setValueAtTime(0.0001, now);
+
+        osc.connect(f1);
+        osc.connect(f2);
+        f1.connect(warmth);
+        f2.connect(warmth);
+        warmth.connect(env);
+        env.connect(dest);
+
+        let t = now;
+        for (let i = 0; i < syllables; i++) {
+          const sylDur = 0.11 + Math.random() * 0.09;
+          const gap = 0.03 + Math.random() * 0.04;
+          const vowel = VOWEL_FORMANTS[Math.floor(Math.random() * VOWEL_FORMANTS.length)];
+          const pitchLift = excited ? (1.05 + Math.random() * 0.25) : (0.92 + Math.random() * 0.18);
+
+          osc.frequency.setValueAtTime(basePitch * pitchLift, t);
+          osc.frequency.linearRampToValueAtTime(basePitch * (pitchLift * (0.94 + Math.random() * 0.14)), t + sylDur);
+
+          f1.frequency.setValueAtTime(vowel[0] * (isFemale ? 1.12 : 0.96), t);
+          f2.frequency.setValueAtTime(vowel[1] * (isFemale ? 1.12 : 0.96), t);
+
+          env.gain.setValueAtTime(0.0001, t);
+          env.gain.exponentialRampToValueAtTime(volume * (0.75 + Math.random() * 0.45), t + 0.025);
+          env.gain.exponentialRampToValueAtTime(0.0001, t + sylDur);
+
+          t += sylDur + gap;
+        }
+
+        osc.start(now);
+        osc.stop(t + 0.04);
+      }
+
+      /* -------------------------------------------------------------------
+         REALISTIC SHOPPING & BUYING SOUND GENERATORS (SCENE 4)
          ------------------------------------------------------------------- */
 
-      // 1. Natural Birdsong (3 varied outdoor species)
+      // Crisp Cash Register "Ka-Ching!" (buttons + drawer slide + double bell)
+      function playCashRegister(dest = sfxGain, volScale = 1.0) {
+        // Mechanical register button clicks
+        playNoise(0.025, 0.16 * volScale, 2800, 0, dest, 2.0);
+        playNoise(0.025, 0.16 * volScale, 3100, 0.065, dest, 2.0);
+        // Metallic drawer slide zip
+        playNoise(0.14, 0.22 * volScale, 1900, 0.13, dest, 1.3);
+        // Classic bright metallic bell ring
+        playTone(1396.91, 0.11, "sine", 0.24 * volScale, 0.19, dest);
+        playTone(2093.00, 0.48, "sine", 0.26 * volScale, 0.27, dest);
+        playTone(4186.00, 0.36, "sine", 0.11 * volScale, 0.27, dest);
+      }
+
+      // Retail Barcode Scanner Beep (POS checkout)
+      function playScannerBeep(dest = detailGain, volScale = 1.0) {
+        const count = Math.random() > 0.45 ? 2 : 1;
+        for (let i = 0; i < count; i++) {
+          playTone(2480, 0.075, "sine", 0.11 * volScale, i * 0.14, dest);
+        }
+      }
+
+      // Thermal Receipt Printer Zip & Shopping Bag Crinkle
+      function playBagAndReceipt(dest = detailGain, volScale = 1.0) {
+        // Receipt printer buzz-zip
+        for (let i = 0; i < 4; i++) {
+          playNoise(0.04, 0.09 * volScale, 2600 + i * 250, i * 0.045, dest, 2.4);
+        }
+        // Plastic / paper shopping bag rustle
+        playNoise(0.16, 0.13 * volScale, 3600, 0.24, dest, 1.1);
+        playNoise(0.18, 0.11 * volScale, 4200, 0.36, dest, 1.2);
+      }
+
+      // Retail Store Entrance Door Chime ("Ding-Dong" welcome bell)
+      function playShopEntranceBell(dest = sfxGain, volScale = 1.0) {
+        playTone(880.0, 0.28, "sine", 0.22 * volScale, 0, dest);
+        playTone(698.46, 0.42, "sine", 0.22 * volScale, 0.22, dest);
+        playTone(1396.91, 0.26, "sine", 0.08 * volScale, 0.22, dest);
+      }
+
+      // Full People Shopping & Buying Activity Cycle (Scene 4)
+      function playShoppingActivityBurst() {
+        const r = Math.random();
+        if (r < 0.36) {
+          // Two shoppers chatting & browsing
+          playVoiceMurmur(detailGain, 0.095, false);
+          if (Math.random() > 0.35) {
+            setTimeout(() => playVoiceMurmur(detailGain, 0.085, true), 380 + Math.random() * 420);
+          }
+        } else if (r < 0.56) {
+          // Checkout scanner + shopping bag rustle
+          playScannerBeep(detailGain, 0.9);
+          setTimeout(() => playBagAndReceipt(detailGain, 0.85), 320);
+        } else if (r < 0.72) {
+          // Distant cash register ring-up
+          playCashRegister(detailGain, 0.55);
+        } else if (r < 0.86) {
+          // Shopping trolley wheel rattle & showroom footsteps
+          for (let i = 0; i < 4; i++) {
+            playNoise(0.035, 0.09, 750 + Math.random() * 350, i * 0.24, detailGain, 1.6);
+          }
+          playNoise(0.28, 0.07, 1300, 0.1, detailGain, 2.0);
+        } else {
+          // Pleasant store announcement chime + shopper voice
+          playShopEntranceBell(detailGain, 0.52);
+          setTimeout(() => playVoiceMurmur(detailGain, 0.08, false), 520);
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         NATURAL OUTDOOR, OFFICE, CAFÉ & CELEBRATION GENERATORS
+         ------------------------------------------------------------------- */
+
+      // Natural Birdsong (3 varied outdoor species)
       function playBirdChirp(soft = false, dest = detailGain) {
         const ctx = ensureAudio();
         if (!ctx) return;
         const now = ctx.currentTime;
-        const baseVol = soft ? 0.055 : 0.11;
+        const baseVol = soft ? 0.06 : 0.115;
         const species = Math.floor(Math.random() * 3);
 
         if (species === 0) {
-          // Cheerful 2-3 syllable songbird chirp
           const notes = 2 + Math.floor(Math.random() * 2);
           for (let i = 0; i < notes; i++) {
             const t = now + i * (0.11 + Math.random() * 0.04);
@@ -1774,7 +1932,6 @@
             osc.stop(t + 0.12);
           }
         } else if (species === 1) {
-          // Soft melodic garden whistle
           const osc = ctx.createOscillator();
           const g = ctx.createGain();
           osc.type = "sine";
@@ -1790,7 +1947,6 @@
           osc.start(now);
           osc.stop(now + 0.28);
         } else {
-          // Rapid tropical warble trill
           const osc = ctx.createOscillator();
           const lfo = ctx.createOscillator();
           const lfoG = ctx.createGain();
@@ -1815,7 +1971,7 @@
         }
       }
 
-      // 2. Distant Passing Car Whoosh (City / Berlin-MY)
+      // Distant Passing Car Whoosh (City / Berlin-MY)
       function playCarWhoosh() {
         const ctx = ensureAudio();
         if (!ctx) return;
@@ -1840,69 +1996,44 @@
         src.stop(now + 2.4);
       }
 
-      // 3. Office Typing Burst & Paper Shuffle (Martina's Office)
+      // Office Typing, Paper Rustle & Quiet Office Conversation (Martina's Office)
       function playOfficeDetail() {
         const r = Math.random();
-        if (r < 0.65) {
-          // Soft keyboard typing burst
-          const keys = 4 + Math.floor(Math.random() * 6);
+        if (r < 0.45) {
+          const keys = 5 + Math.floor(Math.random() * 6);
           for (let i = 0; i < keys; i++) {
-            playNoise(0.025, 0.09, 2600 + Math.random() * 900, i * (0.075 + Math.random() * 0.05), detailGain, 2.2);
+            playNoise(0.024, 0.1, 2700 + Math.random() * 900, i * (0.07 + Math.random() * 0.045), detailGain, 2.2);
           }
+        } else if (r < 0.72) {
+          playNoise(0.24, 0.12, 1800, 0, detailGain, 1.0);
         } else {
-          // Paper / folder rustle
-          playNoise(0.24, 0.11, 1800, 0, detailGain, 1.0);
+          playVoiceMurmur(detailGain, 0.055, false);
         }
       }
 
-      // 4. Café Cup Clink & Neighborhood Chime (Scene 3C)
-      function playCafeClink() {
-        const base = 2400 + Math.random() * 600;
-        playTone(base, 0.08, "sine", 0.055, 0, detailGain);
-        playTone(base * 1.48, 0.06, "sine", 0.04, 0.02, detailGain);
-      }
-
-      // 5. Shopping Store Details (Scanner Beep, Store Chime, Crowd Swell, Cart)
-      function playShoppingDetail() {
+      // Café Cup Clink, Espresso Steam Hiss & Soft Café Chatter (Scene 3C)
+      function playCafeDetail() {
         const r = Math.random();
-        if (r < 0.35) {
-          // Checkout barcode scanner beep
-          playTone(2350, 0.085, "sine", 0.075, 0, detailGain);
-          if (Math.random() > 0.5) playTone(2350, 0.085, "sine", 0.065, 0.15, detailGain);
-        } else if (r < 0.65) {
-          // Soft voice/chatter swell (people talking nearby)
-          const ctx = ensureAudio();
-          if (!ctx) return;
-          const now = ctx.currentTime;
-          const src = ctx.createBufferSource();
-          src.buffer = pinkNoiseBuffer;
-          const flt = ctx.createBiquadFilter();
-          flt.type = "bandpass";
-          flt.Q.value = 3.8;
-          flt.frequency.setValueAtTime(520 + Math.random() * 450, now);
-          flt.frequency.linearRampToValueAtTime(380 + Math.random() * 520, now + 0.6);
-          const g = ctx.createGain();
-          g.gain.setValueAtTime(0.0001, now);
-          g.gain.linearRampToValueAtTime(0.18, now + 0.15);
-          g.gain.linearRampToValueAtTime(0.11, now + 0.35);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.72);
-          src.connect(flt);
-          flt.connect(g);
-          g.connect(detailGain);
-          src.start(now);
-          src.stop(now + 0.75);
-        } else if (r < 0.85) {
-          // Gentle furniture showroom PA ding-dong
-          playTone(659.25, 0.25, "sine", 0.055, 0, detailGain);
-          playTone(523.25, 0.35, "sine", 0.055, 0.22, detailGain);
+        if (r < 0.45) {
+          const base = 2400 + Math.random() * 600;
+          playTone(base, 0.08, "sine", 0.065, 0, detailGain);
+          playTone(base * 1.48, 0.06, "sine", 0.045, 0.02, detailGain);
+        } else if (r < 0.72) {
+          // Soft espresso steam hiss
+          playNoise(0.45, 0.075, 4200, 0, detailGain, 1.4);
         } else {
-          // Soft footsteps / trolley click
-          playNoise(0.04, 0.08, 900, 0, detailGain, 1.5);
-          playNoise(0.04, 0.07, 850, 0.28, detailGain, 1.5);
+          playVoiceMurmur(detailGain, 0.06, false);
         }
       }
 
-      // 6. Tropical Evening Crickets (Ende)
+      // Gravel Footsteps (Viewing House 1)
+      function playGravelFootsteps() {
+        for (let i = 0; i < 3; i++) {
+          playNoise(0.08, 0.085, 1100 + Math.random() * 400, i * 0.42, detailGain, 1.2);
+        }
+      }
+
+      // Tropical Evening Crickets & Party Clinks (Ende)
       function playNightCricket() {
         const ctx = ensureAudio();
         if (!ctx) return;
@@ -1991,30 +2122,29 @@
         if (!ambiencePlaying || customAudioEl) return;
         ensureAudio();
 
-        const intervalScale = (ms) => Math.max(450, Math.round(ms / activityRate));
+        const intervalScale = (ms) => Math.max(420, Math.round(ms / activityRate));
 
         switch (currentEnv) {
           case "cover":
-            // Warm gentle breeze + occasional welcoming distant birds
             addModulatedNoiseBed(360, 0.9, 0.20, 0.14, 120, 0.05);
             playBirdChirp(true);
             detailTimers.push(setInterval(() => {
               if (Math.random() < 0.72) playBirdChirp(true);
-            }, intervalScale(2600)));
+            }, intervalScale(2500)));
             break;
 
           case "scene1":
-            // Urban Berlin/KL city hum + passing traffic + subtle outdoor air
             addModulatedNoiseBed(170, 0.7, 0.34, 0.12, 45, 0.06);
             addModulatedNoiseBed(620, 0.8, 0.10, 0.22, 90, 0.03);
             detailTimers.push(setInterval(() => {
-              if (Math.random() < 0.65) playCarWhoosh();
+              const r = Math.random();
+              if (r < 0.5) playCarWhoosh();
+              else if (r < 0.8) playVoiceMurmur(detailGain, 0.06, false);
               else playBirdChirp(true);
-            }, intervalScale(3400)));
+            }, intervalScale(2800)));
             break;
 
           case "scene2":
-            // Quiet real estate office room tone + steady wall clock + typing & paper
             addModulatedNoiseBed(210, 0.6, 0.18, 0.09, 25, 0.02);
             let tickToggle = false;
             detailTimers.push(setInterval(() => {
@@ -2022,59 +2152,69 @@
               playTone(tickToggle ? 1150 : 920, 0.025, "triangle", 0.075, 0, detailGain);
             }, Math.max(550, Math.round(1000 / Math.min(1.3, activityRate)))));
             detailTimers.push(setInterval(() => {
-              if (Math.random() < 0.75) playOfficeDetail();
-            }, intervalScale(2900)));
+              if (Math.random() < 0.8) playOfficeDetail();
+            }, intervalScale(2400)));
             break;
 
           case "scene3a":
-            // Sunny big house outdoors: lively garden birdsong + breezy leaves
             addModulatedNoiseBed(420, 1.0, 0.26, 0.18, 160, 0.07);
             addModulatedNoiseBed(1100, 1.4, 0.08, 0.24, 240, 0.03);
             playBirdChirp(false);
             detailTimers.push(setInterval(() => {
-              if (Math.random() < 0.85) playBirdChirp(false);
-            }, intervalScale(1700)));
+              if (Math.random() < 0.75) playBirdChirp(false);
+              else playGravelFootsteps();
+            }, intervalScale(1650)));
             break;
 
           case "scene3b":
-            // Quiet, calm overcast neighborhood for Elka resting: soft wind + sparse distant birds
             addModulatedNoiseBed(310, 1.1, 0.25, 0.11, 90, 0.06);
             detailTimers.push(setInterval(() => {
               if (Math.random() < 0.55) playBirdChirp(true);
-            }, intervalScale(3600)));
+            }, intervalScale(3500)));
             break;
 
           case "scene3c":
-            // Cozy neighborhood near Supermarkt & Café: cheerful birds + breeze + cup clinks & light chatter
             addModulatedNoiseBed(400, 1.0, 0.22, 0.16, 130, 0.05);
-            addModulatedNoiseBed(680, 2.2, 0.10, 0.45, 110, 0.04); // soft distant café murmur
+            addModulatedNoiseBed(680, 2.2, 0.12, 0.45, 110, 0.04);
             playBirdChirp(false);
             detailTimers.push(setInterval(() => {
-              const r = Math.random();
-              if (r < 0.65) playBirdChirp(false);
-              else playCafeClink();
-            }, intervalScale(1900)));
+              if (Math.random() < 0.55) playBirdChirp(false);
+              else playCafeDetail();
+            }, intervalScale(1750)));
             break;
 
           case "scene4":
-            // Amirah's Furniture Store: realistic multi-band shopping crowd chatter + beeps & chimes
-            addModulatedNoiseBed(340, 2.4, 0.34, 0.55, 80, 0.09);  // Warm low voices
-            addModulatedNoiseBed(780, 2.8, 0.26, 0.85, 160, 0.09); // Mid conversational chatter
-            addModulatedNoiseBed(1550, 2.2, 0.12, 1.15, 220, 0.05); // Crisp indoor mall air/rustle
-            playShoppingDetail();
+            // Busy Furniture Store: warm multi-band crowd hum + lively people shopping & buying!
+            addModulatedNoiseBed(340, 2.3, 0.32, 0.55, 80, 0.09);
+            addModulatedNoiseBed(780, 2.6, 0.26, 0.85, 160, 0.09);
+            addModulatedNoiseBed(1600, 2.0, 0.11, 1.15, 220, 0.05);
+            // Immediate shopper voices + scanner upon arrival
+            setTimeout(() => playVoiceMurmur(detailGain, 0.095, false), 420);
+            setTimeout(() => playScannerBeep(detailGain, 0.85), 1100);
+            // Continuous lively shopping chatter loop
             detailTimers.push(setInterval(() => {
-              if (Math.random() < 0.82) playShoppingDetail();
-            }, intervalScale(2100)));
+              playVoiceMurmur(detailGain, 0.085, Math.random() > 0.6);
+            }, intervalScale(1650)));
+            // Continuous buying/checkout/trolley/bag loop
+            detailTimers.push(setInterval(() => {
+              playShoppingActivityBurst();
+            }, intervalScale(2300)));
             break;
 
           case "ende":
-            // Festive Malaysian evening: tropical night crickets + warm celebration crowd chatter
             addModulatedNoiseBed(440, 2.0, 0.24, 0.65, 95, 0.06);
             addModulatedNoiseBed(920, 2.4, 0.16, 0.95, 140, 0.05);
             playNightCricket();
             detailTimers.push(setInterval(() => {
-              if (Math.random() < 0.78) playNightCricket();
-            }, intervalScale(2000)));
+              const r = Math.random();
+              if (r < 0.55) playNightCricket();
+              else if (r < 0.85) playVoiceMurmur(detailGain, 0.08, true);
+              else {
+                // Celebratory glass clink
+                playTone(2800, 0.14, "sine", 0.06, 0, detailGain);
+                playTone(3520, 0.12, "sine", 0.05, 0.03, detailGain);
+              }
+            }, intervalScale(1600)));
             break;
         }
       }
@@ -2110,7 +2250,7 @@
       }
 
       /* -------------------------------------------------------------------
-         MANUAL & SCENE-ENTRY SOUND EFFECTS
+         MANUAL, SCENE-ENTRY & ITEM-SPECIFIC SOUND EFFECTS
          ------------------------------------------------------------------- */
       function playSFX(kind) {
         ensureAudio();
@@ -2133,6 +2273,23 @@
             playBirdChirp(false, sfxGain);
             setTimeout(() => playBirdChirp(false, sfxGain), 280);
             break;
+          case "shoppers":
+            playVoiceMurmur(sfxGain, 0.12, true);
+            setTimeout(() => playVoiceMurmur(sfxGain, 0.11, false), 260);
+            setTimeout(() => playBagAndReceipt(sfxGain, 0.9), 420);
+            break;
+          case "scanner":
+            playScannerBeep(sfxGain, 1.35);
+            break;
+          case "cash":
+            playCashRegister(sfxGain, 1.0);
+            break;
+          case "checkout":
+            playShopEntranceBell(sfxGain, 0.8);
+            setTimeout(() => playScannerBeep(sfxGain, 1.15), 260);
+            setTimeout(() => playCashRegister(sfxGain, 1.0), 540);
+            setTimeout(() => playBagAndReceipt(sfxGain, 0.9), 920);
+            break;
           case "expensive":
             playTone(466.16, 0.22, "sawtooth", 0.12, 0, sfxGain);
             playTone(415.30, 0.22, "sawtooth", 0.12, 0.2, sfxGain);
@@ -2147,19 +2304,70 @@
               playTone(n, 0.28, "triangle", 0.2, i * 0.08, sfxGain);
             });
             break;
-          case "cash":
-            playTone(1174.66, 0.1, "sine", 0.24, 0, sfxGain);
-            playTone(1760.0, 0.32, "sine", 0.24, 0.09, sfxGain);
-            break;
           case "firework":
             playNoise(0.45, 0.32, 650, 0, sfxGain);
             playTone(120, 0.28, "sine", 0.3, 0, sfxGain);
             playNoise(0.32, 0.18, 3200, 0.08, sfxGain);
             break;
           case "applause":
-            for (let i = 0; i < 8; i++) {
-              playNoise(0.14, 0.16, 1800 + i * 160, i * 0.08, sfxGain);
+            for (let i = 0; i < 10; i++) {
+              playNoise(0.14, 0.16, 1700 + i * 150, i * 0.075, sfxGain);
             }
+            break;
+          // Item-specific furniture sounds in Scene 4
+          case "wood":
+            playTone(210, 0.07, "triangle", 0.24, 0, sfxGain);
+            playNoise(0.05, 0.16, 950, 0, sfxGain, 1.8);
+            playScannerBeep(sfxGain, 0.9);
+            break;
+          case "drawer":
+            playNoise(0.18, 0.20, 820, 0, sfxGain, 1.2);
+            playTone(185, 0.06, "triangle", 0.2, 0.16, sfxGain);
+            playScannerBeep(sfxGain, 0.9);
+            break;
+          case "bed": {
+            const ctx = ensureAudio();
+            if (ctx) {
+              const t = ctx.currentTime;
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(160, t);
+              osc.frequency.exponentialRampToValueAtTime(340, t + 0.12);
+              osc.frequency.exponentialRampToValueAtTime(210, t + 0.24);
+              g.gain.setValueAtTime(0.22, t);
+              g.gain.exponentialRampToValueAtTime(0.0001, t + 0.26);
+              osc.connect(g);
+              g.connect(sfxGain);
+              osc.start(t);
+              osc.stop(t + 0.28);
+            }
+            setTimeout(() => playCashRegister(sfxGain, 0.8), 180);
+            break;
+          }
+          case "tv":
+            playTone(523.25, 0.12, "sine", 0.18, 0, sfxGain);
+            playTone(783.99, 0.16, "sine", 0.18, 0.09, sfxGain);
+            playTone(1046.5, 0.24, "sine", 0.16, 0.18, sfxGain);
+            break;
+          case "washer":
+            playTone(1300, 0.08, "sine", 0.16, 0, sfxGain);
+            playNoise(0.32, 0.18, 650, 0.08, sfxGain, 1.5);
+            playTone(1760, 0.1, "sine", 0.16, 0.36, sfxGain);
+            break;
+          case "fabric":
+            playNoise(0.22, 0.18, 2200, 0, sfxGain, 0.9);
+            playScannerBeep(sfxGain, 0.9);
+            break;
+          case "cushion":
+            playTone(115, 0.14, "sine", 0.28, 0, sfxGain);
+            playNoise(0.14, 0.14, 700, 0.02, sfxGain, 1.0);
+            playScannerBeep(sfxGain, 0.9);
+            break;
+          case "chair":
+            playNoise(0.18, 0.17, 1500, 0, sfxGain, 1.4);
+            playTone(420, 0.12, "triangle", 0.12, 0.04, sfxGain);
+            playScannerBeep(sfxGain, 0.9);
             break;
         }
       }
@@ -2230,7 +2438,7 @@
         propToast.textContent = msg;
         propToast.classList.add("is-visible");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => propToast.classList.remove("is-visible"), 2200);
+        toastTimer = setTimeout(() => propToast.classList.remove("is-visible"), 2400);
       }
 
       function applyZoom(val) {
@@ -2254,6 +2462,7 @@
         placeTitle.textContent = info.title;
         placeSub.textContent = info.sub;
         progressFill.style.width = `${((currentIndex + 1) / SCENES.length) * 100}%`;
+        nowPlayingPill.textContent = `🎧 Active: ${info.envDesc}`;
 
         prevBtn.disabled = currentIndex === 0;
         nextBtn.disabled = currentIndex === SCENES.length - 1;
@@ -2262,11 +2471,19 @@
         contextSfxIcon.textContent = info.sfxIcon;
         contextSfxLabel.textContent = info.sfxLabel;
 
+        // Automatic Scene-Entry Situational Sound Effect
         if (autoSfxToggle.checked) {
           playSFX("page");
-          setTimeout(() => playSFX(info.sfx), 240);
+          if (currentIndex === 6) {
+            setTimeout(() => playShopEntranceBell(sfxGain, 0.9), 220);
+          } else if (currentIndex === 7) {
+            setTimeout(() => playSFX("applause"), 260);
+          } else {
+            setTimeout(() => playSFX(info.sfx), 240);
+          }
         }
 
+        // Automatic Situational Environment Soundscape
         if (autoEnvToggle.checked) {
           currentEnv = info.env;
           envSelect.value = currentEnv;
@@ -2276,11 +2493,17 @@
 
         if (fwAutoTimer) { clearInterval(fwAutoTimer); fwAutoTimer = null; }
         if (currentIndex === 7) {
-          launchFirework(fwCanvas.width * 0.3, fwCanvas.height * 0.22, false);
+          launchFirework(fwCanvas.width * 0.3, fwCanvas.height * 0.22, true);
           setTimeout(() => launchFirework(fwCanvas.width * 0.7, fwCanvas.height * 0.2, false), 350);
           fwAutoTimer = setInterval(() => launchFirework(null, null, false), 1900);
         }
       }
+
+      // Unlock automatic ambience on first pointer interaction anywhere if not muted
+      document.addEventListener("pointerdown", () => {
+        ensureAudio();
+        autoStartAmbienceIfAllowed();
+      }, { once: true });
 
       // Event Listeners
       prevBtn.addEventListener("click", () => goToScene(currentIndex - 1));
@@ -2354,6 +2577,8 @@
 
       envSelect.addEventListener("change", () => {
         currentEnv = envSelect.value;
+        const matched = SCENES.find((s) => s.env === currentEnv);
+        if (matched) nowPlayingPill.textContent = `🎧 Active: ${matched.envDesc}`;
         if (!ambiencePlaying) {
           ambiencePlaying = true;
           userMutedAmbience = false;
@@ -2375,6 +2600,7 @@
         userMutedAmbience = false;
         ambienceBtn.classList.add("is-on");
         customAudioEl.play().catch(() => {});
+        nowPlayingPill.textContent = `🎧 Custom File: ${file.name}`;
         showToast(`🔊 Loaded: ${file.name}`);
       });
 
@@ -2386,16 +2612,27 @@
         });
       });
 
-      // Clickable Furniture in Scene 4
+      // Clickable Furniture in Scene 4 (Each plays its own situational sound!)
       document.querySelectorAll(".furn-item").forEach((item) => {
         item.addEventListener("click", () => {
           item.classList.remove("is-bouncing");
           void item.offsetWidth;
           item.classList.add("is-bouncing");
-          playSFX("cash");
-          showToast(`🛋️ ${item.dataset.label}`);
+          playSFX(item.dataset.itemSfx || "cash");
+          showToast(`🛍️ ${item.dataset.label}`);
         });
       });
+
+      // Clickable Checkout Banner in Scene 4
+      if (checkoutBanner) {
+        checkoutBanner.addEventListener("click", () => {
+          checkoutBanner.classList.remove("is-bouncing");
+          void checkoutBanner.offsetWidth;
+          checkoutBanner.classList.add("is-bouncing");
+          playSFX("checkout");
+          showToast("💰 Bezahlt! Alles zusammen: RM 4.500 · Vielen Dank!");
+        });
+      }
 
       // Subtle Mouse Parallax
       stageViewport.addEventListener("mousemove", (e) => {
