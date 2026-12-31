@@ -800,7 +800,8 @@
 
     <div class="bar-right">
       <button class="nav-btn context-sfx" id="contextSfxBtn" type="button" title="Play Situation Sound">
-        ✨ <span class="lbl" id="contextSfxLabel">Buch</span>
+        <span id="contextSfxIcon" aria-hidden="true">📖</span>
+        <span class="lbl" id="contextSfxLabel">Buch</span>
       </button>
 
       <div class="zoom-group" title="Zoom (+ / -)">
@@ -1040,14 +1041,12 @@
               <circle cx="985" cy="148" r="40" fill="#ffe785" />
             </g>
 
-            <!-- LEFT WORLD: BERLIN (Fernsehturm, Brandenburg Gate, Buildings, German Flag) -->
+            <!-- LEFT WORLD: BERLIN -->
             <g filter="url(#paperCut)">
-              <!-- Fernsehturm -->
               <rect x="468" y="135" width="12" height="395" fill="#90a4b7" />
               <polygon points="464,530 484,530 478,430 470,430" fill="#73879b" />
               <circle cx="474" cy="235" r="36" fill="#cfdbe6" stroke="#73879b" stroke-width="3" />
               <rect x="472" y="88" width="4" height="52" fill="#d94e4e" />
-              <!-- European Buildings -->
               <rect x="128" y="290" width="108" height="240" rx="4" fill="#e6d3b3" stroke="#9c7e54" stroke-width="3" />
               <polygon points="122,294 182,238 242,294" fill="#a84a36" />
               <rect x="148" y="318" width="24" height="32" fill="#6b9cc4" />
@@ -1056,17 +1055,14 @@
               <rect x="192" y="370" width="24" height="32" fill="#6b9cc4" />
               <rect x="148" y="422" width="24" height="32" fill="#ffe082" />
               <rect x="192" y="422" width="24" height="32" fill="#ffe082" />
-              <!-- Brandenburg Gate -->
               <rect x="242" y="378" width="210" height="152" fill="#e8dcc4" stroke="#9e8c6c" stroke-width="3" />
               <rect x="234" y="352" width="226" height="28" fill="#d8c8a8" stroke="#9e8c6c" stroke-width="3" />
               <rect x="292" y="328" width="110" height="24" fill="#cbb994" stroke="#9e8c6c" stroke-width="3" />
-              <!-- Columns -->
               <rect x="255" y="380" width="16" height="150" fill="#f7f0e0" />
               <rect x="294" y="380" width="16" height="150" fill="#f7f0e0" />
               <rect x="334" y="380" width="16" height="150" fill="#f7f0e0" />
               <rect x="374" y="380" width="16" height="150" fill="#f7f0e0" />
               <rect x="414" y="380" width="16" height="150" fill="#f7f0e0" />
-              <!-- Quadriga silhouette -->
               <path d="M 322 328 Q 347 296 372 328 Z" fill="#467a63" />
             </g>
 
@@ -1079,18 +1075,14 @@
               <text x="268" y="592" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="25" font-weight="700">BERLIN</text>
             </g>
 
-            <!-- RIGHT WORLD: MALAYSIA (Petronas Twin Towers, Palm Trees, Malaysian Flag) -->
+            <!-- RIGHT WORLD: MALAYSIA -->
             <g filter="url(#paperCut)">
-              <!-- Petronas Twin Towers -->
               <polygon points="695,530 715,180 735,120 755,180 775,530" fill="#d8e7f0" stroke="#6f91a8" stroke-width="3" />
               <polygon points="825,530 845,180 865,120 885,180 905,530" fill="#d8e7f0" stroke="#6f91a8" stroke-width="3" />
-              <!-- Spires -->
               <rect x="733" y="76" width="4" height="46" fill="#6f91a8" />
               <rect x="863" y="76" width="4" height="46" fill="#6f91a8" />
-              <!-- Skybridge -->
               <rect x="752" y="302" width="96" height="16" fill="#89a9bf" stroke="#537287" stroke-width="2" />
               <polygon points="782,318 800,368 818,318" fill="none" stroke="#537287" stroke-width="4" />
-              <!-- Horizontal bands -->
               <line x1="712" y1="240" x2="758" y2="240" stroke="#8eb0c7" stroke-width="4" />
               <line x1="708" y1="300" x2="762" y2="300" stroke="#8eb0c7" stroke-width="4" />
               <line x1="704" y1="360" x2="766" y2="360" stroke="#8eb0c7" stroke-width="4" />
@@ -1100,7 +1092,6 @@
               <line x1="834" y1="360" x2="896" y2="360" stroke="#8eb0c7" stroke-width="4" />
               <line x1="830" y1="420" x2="900" y2="420" stroke="#8eb0c7" stroke-width="4" />
 
-              <!-- Palm Trees Right -->
               <path d="M 992 545 Q 982 440 1004 356" stroke="#7c4f2b" stroke-width="16" fill="none" stroke-linecap="round" />
               <path d="M 1004 356 Q 930 330 905 375 M 1004 356 Q 960 288 1018 282 M 1004 356 Q 1072 315 1094 362 M 1004 356 Q 1054 378 1068 424" stroke="#3c8a47" stroke-width="16" fill="none" stroke-linecap="round" />
             </g>
@@ -1108,7 +1099,6 @@
             <!-- Malaysian Flag & Malaysia Badge -->
             <g filter="url(#paperCut)">
               <rect x="820" y="555" width="265" height="58" rx="14" fill="#9c3224" />
-              <!-- Simplified Jalur Gemilang -->
               <rect x="838" y="569" width="48" height="30" fill="#ffffff" />
               <rect x="838" y="569" width="48" height="5" fill="#cc0001" />
               <rect x="838" y="579" width="48" height="5" fill="#cc0001" />
@@ -1149,7 +1139,6 @@
             <!-- Bright Agency Interior Wall -->
             <g filter="url(#softShadow)">
               <polygon points="110,540 90,72 1110,72 1090,540" fill="#fdf2dc" stroke="#ffffff" stroke-width="6" />
-              <!-- Office Sign Banner -->
               <rect x="330" y="92" width="540" height="58" rx="14" fill="#7c2838" stroke="#f5c542" stroke-width="4" />
               <text x="600" y="130" text-anchor="middle" fill="#fff7e6" font-family="Cinzel, serif" font-size="26" font-weight="800">MARTINAS IMMOBILIENBÜRO</text>
             </g>
@@ -1168,7 +1157,6 @@
               <rect x="410" y="185" width="320" height="225" rx="12" fill="#fffdf7" stroke="#9e6d36" stroke-width="8" />
               <rect x="410" y="185" width="320" height="44" rx="8" fill="#2c6e58" />
               <text x="570" y="214" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="21" font-weight="700">3 REIHENHÄUSER</text>
-              <!-- 3 Mini House Cards -->
               <g transform="translate(426, 245)">
                 <rect width="88" height="142" rx="8" fill="#f7e4d4" stroke="#c7523c" stroke-width="2.5" />
                 <polygon points="14,52 44,22 74,52" fill="#c7523c" />
@@ -1211,7 +1199,6 @@
               <rect x="305" y="502" width="44" height="122" fill="#6b3b19" />
               <rect x="851" y="502" width="44" height="122" fill="#6b3b19" />
               <rect x="349" y="502" width="502" height="92" fill="#7d4720" />
-              <!-- Desk Props -->
               <rect x="360" y="424" width="110" height="48" rx="10" fill="#2e3b4e" />
               <text x="415" y="458" text-anchor="middle" font-size="30">☎️</text>
               <rect x="520" y="440" width="160" height="32" rx="6" fill="#fffdf5" stroke="#c9921a" stroke-width="3" />
@@ -1228,7 +1215,6 @@
       <section class="popup-scene" data-scene="3" aria-label="3A. Das erste Reihenhaus">
         <div class="scene-canvas">
           <svg class="scene-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax meet">
-            <!-- Open Book Spread -->
             <g>
               <polygon points="45,672 1155,672 1085,540 115,540" fill="#f7eed9" stroke="#d9c6a1" stroke-width="3" />
               <polygon points="45,672 1155,672 1155,692 45,692" fill="#d9c39b" />
@@ -1237,13 +1223,11 @@
               <line x1="600" y1="538" x2="600" y2="692" stroke="#b89f76" stroke-width="4" />
             </g>
 
-            <!-- Sky Backdrop -->
             <g filter="url(#softShadow)">
               <polygon points="110,540 90,68 1110,68 1090,540" fill="#bce6fc" stroke="#ffffff" stroke-width="6" />
               <circle cx="990" cy="142" r="52" fill="#ffd966" />
             </g>
 
-            <!-- Palm Trees -->
             <g filter="url(#paperCut)">
               <path d="M 188 552 Q 174 430 205 322" stroke="#7c4f2b" stroke-width="18" fill="none" stroke-linecap="round" />
               <path d="M 205 322 Q 124 295 102 346 M 205 322 Q 168 250 225 245 M 205 322 Q 280 284 300 336" stroke="#3c8a47" stroke-width="18" fill="none" stroke-linecap="round" />
@@ -1251,31 +1235,23 @@
               <path d="M 998 322 Q 920 285 900 336 M 998 322 Q 980 250 1038 252 M 998 322 Q 1076 296 1098 346" stroke="#3c8a47" stroke-width="18" fill="none" stroke-linecap="round" />
             </g>
 
-            <!-- Grand 2-Story Terrace House (180 m²) -->
             <g filter="url(#paperCut)">
-              <!-- Main 2-story structure -->
               <rect x="278" y="210" width="644" height="335" rx="8" fill="#fff7e8" stroke="#7d4a28" stroke-width="4" />
-              <!-- Pitched Grand Roof -->
               <polygon points="244,218 600,86 956,218" fill="#9c3224" stroke="#f5c542" stroke-width="4" />
-              <!-- Upper Balcony -->
               <rect x="448" y="232" width="304" height="106" rx="6" fill="#d9eef8" stroke="#7d4a28" stroke-width="4" />
               <rect x="448" y="310" width="304" height="28" fill="#8a5a32" />
-              <!-- Side Upper Windows -->
               <rect x="312" y="246" width="96" height="82" rx="6" fill="#ffe28a" stroke="#7d4a28" stroke-width="4" />
               <rect x="792" y="246" width="96" height="82" rx="6" fill="#ffe28a" stroke="#7d4a28" stroke-width="4" />
-              <!-- Ground Floor Windows & Double Doors -->
               <rect x="312" y="392" width="128" height="96" rx="6" fill="#ffe28a" stroke="#7d4a28" stroke-width="4" />
               <rect x="760" y="392" width="128" height="96" rx="6" fill="#ffe28a" stroke="#7d4a28" stroke-width="4" />
               <path d="M 544 545 L 544 412 A 56 56 0 0 1 656 412 L 656 545 Z" fill="#6b3418" stroke="#f5c542" stroke-width="4" />
               <line x1="600" y1="360" x2="600" y2="545" stroke="#f5c542" stroke-width="3" />
-              <!-- Red Tag: "Zu teuer!" -->
               <g transform="translate(815, 118) rotate(8)">
                 <rect width="190" height="58" rx="14" fill="#d92b2b" stroke="#ffffff" stroke-width="4" />
                 <text x="95" y="38" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="27" font-weight="700">Zu teuer!</text>
               </g>
             </g>
 
-            <!-- Die-Cut Property Signboard -->
             <g filter="url(#paperCut)">
               <rect x="148" y="562" width="904" height="92" rx="18" fill="#fffdf6" stroke="#9c3224" stroke-width="5" />
               <text x="600" y="601" text-anchor="middle" fill="#9c3224" font-family="Fredoka, sans-serif" font-size="28" font-weight="700">1. Reihenhaus · 180 m² · RM 2.500 / Monat</text>
@@ -1291,7 +1267,6 @@
       <section class="popup-scene" data-scene="4" aria-label="3B. Das zweite Reihenhaus">
         <div class="scene-canvas">
           <svg class="scene-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax meet">
-            <!-- Open Book Spread -->
             <g>
               <polygon points="45,672 1155,672 1085,540 115,540" fill="#f7eed9" stroke="#d9c6a1" stroke-width="3" />
               <polygon points="45,672 1155,672 1155,692 45,692" fill="#d9c39b" />
@@ -1299,18 +1274,15 @@
               <line x1="600" y1="538" x2="600" y2="692" stroke="#b89f76" stroke-width="4" />
             </g>
 
-            <!-- Soft Overcast Sky Backdrop -->
             <g filter="url(#softShadow)">
               <polygon points="110,540 90,68 1110,68 1090,540" fill="#d9eaf5" stroke="#ffffff" stroke-width="6" />
             </g>
 
-            <!-- Soft Clouds -->
             <g filter="url(#paperCut)" class="float-slow">
               <path d="M 190 164 Q 190 132 230 132 Q 250 106 290 118 Q 324 118 332 146 Q 354 150 348 172 L 190 172 Z" fill="#ffffff" />
               <path d="M 800 156 Q 800 128 836 128 Q 854 104 892 116 Q 922 116 928 142 Q 948 146 942 166 L 800 166 Z" fill="#ffffff" />
             </g>
 
-            <!-- Large Shade Tree (Left) -->
             <g filter="url(#paperCut)">
               <rect x="206" y="375" width="38" height="170" rx="8" fill="#7c4d2b" />
               <circle cx="225" cy="312" r="96" fill="#4f9954" />
@@ -1318,7 +1290,6 @@
               <circle cx="288" cy="346" r="64" fill="#448749" />
             </g>
 
-            <!-- Wooden Resting Bench Outside (Right) -->
             <g filter="url(#paperCut)">
               <rect x="850" y="458" width="185" height="22" rx="6" fill="#a86834" stroke="#6b3e19" stroke-width="3" />
               <rect x="850" y="492" width="185" height="18" rx="5" fill="#945828" stroke="#6b3e19" stroke-width="3" />
@@ -1326,22 +1297,18 @@
               <rect x="998" y="458" width="16" height="92" fill="#6b3e19" />
             </g>
 
-            <!-- Smaller 1-Story Terrace House (80 m²) -->
             <g filter="url(#paperCut)">
               <rect x="405" y="328" width="390" height="218" rx="8" fill="#f7f2e8" stroke="#53758c" stroke-width="4" />
               <polygon points="372,334 600,210 828,334" fill="#53758c" stroke="#d9eaf5" stroke-width="4" />
-              <!-- Windows & Front Door -->
               <rect x="440" y="378" width="96" height="86" rx="6" fill="#b8dff5" stroke="#53758c" stroke-width="4" />
               <rect x="664" y="378" width="96" height="86" rx="6" fill="#b8dff5" stroke="#53758c" stroke-width="4" />
               <rect x="562" y="416" width="76" height="130" rx="6" fill="#7c5233" stroke="#53758c" stroke-width="3" />
-              <!-- Amber Tag: "Billig, aber zu klein" -->
               <g transform="translate(650, 152) rotate(5)">
                 <rect width="290" height="58" rx="14" fill="#e6951d" stroke="#ffffff" stroke-width="4" />
                 <text x="145" y="38" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="24" font-weight="700">Billig, aber zu klein</text>
               </g>
             </g>
 
-            <!-- Die-Cut Property Signboard -->
             <g filter="url(#paperCut)">
               <rect x="148" y="562" width="904" height="92" rx="18" fill="#fffdf6" stroke="#53758c" stroke-width="5" />
               <text x="600" y="601" text-anchor="middle" fill="#3a596e" font-family="Fredoka, sans-serif" font-size="28" font-weight="700">2. Reihenhaus · 80 m² · RM 900 / Monat</text>
@@ -1357,7 +1324,6 @@
       <section class="popup-scene" data-scene="5" aria-label="3C. Das dritte Reihenhaus">
         <div class="scene-canvas">
           <svg class="scene-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax meet">
-            <!-- Open Book Spread -->
             <g>
               <polygon points="45,672 1155,672 1085,540 115,540" fill="#f7eed9" stroke="#d9c6a1" stroke-width="3" />
               <polygon points="45,672 1155,672 1155,692 45,692" fill="#d9c39b" />
@@ -1365,7 +1331,6 @@
               <line x1="600" y1="538" x2="600" y2="692" stroke="#b89f76" stroke-width="4" />
             </g>
 
-            <!-- Sunny Sky Backdrop -->
             <g filter="url(#softShadow)">
               <polygon points="110,540 90,68 1110,68 1090,540" fill="#c7ecff" stroke="#ffffff" stroke-width="6" />
               <circle cx="195" cy="145" r="52" fill="#ffd952" />
@@ -1390,34 +1355,27 @@
               <rect x="946" y="462" width="72" height="80" fill="#7c3e20" />
             </g>
 
-            <!-- CHARMING 2-STORY 3. REIHENHAUS ★ (Center) -->
+            <!-- 3. REIHENHAUS ★ (Center) -->
             <g filter="url(#paperCut)">
               <rect x="364" y="218" width="472" height="328" rx="8" fill="#fff9eb" stroke="#7d4a26" stroke-width="4" />
               <polygon points="332,226 600,98 868,226" fill="#2c7a5b" stroke="#f5c542" stroke-width="4" />
-              <!-- Golden Ribbon: Alexanders Wahl ★ -->
               <rect x="442" y="138" width="316" height="44" rx="22" fill="#f5c542" stroke="#7c4618" stroke-width="3" />
               <text x="600" y="168" text-anchor="middle" fill="#2b0f18" font-family="Fredoka, sans-serif" font-size="23" font-weight="700">★ Alexanders Wahl ★</text>
 
-              <!-- Upper Bedrooms -->
               <rect x="396" y="250" width="110" height="86" rx="6" fill="#ffe28a" stroke="#7d4a26" stroke-width="3.5" />
               <rect x="545" y="250" width="110" height="86" rx="6" fill="#ffe28a" stroke="#7d4a26" stroke-width="3.5" />
               <rect x="694" y="250" width="110" height="86" rx="6" fill="#ffe28a" stroke="#7d4a26" stroke-width="3.5" />
 
-              <!-- Ground Floor: Front Door + Visible Kitchen Window (Kühlschrank & Herd) -->
               <path d="M 412 546 L 412 418 A 48 48 0 0 1 508 418 L 508 546 Z" fill="#6e3619" stroke="#f5c542" stroke-width="4" />
-              <!-- Kitchen Window -->
               <rect x="545" y="382" width="260" height="122" rx="8" fill="#fff2cc" stroke="#7d4a26" stroke-width="4" />
-              <!-- Kühlschrank -->
               <rect x="568" y="402" width="54" height="96" rx="5" fill="#d9eef7" stroke="#4a6c80" stroke-width="3" />
               <line x1="568" y1="436" x2="622" y2="436" stroke="#4a6c80" stroke-width="3" />
               <text x="595" y="492" text-anchor="middle" fill="#233747" font-size="11" font-weight="900">Kühlschrank</text>
-              <!-- Herd -->
               <rect x="650" y="424" width="134" height="74" rx="5" fill="#eef4f7" stroke="#4a6c80" stroke-width="3" />
               <rect x="668" y="446" width="98" height="40" rx="4" fill="#3a4c59" />
               <text x="717" y="416" text-anchor="middle" fill="#233747" font-size="12" font-weight="900">Küche + Herd</text>
             </g>
 
-            <!-- Die-Cut Property Signboard -->
             <g filter="url(#paperCut)">
               <rect x="122" y="562" width="956" height="92" rx="18" fill="#fffdf6" stroke="#2c7a5b" stroke-width="5" />
               <text x="600" y="601" text-anchor="middle" fill="#216148" font-family="Fredoka, sans-serif" font-size="27" font-weight="700">3. Reihenhaus ★ · 120 m² · RM 1.500 / Monat · Ruhige Umgebung</text>
@@ -1433,7 +1391,6 @@
       <section class="popup-scene" data-scene="6" aria-label="4. Amirahs Möbelhaus">
         <div class="scene-canvas">
           <svg class="scene-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax meet">
-            <!-- Open Book Showroom Floor -->
             <g>
               <polygon points="45,672 1155,672 1085,540 115,540" fill="#f7eed9" stroke="#d9c6a1" stroke-width="3" />
               <polygon points="45,672 1155,672 1155,692 45,692" fill="#d9c39b" />
@@ -1441,14 +1398,13 @@
               <line x1="600" y1="538" x2="600" y2="692" stroke="#b89f76" stroke-width="4" />
             </g>
 
-            <!-- Showroom Wall & Banner -->
             <g filter="url(#softShadow)">
               <polygon points="110,540 90,68 1110,68 1090,540" fill="#fff3de" stroke="#ffffff" stroke-width="6" />
               <rect x="295" y="88" width="610" height="58" rx="14" fill="#8f3650" stroke="#f5c542" stroke-width="4" />
               <text x="600" y="127" text-anchor="middle" fill="#fff9ec" font-family="Cinzel, serif" font-size="28" font-weight="800">AMIRAHS MÖBELHAUS</text>
             </g>
 
-            <!-- 1. Kleiderschränke (Top Left) -->
+            <!-- 1. Kleiderschränke -->
             <g class="furn-item" data-label="2 Kleiderschränke (Wardrobes)" filter="url(#paperCut)">
               <rect x="130" y="192" width="128" height="190" rx="8" fill="#a86838" stroke="#663918" stroke-width="4" />
               <line x1="194" y1="192" x2="194" y2="382" stroke="#663918" stroke-width="4" />
@@ -1499,7 +1455,7 @@
               <text x="600" y="574" text-anchor="middle" fill="#fff6e0" font-size="17" font-weight="900">Teppich</text>
             </g>
 
-            <!-- 7. Sofa (Bottom Left) -->
+            <!-- 7. Sofa -->
             <g class="furn-item" data-label="Das Sofa (Living Room Sofa)" filter="url(#paperCut)">
               <rect x="148" y="456" width="234" height="84" rx="14" fill="#9c4527" stroke="#592210" stroke-width="4" />
               <rect x="132" y="484" width="32" height="62" rx="10" fill="#7d321a" stroke="#592210" stroke-width="4" />
@@ -1509,7 +1465,7 @@
               <text x="265" y="566" text-anchor="middle" fill="#3a190d" font-size="17" font-weight="900">Sofa</text>
             </g>
 
-            <!-- 8. Esstisch (Bottom Center) -->
+            <!-- 8. Esstisch -->
             <g class="furn-item" data-label="Der Esstisch (Dining Table)" filter="url(#paperCut)">
               <rect x="466" y="468" width="246" height="24" rx="6" fill="#8f5327" stroke="#522c12" stroke-width="4" />
               <rect x="488" y="492" width="18" height="62" fill="#6b3b19" />
@@ -1517,7 +1473,7 @@
               <text x="589" y="534" text-anchor="middle" fill="#fff6e0" font-size="17" font-weight="900">Esstisch</text>
             </g>
 
-            <!-- 9. Bürostuhl (Bottom Right) -->
+            <!-- 9. Bürostuhl -->
             <g class="furn-item" data-label="Ergonomischer Bürostuhl (Office Chair)" filter="url(#paperCut)">
               <rect x="860" y="424" width="84" height="72" rx="16" fill="#2c6e58" stroke="#184234" stroke-width="4" />
               <rect x="846" y="494" width="112" height="20" rx="8" fill="#235745" stroke="#184234" stroke-width="4" />
@@ -1526,7 +1482,6 @@
               <text x="902" y="572" text-anchor="middle" fill="#3a190d" font-size="17" font-weight="900">Bürostuhl</text>
             </g>
 
-            <!-- Golden Price Banner -->
             <g filter="url(#paperCut)">
               <rect x="290" y="602" width="620" height="58" rx="29" fill="#f5c542" stroke="#6b3b19" stroke-width="4" />
               <text x="600" y="639" text-anchor="middle" fill="#2b0f18" font-family="Fredoka, sans-serif" font-size="27" font-weight="700">Alles zusammen: RM 4.500 · Klick auf Möbel!</text>
@@ -1541,7 +1496,6 @@
       <section class="popup-scene" data-scene="7" aria-label="Ende: Willkommen zu Hause">
         <div class="scene-canvas">
           <svg class="scene-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax meet">
-            <!-- Open Book Spread -->
             <g>
               <polygon points="45,672 1155,672 1085,540 115,540" fill="#f7eed9" stroke="#d9c6a1" stroke-width="3" />
               <polygon points="45,672 1155,672 1155,692 45,692" fill="#d9c39b" />
@@ -1549,10 +1503,8 @@
               <line x1="600" y1="538" x2="600" y2="692" stroke="#b89f76" stroke-width="4" />
             </g>
 
-            <!-- Festive Twilight Sky Backdrop -->
             <g filter="url(#softShadow)">
               <polygon points="110,540 90,68 1110,68 1090,540" fill="#261b47" stroke="#ffffff" stroke-width="6" />
-              <!-- Twinkling Stars -->
               <circle cx="195" cy="145" r="5" fill="#ffe58f" />
               <circle cx="330" cy="115" r="4" fill="#ffffff" />
               <circle cx="860" cy="128" r="5" fill="#ffe58f" />
@@ -1560,7 +1512,6 @@
               <circle cx="940" cy="215" r="3.5" fill="#ffe58f" />
             </g>
 
-            <!-- Colorful Celebration Bunting -->
             <g filter="url(#softShadow)">
               <path d="M 102 150 Q 600 250 1098 150" fill="none" stroke="#f5c542" stroke-width="4" />
               <polygon points="180,165 224,175 196,216" fill="#e0432b" />
@@ -1571,16 +1522,13 @@
               <polygon points="976,175 1020,165 1004,216" fill="#e0432b" />
             </g>
 
-            <!-- Alexander's Glowing New Home -->
             <g filter="url(#paperCut)">
               <rect x="335" y="268" width="530" height="278" rx="10" fill="#fff7e3" stroke="#7d4a26" stroke-width="4" />
               <polygon points="298,276 600,140 902,276" fill="#a83524" stroke="#f5c542" stroke-width="4" />
-              <!-- Glowing Warm Windows -->
               <rect x="380" y="314" width="110" height="90" rx="8" fill="#ffe27a" stroke="#7d4a26" stroke-width="4" />
               <rect x="710" y="314" width="110" height="90" rx="8" fill="#ffe27a" stroke="#7d4a26" stroke-width="4" />
               <path d="M 548 546 L 548 410 A 52 52 0 0 1 652 410 L 652 546 Z" fill="#6e3619" stroke="#f5c542" stroke-width="4" />
 
-              <!-- Malaysian & German Flags Flanking the House -->
               <rect x="218" y="370" width="8" height="176" fill="#e8dcc4" />
               <rect x="226" y="376" width="76" height="46" fill="#1a1a1a" />
               <rect x="226" y="391" width="76" height="16" fill="#dd0000" />
@@ -1595,13 +1543,11 @@
               <circle cx="914" cy="388" r="7" fill="#ffcc00" />
             </g>
 
-            <!-- Golden "Vielen Dank!" Ribbon -->
             <g filter="url(#paperCut)" class="float-slow">
               <rect x="330" y="96" width="540" height="72" rx="36" fill="#f5c542" stroke="#ffffff" stroke-width="4" />
               <text x="600" y="144" text-anchor="middle" fill="#2b0f18" font-family="Cinzel, serif" font-size="38" font-weight="800">VIELEN DANK!</text>
             </g>
 
-            <!-- Bottom Celebration Banner -->
             <g filter="url(#paperCut)">
               <rect x="210" y="568" width="780" height="82" rx="18" fill="#fffdf6" stroke="#f5c542" stroke-width="5" />
               <text x="600" y="606" text-anchor="middle" fill="#2b0f18" font-family="Fredoka, sans-serif" font-size="28" font-weight="700">Willkommen zu Hause in Malaysia! 🇩🇪 ❤️ 🇲🇾</text>
@@ -1648,6 +1594,7 @@
       const placeSub = document.getElementById("placeSub");
       const progressFill = document.getElementById("progressFill");
       const contextSfxBtn = document.getElementById("contextSfxBtn");
+      const contextSfxIcon = document.getElementById("contextSfxIcon");
       const contextSfxLabel = document.getElementById("contextSfxLabel");
 
       const zoomOutBtn = document.getElementById("zoomOutBtn");
@@ -1870,12 +1817,12 @@
         ambienceTimer = setInterval(() => {
           if (!musicPlaying) return;
           if (currentMood === "scene2") {
-            playTone(1200, 0.03, "triangle", 0.06, 0, ambienceGain); // Gentle office clock tick
+            playTone(1200, 0.03, "triangle", 0.06, 0, ambienceGain);
           } else if (currentMood === "scene3c") {
-            playTone(1760, 0.07, "sine", 0.05, 0, ambienceGain);    // Soft birdsong chirp
+            playTone(1760, 0.07, "sine", 0.05, 0, ambienceGain);
             playTone(2093, 0.09, "sine", 0.05, 0.09, ambienceGain);
           } else if (currentMood === "scene1") {
-            playTone(440, 0.06, "sine", 0.04, 0, ambienceGain);     // Soft city call pulse
+            playTone(440, 0.06, "sine", 0.04, 0, ambienceGain);
           }
         }, currentMood === "scene2" ? 1000 : 2800);
       }
@@ -1995,7 +1942,7 @@
         nextBtn.disabled = currentIndex === SCENES.length - 1;
 
         stageViewport.className = `stage-viewport ${info.sky}`;
-        contextSfxBtn.firstChild.textContent = `${info.sfxIcon} `;
+        contextSfxIcon.textContent = info.sfxIcon;
         contextSfxLabel.textContent = info.sfxLabel;
 
         if (autoSfxToggle.checked) {
@@ -2162,11 +2109,10 @@
         }
       });
 
-      window.onload = () => {
-        applyZoom(1.15);
-        prevBtn.disabled = true;
-        animateFireworks();
-      };
+      // Immediate Initialization
+      applyZoom(1.15);
+      prevBtn.disabled = true;
+      animateFireworks();
     })();
   </script>
 </body>
