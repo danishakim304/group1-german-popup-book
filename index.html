@@ -25,77 +25,52 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
+      width: 100%; height: 100%; overflow: hidden;
       font-family: 'Nunito', sans-serif;
-      background: #1b0c12;
-      color: var(--text-light);
-      user-select: none;
+      background: #1b0c12; color: var(--text-light); user-select: none;
     }
 
     /* TOP PRESENTATION BAR */
     .top-bar {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: var(--bar-h);
+      position: fixed; top: 0; left: 0; right: 0; height: var(--bar-h);
       background: linear-gradient(180deg, var(--bar-bg-top) 0%, var(--bar-bg-bot) 100%);
       border-bottom: 2px solid var(--bar-border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 10px;
-      gap: 8px;
-      z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 10px; gap: 8px; z-index: 200;
       box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
     }
-
     .bar-left, .bar-center, .bar-right { display: flex; align-items: center; gap: 5px; }
     .bar-left { min-width: 0; flex-shrink: 1; }
 
     .nav-btn {
-      height: 34px;
-      border-radius: 9px;
+      height: 34px; border-radius: 9px;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      background: var(--pill-bg);
-      color: var(--text-light);
-      font-family: 'Nunito', sans-serif;
-      font-weight: 800;
-      font-size: 12.5px;
-      padding: 0 10px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      transition: transform 0.14s ease, background 0.16s ease;
-      white-space: nowrap;
+      background: var(--pill-bg); color: var(--text-light);
+      font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 12.5px;
+      padding: 0 10px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      transition: transform 0.14s ease, background 0.16s ease; white-space: nowrap;
     }
     .nav-btn:hover:not(:disabled) { background: var(--pill-hover); transform: translateY(-1px); }
     .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
     .nav-btn.primary {
       background: linear-gradient(180deg, #ffd866 0%, #e5a920 100%);
-      color: #2b0f18;
-      border-color: #fff0b3;
+      color: #2b0f18; border-color: #fff0b3;
       box-shadow: 0 3px 12px rgba(245, 197, 66, 0.35);
     }
     .nav-btn.is-on {
       background: linear-gradient(180deg, #f5c542 0%, #d49818 100%);
-      color: #2b0f18;
-      border-color: #fff1b8;
+      color: #2b0f18; border-color: #fff1b8;
     }
     .nav-btn.context-sfx {
       background: rgba(245, 197, 66, 0.18);
-      border-color: rgba(245, 197, 66, 0.55);
-      color: #ffe89e;
+      border-color: rgba(245, 197, 66, 0.55); color: #ffe89e;
     }
 
     .place-title-box { display: flex; flex-direction: column; line-height: 1.1; padding: 0 6px; min-width: 0; }
     .place-title {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 14px; font-weight: 700; color: #ffe89e;
+      font-family: 'Fredoka', sans-serif; font-size: 14px; font-weight: 700; color: #ffe89e;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 185px;
     }
     .place-sub {
@@ -104,26 +79,16 @@
     }
 
     .scene-pill {
-      min-width: 28px;
-      height: 30px;
-      padding: 0 7px;
-      border-radius: 8px;
+      min-width: 28px; height: 30px; padding: 0 7px; border-radius: 8px;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      background: var(--pill-bg);
-      color: var(--text-light);
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 600;
-      font-size: 11.5px;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      background: var(--pill-bg); color: var(--text-light);
+      font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 11.5px;
+      cursor: pointer; transition: all 0.15s ease;
     }
     .scene-pill:hover { background: var(--pill-hover); transform: translateY(-1px); }
     .scene-pill.is-active {
-      background: var(--cream);
-      color: #2b0f18;
-      border-color: #fff;
-      box-shadow: 0 3px 12px rgba(255, 249, 236, 0.4);
-      transform: scale(1.06);
+      background: var(--cream); color: #2b0f18; border-color: #fff;
+      box-shadow: 0 3px 12px rgba(255, 249, 236, 0.4); transform: scale(1.06);
     }
 
     .zoom-group {
@@ -146,11 +111,11 @@
 
     /* SOUND MIXER POPOVER */
     .mixer-popover {
-      position: fixed; top: 58px; right: 12px;
-      width: min(94vw, 395px); max-height: calc(100vh - 72px); overflow-y: auto;
+      position: fixed; top: 58px; right: 12px; width: min(94vw, 395px);
+      max-height: calc(100vh - 72px); overflow-y: auto;
       background: linear-gradient(180deg, #2f101a 0%, #1d0910 100%);
-      border: 2px solid rgba(245, 197, 66, 0.45);
-      border-radius: 16px; padding: 14px 16px; z-index: 250;
+      border: 2px solid rgba(245, 197, 66, 0.45); border-radius: 16px;
+      padding: 14px 16px; z-index: 250;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
       display: none; flex-direction: column; gap: 11px;
     }
@@ -190,7 +155,7 @@
       position: fixed; top: var(--bar-h); left: 0; right: 0; bottom: 0;
       width: 100vw; height: calc(100vh - var(--bar-h));
       display: flex; align-items: flex-end; justify-content: center;
-      overflow: hidden; perspective: 1800px; transition: background 0.75s ease;
+      overflow: hidden; perspective: 1900px; transition: background 0.75s ease;
     }
     .stage-viewport.sky-cover { background: radial-gradient(circle at 50% 35%, #5c2a1a 0%, #2c1009 70%, #150704 100%); }
     .stage-viewport.sky-team { background: radial-gradient(circle at 50% 20%, #fff0d4 0%, #f0bd7c 58%, #9c4a35 100%); }
@@ -208,6 +173,46 @@
       pointer-events: none; z-index: 140;
     }
 
+    /* 3D PAPER PAGE-TURN SWEEP OVERLAY */
+    .page-turn-stage {
+      position: fixed; top: var(--bar-h); left: 0; right: 0; bottom: 0;
+      pointer-events: none; z-index: 135; perspective: 2200px;
+      opacity: 0; transition: opacity 0.14s ease;
+    }
+    .page-turn-stage.is-turning { opacity: 1; }
+    .turning-sheet {
+      position: absolute; left: 50%; bottom: 3vh;
+      width: min(46vw, 600px); height: min(82vh, 640px);
+      transform-origin: left center; transform-style: preserve-3d;
+    }
+    .turning-sheet.sweep-next { animation: sweepNext 0.64s cubic-bezier(0.38, 0.08, 0.25, 1) forwards; }
+    .turning-sheet.sweep-prev { animation: sweepPrev 0.64s cubic-bezier(0.38, 0.08, 0.25, 1) forwards; }
+    @keyframes sweepNext {
+      0% { transform: rotateY(0deg) skewY(0deg); }
+      45% { transform: rotateY(-88deg) skewY(-3deg); }
+      100% { transform: rotateY(-180deg) skewY(0deg); }
+    }
+    @keyframes sweepPrev {
+      0% { transform: rotateY(-180deg) skewY(0deg); }
+      55% { transform: rotateY(-92deg) skewY(3deg); }
+      100% { transform: rotateY(0deg) skewY(0deg); }
+    }
+    .sheet-face {
+      position: absolute; inset: 0;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: 4px 18px 18px 4px;
+      border: 2px solid #d9c49e;
+      box-shadow: 0 22px 45px rgba(25, 10, 4, 0.42);
+    }
+    .sheet-front {
+      background: linear-gradient(90deg, #dcc8a4 0%, #f8efd9 10%, #fffaf0 65%, #f2e4c7 100%);
+    }
+    .sheet-back {
+      transform: rotateY(180deg);
+      border-radius: 18px 4px 4px 18px;
+      background: linear-gradient(270deg, #dcc8a4 0%, #f8efd9 10%, #fffaf0 65%, #f2e4c7 100%);
+    }
+
     /* 3D BOOK RIG & SCENES */
     .book-rig {
       position: relative; width: 100vw; height: calc(100vh - var(--bar-h));
@@ -220,7 +225,7 @@
       opacity: 0; pointer-events: none;
       transform-origin: center bottom;
       transform: rotateX(48deg) scale(0.92);
-      transition: opacity 0.45s ease, transform 0.65s cubic-bezier(0.2, 0.9, 0.25, 1);
+      transition: opacity 0.38s ease, transform 0.58s cubic-bezier(0.2, 0.9, 0.25, 1);
     }
     .popup-scene.is-active { opacity: 1; pointer-events: auto; transform: rotateX(0deg) scale(1); }
     .scene-canvas {
@@ -231,28 +236,25 @@
     }
     .scene-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 
-    /* SVG ANIMATIONS & SMOOTH INTERACTIVE ITEMS (NO HOVER JITTER) */
+    /* ANIMATIONS & JITTER-FREE HOVER */
     .float-slow { animation: floatSlow 4.5s ease-in-out infinite; }
     @keyframes floatSlow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
-
+    .cameo-bob { transform-box: fill-box; transform-origin: center bottom; animation: cameoBob 3.4s ease-in-out infinite; }
+    @keyframes cameoBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
     .signal-dash { stroke-dasharray: 14 10; animation: dashMove 1.1s linear infinite; }
     @keyframes dashMove { to { stroke-dashoffset: -48; } }
-
     .pulse-ring { transform-box: fill-box; transform-origin: center; animation: pulseRing 1.6s ease-in-out infinite; }
     @keyframes pulseRing { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
 
     .furn-item, .checkout-banner {
-      cursor: pointer;
-      transform-box: fill-box;
-      transform-origin: center bottom;
-      transition: transform 0.18s cubic-bezier(0.2, 1.3, 0.4, 1), filter 0.18s ease;
+      cursor: pointer; transform-box: fill-box; transform-origin: center bottom;
+      transition: transform 0.18s cubic-bezier(0.2, 1.3, 0.4, 1);
     }
     .furn-item:hover, .checkout-banner:hover { transform: translateY(-6px) scale(1.04); }
 
     .cast-char { cursor: pointer; }
     .cast-char-inner {
-      transform-box: fill-box;
-      transform-origin: center bottom;
+      transform-box: fill-box; transform-origin: center bottom;
       transition: transform 0.18s cubic-bezier(0.2, 1.3, 0.4, 1);
     }
     .cast-char:hover .cast-char-inner { transform: translateY(-10px) scale(1.04); }
@@ -263,133 +265,70 @@
     }
     @keyframes itemBounce { 0% { transform: scale(1); } 40% { transform: translateY(-16px) scale(1.08); } 100% { transform: scale(1); } }
 
-    /* =====================================================================
-       3D HINGED OPENING BOOK COVER (SWINGS OPEN ON NEXT SLIDE)
-       ===================================================================== */
+    /* 3D HINGED OPENING BOOK COVER */
     .cover-stage {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      perspective: 2200px;
+      width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+      padding: 12px; perspective: 2200px;
     }
-
     .cover-book {
-      position: relative;
-      width: min(92vw, 720px);
-      height: min(86vh, 675px);
-      transform-style: preserve-3d;
-      transition: transform 0.72s cubic-bezier(0.32, 0.08, 0.24, 1);
+      position: relative; width: min(92vw, 720px); height: min(86vh, 675px);
+      transform-style: preserve-3d; transition: transform 0.72s cubic-bezier(0.32, 0.08, 0.24, 1);
     }
-
-    .cover-book.is-open {
-      transform: translateX(18%) scale(0.96);
-    }
-
-    /* Cream Inner Page Underneath the Front Cover */
+    .cover-book.is-open { transform: translateX(18%) scale(0.96); }
     .cover-inner-page {
-      position: absolute;
-      inset: 0;
+      position: absolute; inset: 0;
       background: linear-gradient(90deg, #e5d4b3 0%, #fbf4e2 8%, #fffaf0 100%);
       border-radius: 14px 26px 26px 14px;
-      box-shadow:
-        14px 16px 0 #f0e4cb,
-        19px 21px 0 #d6c39e,
-        0 30px 65px rgba(0, 0, 0, 0.58);
-      padding: 28px 34px 28px 50px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      box-shadow: 14px 16px 0 #f0e4cb, 19px 21px 0 #d6c39e, 0 30px 65px rgba(0,0,0,0.58);
+      padding: 28px 34px 28px 50px; display: flex; align-items: center; justify-content: center;
     }
-
     .inner-page-frame {
-      width: 100%;
-      height: 100%;
-      border: 3px double #c8963e;
-      border-radius: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      text-align: center;
-      background: radial-gradient(circle at 50% 45%, rgba(245, 197, 66, 0.14) 0%, transparent 72%);
+      width: 100%; height: 100%; border: 3px double #c8963e; border-radius: 14px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+      text-align: center; background: radial-gradient(circle at 50% 45%, rgba(245,197,66,0.14) 0%, transparent 72%);
     }
-
-    .inner-page-crest { font-size: 68px; filter: drop-shadow(0 6px 10px rgba(60, 25, 10, 0.22)); }
+    .inner-page-crest { font-size: 68px; }
     .inner-page-title { font-family: 'Cinzel', serif; font-size: clamp(26px, 3.2vw, 38px); font-weight: 800; color: #5e2314; }
     .inner-page-sub { font-family: 'Fredoka', sans-serif; font-size: 18px; color: #8c4d27; font-weight: 600; }
 
-    /* Swinging 3D Front Hardcover Flap */
     .cover-flap {
-      position: absolute;
-      inset: 0;
-      transform-origin: left center;
-      transform-style: preserve-3d;
-      transition: transform 0.74s cubic-bezier(0.32, 0.08, 0.24, 1);
-      z-index: 4;
+      position: absolute; inset: 0; transform-origin: left center; transform-style: preserve-3d;
+      transition: transform 0.74s cubic-bezier(0.32, 0.08, 0.24, 1); z-index: 4;
     }
-
-    .cover-book.is-open .cover-flap {
-      transform: rotateY(-155deg);
-    }
-
+    .cover-book.is-open .cover-flap { transform: rotateY(-155deg); }
     .cover-front, .cover-back {
-      position: absolute;
-      inset: 0;
-      border-radius: 14px 26px 26px 14px;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
+      position: absolute; inset: 0; border-radius: 14px 26px 26px 14px;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
     }
-
     .cover-front {
       background:
         repeating-linear-gradient(45deg, rgba(255,255,255,0.018) 0 2px, transparent 2px 6px),
         linear-gradient(145deg, #622d19 0%, #3e190c 58%, #260d06 100%);
-      box-shadow: -16px 0 0 #240c05, 0 28px 60px rgba(0, 0, 0, 0.55);
-      padding: 20px 26px 20px 44px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      box-shadow: -16px 0 0 #240c05, 0 28px 60px rgba(0,0,0,0.55);
+      padding: 20px 26px 20px 44px; display: flex; flex-direction: column; justify-content: space-between;
     }
-
     .cover-back {
       transform: rotateY(180deg);
       background: linear-gradient(135deg, #4b1d12 0%, #2e0f09 100%);
-      border: 6px solid #3c170d;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.45);
+      border: 6px solid #3c170d; display: flex; align-items: center; justify-content: center;
+      box-shadow: inset 0 0 40px rgba(0,0,0,0.45);
     }
-
     .cover-back-label {
-      border: 2px solid rgba(245, 197, 66, 0.55);
-      border-radius: 12px;
-      padding: 18px 28px;
-      text-align: center;
-      font-family: 'Cinzel', serif;
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      color: #f5c542;
-      background: rgba(255, 255, 255, 0.04);
+      border: 2px solid rgba(245,197,66,0.55); border-radius: 12px; padding: 18px 28px;
+      text-align: center; font-family: 'Cinzel', serif; font-size: 16px; font-weight: 700;
+      letter-spacing: 1.5px; color: #f5c542; background: rgba(255,255,255,0.04);
     }
-
     .cover-spine-ridges {
       position: absolute; left: 0; top: 0; bottom: 0; width: 28px;
       background: linear-gradient(90deg, #1f0a04 0%, #4b2010 55%, #2a1007 100%);
       border-radius: 14px 0 0 14px; display: flex; flex-direction: column; justify-content: space-evenly; padding: 36px 0;
     }
     .cover-spine-ridges span { height: 10px; background: linear-gradient(180deg, #f5c542 0%, #9c6c12 100%); opacity: 0.72; }
-
     .cover-gold-frame {
-      flex: 1; border: 2.5px solid rgba(245, 197, 66, 0.75); border-radius: 14px;
+      flex: 1; border: 2.5px solid rgba(245,197,66,0.75); border-radius: 14px;
       padding: 16px 20px; display: flex; flex-direction: column; align-items: center;
       justify-content: space-between; text-align: center;
-      background: radial-gradient(circle at 50% 42%, rgba(245, 197, 66, 0.08) 0%, transparent 72%);
+      background: radial-gradient(circle at 50% 42%, rgba(245,197,66,0.08) 0%, transparent 72%);
     }
     .cover-kicker { font-size: 12px; font-weight: 800; letter-spacing: 1.5px; color: #f5c542; text-transform: uppercase; }
     .cover-title {
@@ -406,8 +345,7 @@
       background: linear-gradient(180deg, #ffe07d 0%, #e09f1c 100%);
       color: #2c1007; border: 2px solid #fff4c7; border-radius: 999px;
       padding: 11px 30px; font-family: 'Fredoka', sans-serif; font-size: 17px; font-weight: 700;
-      cursor: pointer; box-shadow: 0 8px 22px rgba(245, 197, 66, 0.42);
-      transition: transform 0.16s ease;
+      cursor: pointer; box-shadow: 0 8px 22px rgba(245,197,66,0.42); transition: transform 0.16s ease;
     }
     .open-book-btn:hover { transform: translateY(-2px) scale(1.03); }
 
@@ -441,9 +379,7 @@
   <header class="top-bar" aria-label="Presentation Controls">
     <div class="bar-left">
       <button class="nav-btn" id="prevBtn" type="button" title="Previous Page (←)">◀</button>
-      <button class="nav-btn primary" id="nextBtn" type="button" title="Next Page (→)">
-        <span class="lbl">Weiter</span> ▶
-      </button>
+      <button class="nav-btn primary" id="nextBtn" type="button" title="Next Page (→)"><span class="lbl">Weiter</span> ▶</button>
       <div class="place-title-box">
         <span class="place-title" id="placeTitle">Cover · A New Home</span>
         <span class="place-sub" id="placeSub">UiTM TGC451 · Group 1</span>
@@ -464,25 +400,16 @@
 
     <div class="bar-right">
       <button class="nav-btn context-sfx" id="contextSfxBtn" type="button" title="Play Situation Sound">
-        <span id="contextSfxIcon" aria-hidden="true">📖</span>
-        <span class="lbl" id="contextSfxLabel">Buch</span>
+        <span id="contextSfxIcon" aria-hidden="true">📖</span><span class="lbl" id="contextSfxLabel">Buch</span>
       </button>
-
       <div class="zoom-group" title="Zoom (+ / -)">
         <button class="zoom-btn" id="zoomOutBtn" type="button" aria-label="Zoom Out">−</button>
         <span class="zoom-readout" id="zoomReadout" title="Reset Zoom">115%</span>
         <button class="zoom-btn" id="zoomInBtn" type="button" aria-label="Zoom In">+</button>
       </div>
-
-      <button class="nav-btn" id="ambienceBtn" type="button" title="Toggle Situational Ambience (M)">
-        🌿 <span class="lbl">Ambience</span>
-      </button>
-      <button class="nav-btn" id="fireworksBtn" type="button" title="Fireworks (Space)">
-        🎆 <span class="lbl">Feuerwerk</span>
-      </button>
-      <button class="nav-btn" id="mixerToggleBtn" type="button" title="Sound Mixer">
-        🎛 <span class="lbl">Mixer</span>
-      </button>
+      <button class="nav-btn" id="ambienceBtn" type="button" title="Toggle Ambience (M)">🌿 <span class="lbl">Ambience</span></button>
+      <button class="nav-btn" id="fireworksBtn" type="button" title="Fireworks (Space)">🎆 <span class="lbl">Feuerwerk</span></button>
+      <button class="nav-btn" id="mixerToggleBtn" type="button" title="Sound Mixer">🎛 <span class="lbl">Mixer</span></button>
       <button class="nav-btn" id="fullscreenBtn" type="button" title="Fullscreen (F)">⛶</button>
     </div>
   </header>
@@ -495,9 +422,7 @@
       <h3>🎛 Situational Sound Mixer</h3>
       <button class="mixer-close" id="mixerCloseBtn" type="button" aria-label="Close">✕</button>
     </div>
-
     <div class="now-playing-pill" id="nowPlayingPill">🎧 Active: Warm Breeze &amp; Soft Birds</div>
-
     <div class="mixer-section">
       <span class="mixer-section-title">Volume, Activity &amp; Zoom</span>
       <div class="slider-row"><span>🔊 Master</span><input class="mixer-slider" id="masterSlider" type="range" min="0" max="1.5" step="0.05" value="1.20" /><span class="slider-val" id="masterVal">120%</span></div>
@@ -507,7 +432,6 @@
       <div class="slider-row"><span>⚡ Activity</span><input class="mixer-slider" id="speedSlider" type="range" min="0.5" max="1.8" step="0.1" value="1.0" /><span class="slider-val" id="speedVal">1.0x</span></div>
       <div class="slider-row"><span>🔍 Zoom</span><input class="mixer-slider" id="zoomSlider" type="range" min="0.85" max="1.40" step="0.05" value="1.15" /><span class="slider-val" id="zoomSliderVal">115%</span></div>
     </div>
-
     <div class="mixer-section">
       <span class="mixer-section-title">Automatic Real-World Soundscape</span>
       <label class="toggle-row"><span>Auto-Switch Soundscape per Scene</span><input type="checkbox" id="autoEnvToggle" checked /></label>
@@ -528,7 +452,6 @@
         <input type="file" id="mp3FileInput" accept="audio/*" hidden />
       </div>
     </div>
-
     <div class="mixer-section">
       <span class="mixer-section-title">Situational Soundboard</span>
       <div class="sfx-grid">
@@ -549,23 +472,138 @@
   <main class="stage-viewport sky-cover" id="stageViewport">
     <canvas id="fireworksCanvas" aria-hidden="true"></canvas>
 
-    <!-- Shared Die-Cut SVG Filters -->
+    <!-- 3D Paper Page-Turn Sweep Overlay -->
+    <div class="page-turn-stage" id="pageTurnStage" aria-hidden="true">
+      <div class="turning-sheet" id="turningSheet">
+        <div class="sheet-face sheet-front"></div>
+        <div class="sheet-face sheet-back"></div>
+      </div>
+    </div>
+
+    <!-- Shared SVG Filters & Reusable Cartoon Characters -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <defs>
-        <filter id="paperCut" x="-10%" y="-10%" width="120%" height="125%">
+        <filter id="paperCut" x="-12%" y="-12%" width="124%" height="128%">
           <feMorphology in="SourceAlpha" result="DILATED" operator="dilate" radius="4.5" />
           <feFlood flood-color="#ffffff" flood-opacity="1" result="WHITE" />
           <feComposite in="WHITE" in2="DILATED" operator="in" result="OUTLINE" />
           <feDropShadow in="OUTLINE" dx="0" dy="9" stdDeviation="6" flood-color="#1b0d06" flood-opacity="0.34" result="SHADOW" />
-          <feMerge>
-            <feMergeNode in="SHADOW" />
-            <feMergeNode in="OUTLINE" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
+          <feMerge><feMergeNode in="SHADOW" /><feMergeNode in="OUTLINE" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+        <filter id="cameoCut" x="-16%" y="-16%" width="132%" height="136%">
+          <feMorphology in="SourceAlpha" result="DILATED" operator="dilate" radius="6" />
+          <feFlood flood-color="#ffffff" flood-opacity="1" result="WHITE" />
+          <feComposite in="WHITE" in2="DILATED" operator="in" result="OUTLINE" />
+          <feDropShadow in="OUTLINE" dx="0" dy="8" stdDeviation="5" flood-color="#1b0d06" flood-opacity="0.35" result="SHADOW" />
+          <feMerge><feMergeNode in="SHADOW" /><feMergeNode in="OUTLINE" /><feMergeNode in="SourceGraphic" /></feMerge>
         </filter>
         <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
           <feDropShadow dx="0" dy="8" stdDeviation="5" flood-color="#1b0d06" flood-opacity="0.32" />
         </filter>
+
+        <!-- COOL HAKIM (Handsome Guy with Misai & Stylish Green Overshirt) -->
+        <g id="char-hakim">
+          <ellipse cx="122" cy="316" rx="68" ry="10" fill="rgba(45,18,8,0.18)" />
+          <rect x="85" y="242" width="31" height="62" rx="9" fill="#3a332e" stroke="#221d1a" stroke-width="2.5" />
+          <rect x="128" y="242" width="31" height="62" rx="9" fill="#3a332e" stroke="#221d1a" stroke-width="2.5" />
+          <path d="M 79 306 Q 100 294 120 306 L 120 314 L 79 314 Z" fill="#2c2420" /><rect x="79" y="311" width="41" height="5" rx="2.5" fill="#f7f4ee" />
+          <path d="M 124 306 Q 144 294 165 306 L 165 314 L 124 314 Z" fill="#2c2420" /><rect x="124" y="311" width="41" height="5" rx="2.5" fill="#f7f4ee" />
+          <path d="M 70 248 L 76 164 Q 122 146 168 164 L 174 248 Z" fill="#528252" stroke="#2f5231" stroke-width="3" />
+          <rect x="103" y="158" width="38" height="90" rx="4" fill="#d9e8cb" />
+          <path d="M 103 160 L 103 248 M 141 160 L 141 248" stroke="#2f5231" stroke-width="2.5" />
+          <path d="M 92 154 L 103 176 L 94 182 L 82 162 Z" fill="#426b43" /><path d="M 152 154 L 141 176 L 150 182 L 162 162 Z" fill="#426b43" />
+          <path d="M 74 170 Q 48 198 56 232" stroke="#528252" stroke-width="22" stroke-linecap="round" fill="none" />
+          <circle cx="56" cy="236" r="12" fill="#e6b38a" stroke="#a6734e" stroke-width="2" />
+          <path d="M 170 170 Q 198 152 204 122" stroke="#528252" stroke-width="22" stroke-linecap="round" fill="none" />
+          <circle cx="204" cy="118" r="12" fill="#e6b38a" stroke="#a6734e" stroke-width="2" />
+          <rect x="108" y="136" width="28" height="24" rx="8" fill="#d49e74" />
+          <circle cx="71" cy="98" r="10.5" fill="#e6b38a" stroke="#a6734e" stroke-width="2" />
+          <circle cx="173" cy="98" r="10.5" fill="#e6b38a" stroke="#a6734e" stroke-width="2" />
+          <ellipse cx="122" cy="96" rx="50" ry="51" fill="#eab992" stroke="#a6734e" stroke-width="2.2" />
+          <path d="M 71 92 Q 66 44 88 26 Q 124 10 162 28 Q 180 42 173 92 Q 165 62 146 56 Q 118 48 92 58 Q 78 66 71 92 Z" fill="#231915" />
+          <path d="M 86 30 Q 122 14 156 32 Q 134 40 104 40 Q 92 38 86 30 Z" fill="#3a2b24" />
+          <path d="M 89 77 Q 102 71 114 76" stroke="#231915" stroke-width="4" stroke-linecap="round" fill="none" />
+          <path d="M 130 76 Q 142 71 155 77" stroke="#231915" stroke-width="4" stroke-linecap="round" fill="none" />
+          <circle cx="101" cy="92" r="7" fill="#1e1410" /><circle cx="143" cy="92" r="7" fill="#1e1410" />
+          <circle cx="103.5" cy="89.5" r="2.4" fill="#ffffff" /><circle cx="145.5" cy="89.5" r="2.4" fill="#ffffff" />
+          <ellipse cx="86" cy="109" rx="8.5" ry="4.5" fill="#e88a7d" opacity="0.45" />
+          <ellipse cx="158" cy="109" rx="8.5" ry="4.5" fill="#e88a7d" opacity="0.45" />
+          <path d="M 97 113 Q 110 102 122 108 Q 134 102 147 113 Q 134 117 122 113 Q 110 117 97 113 Z" fill="#231915" />
+          <path d="M 107 119 Q 122 134 137 119 Z" fill="#ffffff" stroke="#803d29" stroke-width="2.2" />
+        </g>
+
+        <!-- ALEXANDER (Curly Hair Guy) -->
+        <g id="char-alexander">
+          <ellipse cx="122" cy="316" rx="68" ry="10" fill="rgba(45,18,8,0.18)" />
+          <rect x="85" y="242" width="31" height="62" rx="9" fill="#2f4969" stroke="#1d3047" stroke-width="2.5" />
+          <rect x="128" y="242" width="31" height="62" rx="9" fill="#2f4969" stroke="#1d3047" stroke-width="2.5" />
+          <ellipse cx="100" cy="310" rx="19" ry="8" fill="#5e331b" /><ellipse cx="144" cy="310" rx="19" ry="8" fill="#5e331b" />
+          <path d="M 68 248 L 76 164 Q 122 146 168 164 L 176 248 Z" fill="#3d7eb0" stroke="#225073" stroke-width="3" />
+          <rect x="106" y="158" width="32" height="90" rx="3" fill="#edf4fa" />
+          <path d="M 74 170 Q 44 152 38 122" stroke="#3d7eb0" stroke-width="22" stroke-linecap="round" fill="none" />
+          <circle cx="38" cy="118" r="12" fill="#f5cfb4" stroke="#b58365" stroke-width="2" />
+          <path d="M 170 170 Q 198 198 190 232" stroke="#3d7eb0" stroke-width="22" stroke-linecap="round" fill="none" />
+          <circle cx="190" cy="236" r="12" fill="#f5cfb4" stroke="#b58365" stroke-width="2" />
+          <rect x="108" y="136" width="28" height="24" rx="8" fill="#e6bda0" />
+          <circle cx="72" cy="96" r="10" fill="#f5cfb4" /><circle cx="172" cy="96" r="10" fill="#f5cfb4" />
+          <g fill="#4a2c18"><circle cx="76" cy="64" r="18" /><circle cx="168" cy="64" r="18" /><circle cx="88" cy="40" r="20" /><circle cx="156" cy="40" r="20" /><circle cx="122" cy="30" r="22" /></g>
+          <ellipse cx="122" cy="96" rx="48" ry="50" fill="#f5cfb4" stroke="#b58365" stroke-width="2" />
+          <g fill="#59361e" stroke="#3d2210" stroke-width="2"><circle cx="82" cy="54" r="14" /><circle cx="102" cy="42" r="16" /><circle cx="126" cy="38" r="17" /><circle cx="150" cy="44" r="15" /><circle cx="164" cy="58" r="13" /><circle cx="114" cy="52" r="12" /><circle cx="138" cy="52" r="12" /></g>
+          <path d="M 92 80 Q 103 75 113 80" stroke="#4a2c18" stroke-width="3.2" stroke-linecap="round" fill="none" />
+          <path d="M 131 80 Q 141 75 152 80" stroke="#4a2c18" stroke-width="3.2" stroke-linecap="round" fill="none" />
+          <circle cx="103" cy="94" r="6.8" fill="#231812" /><circle cx="141" cy="94" r="6.8" fill="#231812" />
+          <circle cx="105" cy="91" r="2.3" fill="#ffffff" /><circle cx="143" cy="91" r="2.3" fill="#ffffff" />
+          <ellipse cx="88" cy="110" rx="8" ry="4.5" fill="#f0928d" opacity="0.45" /><ellipse cx="156" cy="110" rx="8" ry="4.5" fill="#f0928d" opacity="0.45" />
+          <path d="M 106 116 Q 122 132 138 116 Z" fill="#ffffff" stroke="#8c4432" stroke-width="2.2" />
+        </g>
+
+        <!-- MARTINA (Nur Nylam Balqis — Cute Hijab Girl with Specs & Key) -->
+        <g id="char-martina">
+          <ellipse cx="122" cy="316" rx="70" ry="10" fill="rgba(45,18,8,0.18)" />
+          <path d="M 74 240 L 64 310 L 180 310 L 170 240 Z" fill="#522638" />
+          <ellipse cx="96" cy="312" rx="18" ry="8" fill="#2b121c" /><ellipse cx="148" cy="312" rx="18" ry="8" fill="#2b121c" />
+          <path d="M 68 248 L 74 162 Q 122 146 170 162 L 176 248 Z" fill="#8f3454" stroke="#591c31" stroke-width="3" />
+          <polygon points="104,158 122,196 140,158" fill="#fff7e6" />
+          <path d="M 74 170 Q 48 196 56 230" stroke="#8f3454" stroke-width="22" stroke-linecap="round" fill="none" /><circle cx="56" cy="234" r="12" fill="#f5cfb4" />
+          <path d="M 170 170 Q 198 156 202 128" stroke="#8f3454" stroke-width="22" stroke-linecap="round" fill="none" /><circle cx="202" cy="124" r="12" fill="#f5cfb4" />
+          <text x="206" y="114" text-anchor="middle" font-size="24">🔑</text>
+          <path d="M 60 112 Q 56 24 122 20 Q 188 24 184 112 L 190 174 Q 122 198 54 174 Z" fill="#b85b7c" stroke="#7d324d" stroke-width="3" />
+          <path d="M 74 88 Q 76 34 122 34 Q 168 34 170 88 Z" fill="#f5d9e2" />
+          <ellipse cx="122" cy="94" rx="46" ry="48" fill="#f5cfb4" stroke="#b58365" stroke-width="2" />
+          <path d="M 72 132 Q 122 162 172 132 Q 164 170 122 182 Q 80 170 72 132 Z" fill="#c96b8c" />
+          <path d="M 88 152 Q 122 166 156 152" stroke="#8f3454" stroke-width="3" fill="none" stroke-linecap="round" />
+          <circle cx="102" cy="92" r="7.2" fill="#231510" /><circle cx="142" cy="92" r="7.2" fill="#231510" />
+          <circle cx="105" cy="89" r="2.6" fill="#ffffff" /><circle cx="145" cy="89" r="2.6" fill="#ffffff" />
+          <circle cx="101" cy="92" r="18" fill="rgba(255,255,255,0.22)" stroke="#3d2029" stroke-width="3.8" />
+          <circle cx="143" cy="92" r="18" fill="rgba(255,255,255,0.22)" stroke="#3d2029" stroke-width="3.8" />
+          <path d="M 119 92 Q 122 89 125 92" stroke="#3d2029" stroke-width="3.8" fill="none" />
+          <line x1="78" y1="90" x2="83" y2="91" stroke="#3d2029" stroke-width="3.5" /><line x1="161" y1="91" x2="166" y2="90" stroke="#3d2029" stroke-width="3.5" />
+          <path d="M 92 84 L 98 80 M 134 84 L 140 80" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.8" />
+          <ellipse cx="89" cy="112" rx="9" ry="5" fill="#f08a98" opacity="0.55" /><ellipse cx="155" cy="112" rx="9" ry="5" fill="#f08a98" opacity="0.55" />
+          <path d="M 110 116 Q 122 128 134 116" stroke="#8f3454" stroke-width="3.2" stroke-linecap="round" fill="none" />
+        </g>
+
+        <!-- ELKA (Ija Husna — Cute Pastel Hijab Girl) -->
+        <g id="char-elka">
+          <ellipse cx="122" cy="316" rx="70" ry="10" fill="rgba(45,18,8,0.18)" />
+          <path d="M 74 240 L 62 310 L 182 310 L 170 240 Z" fill="#c97b63" />
+          <ellipse cx="96" cy="312" rx="18" ry="8" fill="#5e3325" /><ellipse cx="148" cy="312" rx="18" ry="8" fill="#5e3325" />
+          <path d="M 66 248 L 74 162 Q 122 146 170 162 L 178 248 Z" fill="#e69e85" stroke="#a65b42" stroke-width="3" />
+          <text x="122" y="218" text-anchor="middle" font-size="20">🌸</text>
+          <path d="M 74 170 Q 44 152 40 122" stroke="#e69e85" stroke-width="22" stroke-linecap="round" fill="none" /><circle cx="40" cy="118" r="12" fill="#f2cbb0" />
+          <path d="M 170 172 Q 198 200 188 232" stroke="#e69e85" stroke-width="22" stroke-linecap="round" fill="none" /><circle cx="188" cy="236" r="12" fill="#f2cbb0" />
+          <path d="M 58 112 Q 54 22 122 18 Q 190 22 186 112 L 194 178 Q 122 202 50 178 Z" fill="#f2b89b" stroke="#b86d4d" stroke-width="3" />
+          <path d="M 74 88 Q 76 34 122 34 Q 168 34 170 88 Z" fill="#fff2e6" />
+          <ellipse cx="122" cy="94" rx="46" ry="48" fill="#f7d3b8" stroke="#b58365" stroke-width="2" />
+          <path d="M 70 132 Q 122 162 174 132 Q 166 172 122 186 Q 78 172 70 132 Z" fill="#f7c8b0" />
+          <circle cx="152" cy="146" r="6" fill="#fff9ec" stroke="#d49818" stroke-width="2" />
+          <circle cx="101" cy="92" r="8.2" fill="#231510" /><circle cx="143" cy="92" r="8.2" fill="#231510" />
+          <circle cx="104" cy="88" r="3" fill="#ffffff" /><circle cx="146" cy="88" r="3" fill="#ffffff" />
+          <circle cx="98" cy="95" r="1.4" fill="#ffffff" /><circle cx="140" cy="95" r="1.4" fill="#ffffff" />
+          <path d="M 90 83 L 96 87 M 154 83 L 148 87" stroke="#231510" stroke-width="2.6" stroke-linecap="round" />
+          <ellipse cx="86" cy="109" rx="10" ry="5.5" fill="#f28895" opacity="0.58" /><ellipse cx="158" cy="109" rx="10" ry="5.5" fill="#f28895" opacity="0.58" />
+          <path d="M 108 114 Q 122 129 136 114 Z" fill="#ff9ca8" stroke="#a64b59" stroke-width="2.2" />
+        </g>
       </defs>
     </svg>
 
@@ -581,33 +619,20 @@
                 <div class="inner-page-sub">Kapitel 1 · Unsere Gruppe &amp; Geschichte</div>
               </div>
             </div>
-
             <div class="cover-flap">
               <div class="cover-front">
                 <div class="cover-spine-ridges" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
                 <div class="cover-gold-frame">
                   <p class="cover-kicker">UiTM · TGC451 – Introductory German (Level II) · Group 1</p>
-                  <div>
-                    <h1 class="cover-title">A NEW HOME IN MALAYSIA</h1>
-                    <p class="cover-sub">Ein neues Zuhause in Malaysia</p>
-                  </div>
+                  <div><h1 class="cover-title">A NEW HOME IN MALAYSIA</h1><p class="cover-sub">Ein neues Zuhause in Malaysia</p></div>
                   <div class="cover-emblem-box">
                     <svg viewBox="0 0 520 240" width="100%" height="100%">
-                      <defs>
-                        <linearGradient id="covArch" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stop-color="#fde8bc" />
-                          <stop offset="100%" stop-color="#e5b363" />
-                        </linearGradient>
-                      </defs>
+                      <defs><linearGradient id="covArch" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fde8bc" /><stop offset="100%" stop-color="#e5b363" /></linearGradient></defs>
                       <path d="M 28 222 L 28 112 A 232 104 0 0 1 492 112 L 492 222 Z" fill="url(#covArch)" stroke="#f5c542" stroke-width="4" />
                       <g fill="#9e6b3b" opacity="0.65">
-                        <rect x="64" y="138" width="66" height="48" rx="2" />
-                        <rect x="72" y="116" width="8" height="24" /><rect x="86" y="116" width="8" height="24" />
-                        <rect x="100" y="116" width="8" height="24" /><rect x="114" y="116" width="8" height="24" />
-                        <rect x="60" y="110" width="74" height="8" />
+                        <rect x="64" y="138" width="66" height="48" rx="2" /><rect x="72" y="116" width="8" height="24" /><rect x="86" y="116" width="8" height="24" /><rect x="100" y="116" width="8" height="24" /><rect x="114" y="116" width="8" height="24" /><rect x="60" y="110" width="74" height="8" />
                         <rect x="148" y="64" width="4" height="122" /><circle cx="150" cy="100" r="11" />
-                        <polygon points="384,186 394,58 404,186" /><polygon points="418,186 428,58 438,186" />
-                        <rect x="394" y="122" width="34" height="6" />
+                        <polygon points="384,186 394,58 404,186" /><polygon points="418,186 428,58 438,186" /><rect x="394" y="122" width="34" height="6" />
                       </g>
                       <path d="M 28 222 Q 145 162 260 186 Q 375 162 492 222 Z" fill="#6d994e" />
                       <path d="M 28 222 Q 180 190 260 202 Q 345 190 492 222 Z" fill="#4c7335" />
@@ -632,10 +657,7 @@
                   <button class="open-book-btn" id="openBookBtn" type="button">Buch öffnen →</button>
                 </div>
               </div>
-
-              <div class="cover-back" aria-hidden="true">
-                <div class="cover-back-label">TGC451 · GROUP 1<br />EX LIBRIS</div>
-              </div>
+              <div class="cover-back" aria-hidden="true"><div class="cover-back-label">TGC451 · GROUP 1<br />EX LIBRIS</div></div>
             </div>
           </div>
         </div>
@@ -654,166 +676,62 @@
             <g filter="url(#softShadow)">
               <polygon points="105,540 85,68 1115,68 1095,540" fill="#fff6e3" stroke="#ffffff" stroke-width="6" />
               <path d="M 92 142 Q 600 205 1108 142" fill="none" stroke="#f5c542" stroke-width="3.5" />
-              <polygon points="150,152 190,158 166,192" fill="#e0432b" />
-              <polygon points="240,164 280,168 258,200" fill="#2c7a5b" />
-              <polygon points="920,168 960,164 942,200" fill="#3a89b5" />
-              <polygon points="1010,158 1050,152 1034,192" fill="#e0432b" />
+              <polygon points="150,152 190,158 166,192" fill="#e0432b" /><polygon points="240,164 280,168 258,200" fill="#2c7a5b" />
+              <polygon points="920,168 960,164 942,200" fill="#3a89b5" /><polygon points="1010,158 1050,152 1034,192" fill="#e0432b" />
               <rect x="270" y="88" width="660" height="62" rx="31" fill="#7c2838" stroke="#f5c542" stroke-width="4" />
               <text x="600" y="128" text-anchor="middle" fill="#fff7e6" font-family="Cinzel, serif" font-size="27" font-weight="800">UNSERE GRUPPE · GROUP 1</text>
               <text x="600" y="176" text-anchor="middle" fill="#7c4620" font-family="Fredoka, sans-serif" font-size="18" font-weight="600">Klick auf einen Charakter zum Vorstellen!</text>
             </g>
 
-            <!-- HAKIM (Handsome Guy with Misai) -->
             <g class="cast-char" data-intro="👋 Hallo! Ich bin Danish Hakim bin Mohd Azziddin — ich spiele Hakim!" transform="translate(76, 224)">
               <rect x="0" y="10" width="244" height="416" fill="transparent" pointer-events="all" />
               <g class="cast-char-inner" filter="url(#paperCut)">
-                <ellipse cx="122" cy="316" rx="70" ry="11" fill="rgba(45,18,8,0.18)" />
-                <rect x="84" y="246" width="32" height="64" rx="10" fill="#29384a" />
-                <rect x="128" y="246" width="32" height="64" rx="10" fill="#29384a" />
-                <ellipse cx="100" cy="312" rx="19" ry="8" fill="#1b1b1b" />
-                <ellipse cx="144" cy="312" rx="19" ry="8" fill="#1b1b1b" />
-                <path d="M 68 250 L 76 164 Q 122 146 168 164 L 176 250 Z" fill="#2c7a5b" stroke="#184d38" stroke-width="3" />
-                <polygon points="104,158 122,190 140,158" fill="#ffffff" />
-                <polygon points="116,184 128,184 125,230 119,230" fill="#f5c542" />
-                <path d="M 74 170 Q 46 196 54 232" stroke="#2c7a5b" stroke-width="22" stroke-linecap="round" fill="none" />
-                <circle cx="54" cy="236" r="12" fill="#e8b691" />
-                <path d="M 170 170 Q 198 152 204 122" stroke="#2c7a5b" stroke-width="22" stroke-linecap="round" fill="none" />
-                <circle cx="204" cy="118" r="12" fill="#e8b691" />
-                <rect x="108" y="136" width="28" height="24" rx="8" fill="#d9a47e" />
-                <circle cx="72" cy="96" r="10" fill="#e8b691" /><circle cx="172" cy="96" r="10" fill="#e8b691" />
-                <ellipse cx="122" cy="94" rx="49" ry="52" fill="#edbe9a" stroke="#a87654" stroke-width="2" />
-                <path d="M 72 86 Q 70 30 122 24 Q 176 26 172 86 Q 162 56 132 52 Q 96 48 72 86 Z" fill="#231914" />
-                <path d="M 116 26 Q 148 16 168 42 Q 146 38 116 38 Z" fill="#362820" />
-                <path d="M 92 78 Q 103 73 114 78" stroke="#231914" stroke-width="3.6" stroke-linecap="round" fill="none" />
-                <path d="M 130 78 Q 141 73 152 78" stroke="#231914" stroke-width="3.6" stroke-linecap="round" fill="none" />
-                <circle cx="103" cy="92" r="6.5" fill="#1f1510" /><circle cx="141" cy="92" r="6.5" fill="#1f1510" />
-                <circle cx="105" cy="90" r="2.2" fill="#ffffff" /><circle cx="143" cy="90" r="2.2" fill="#ffffff" />
-                <path d="M 96 114 Q 109 102 122 109 Q 135 102 148 114 Q 136 118 122 114 Q 108 118 96 114 Z" fill="#231914" />
-                <path d="M 108 122 Q 122 132 136 122" stroke="#803d29" stroke-width="3" stroke-linecap="round" fill="none" />
-                <rect x="2" y="330" width="240" height="92" rx="16" fill="#fffdf6" stroke="#2c7a5b" stroke-width="4" />
-                <rect x="42" y="314" width="160" height="32" rx="16" fill="#2c7a5b" />
+                <use href="#char-hakim" />
+                <rect x="2" y="330" width="240" height="92" rx="16" fill="#fffdf6" stroke="#3c6e40" stroke-width="4" />
+                <rect x="42" y="314" width="160" height="32" rx="16" fill="#3c6e40" />
                 <text x="122" y="336" text-anchor="middle" fill="#ffe89e" font-family="Fredoka, sans-serif" font-size="19" font-weight="700">HAKIM</text>
-                <text x="122" y="370" text-anchor="middle" fill="#2b0f18" font-family="Nunito, sans-serif" font-size="15.5" font-weight="900">Danish Hakim</text>
-                <text x="122" y="391" text-anchor="middle" fill="#5e3a24" font-family="Nunito, sans-serif" font-size="13.5" font-weight="800">bin Mohd Azziddin</text>
-                <text x="122" y="411" text-anchor="middle" fill="#2c7a5b" font-family="Nunito, sans-serif" font-size="11.5" font-weight="800">Freund in Malaysia 🇲🇾</text>
+                <text x="122" y="370" text-anchor="middle" fill="#2b0f18" font-size="15.5" font-weight="900">Danish Hakim</text>
+                <text x="122" y="391" text-anchor="middle" fill="#5e3a24" font-size="13.5" font-weight="800">bin Mohd Azziddin</text>
+                <text x="122" y="411" text-anchor="middle" fill="#3c6e40" font-size="11.5" font-weight="800">Freund in Malaysia 🇲🇾</text>
               </g>
             </g>
 
-            <!-- ALEXANDER (Curly Hair Guy) -->
             <g class="cast-char" data-intro="👋 Hallo! Ich bin Muhammad Farhan Hakimi bin Mohd Radzi — ich spiele Alexander!" transform="translate(340, 224)">
               <rect x="0" y="10" width="244" height="416" fill="transparent" pointer-events="all" />
               <g class="cast-char-inner" filter="url(#paperCut)">
-                <ellipse cx="122" cy="316" rx="70" ry="11" fill="rgba(45,18,8,0.18)" />
-                <rect x="84" y="246" width="32" height="64" rx="10" fill="#3a4c63" />
-                <rect x="128" y="246" width="32" height="64" rx="10" fill="#3a4c63" />
-                <ellipse cx="100" cy="312" rx="19" ry="8" fill="#5e331b" />
-                <ellipse cx="144" cy="312" rx="19" ry="8" fill="#5e331b" />
-                <path d="M 68 250 L 76 164 Q 122 146 168 164 L 176 250 Z" fill="#3a7ca5" stroke="#22506e" stroke-width="3" />
-                <rect x="108" y="160" width="28" height="90" fill="#fff7e6" />
-                <path d="M 74 170 Q 44 152 38 122" stroke="#3a7ca5" stroke-width="22" stroke-linecap="round" fill="none" />
-                <circle cx="38" cy="118" r="12" fill="#f5cfb4" />
-                <path d="M 170 170 Q 198 198 190 232" stroke="#3a7ca5" stroke-width="22" stroke-linecap="round" fill="none" />
-                <circle cx="190" cy="236" r="12" fill="#f5cfb4" />
-                <rect x="108" y="136" width="28" height="24" rx="8" fill="#e6bda0" />
-                <circle cx="72" cy="96" r="10" fill="#f5cfb4" /><circle cx="172" cy="96" r="10" fill="#f5cfb4" />
-                <g fill="#4a2c18">
-                  <circle cx="76" cy="64" r="18" /><circle cx="168" cy="64" r="18" />
-                  <circle cx="88" cy="40" r="20" /><circle cx="156" cy="40" r="20" /><circle cx="122" cy="30" r="22" />
-                </g>
-                <ellipse cx="122" cy="96" rx="48" ry="50" fill="#f5cfb4" stroke="#b58365" stroke-width="2" />
-                <g fill="#59361e" stroke="#3d2210" stroke-width="2">
-                  <circle cx="82" cy="54" r="14" /><circle cx="102" cy="42" r="16" />
-                  <circle cx="126" cy="38" r="17" /><circle cx="150" cy="44" r="15" />
-                  <circle cx="164" cy="58" r="13" /><circle cx="114" cy="52" r="12" /><circle cx="138" cy="52" r="12" />
-                </g>
-                <path d="M 92 80 Q 103 75 113 80" stroke="#4a2c18" stroke-width="3.2" stroke-linecap="round" fill="none" />
-                <path d="M 131 80 Q 141 75 152 80" stroke="#4a2c18" stroke-width="3.2" stroke-linecap="round" fill="none" />
-                <circle cx="103" cy="94" r="6.8" fill="#231812" /><circle cx="141" cy="94" r="6.8" fill="#231812" />
-                <circle cx="105" cy="91" r="2.3" fill="#ffffff" /><circle cx="143" cy="91" r="2.3" fill="#ffffff" />
-                <ellipse cx="88" cy="110" rx="8" ry="4.5" fill="#f0928d" opacity="0.45" />
-                <ellipse cx="156" cy="110" rx="8" ry="4.5" fill="#f0928d" opacity="0.45" />
-                <path d="M 106 116 Q 122 132 138 116 Z" fill="#ffffff" stroke="#8c4432" stroke-width="2.2" />
+                <use href="#char-alexander" />
                 <rect x="2" y="330" width="240" height="92" rx="16" fill="#fffdf6" stroke="#3a7ca5" stroke-width="4" />
                 <rect x="30" y="314" width="184" height="32" rx="16" fill="#3a7ca5" />
                 <text x="122" y="336" text-anchor="middle" fill="#ffe89e" font-family="Fredoka, sans-serif" font-size="19" font-weight="700">ALEXANDER</text>
-                <text x="122" y="370" text-anchor="middle" fill="#2b0f18" font-family="Nunito, sans-serif" font-size="14.5" font-weight="900">Muhammad Farhan Hakimi</text>
-                <text x="122" y="391" text-anchor="middle" fill="#5e3a24" font-family="Nunito, sans-serif" font-size="13.5" font-weight="800">bin Mohd Radzi</text>
-                <text x="122" y="411" text-anchor="middle" fill="#3a7ca5" font-family="Nunito, sans-serif" font-size="11.5" font-weight="800">Aus Berlin 🇩🇪</text>
+                <text x="122" y="370" text-anchor="middle" fill="#2b0f18" font-size="14.5" font-weight="900">Muhammad Farhan Hakimi</text>
+                <text x="122" y="391" text-anchor="middle" fill="#5e3a24" font-size="13.5" font-weight="800">bin Mohd Radzi</text>
+                <text x="122" y="411" text-anchor="middle" fill="#3a7ca5" font-size="11.5" font-weight="800">Aus Berlin 🇩🇪</text>
               </g>
             </g>
 
-           <!-- MARTINA (Spec Cute Girl with Hijab — Nur Nylam Balqis) -->
             <g class="cast-char" data-intro="👋 Hallo! Ich bin Nur Nylam Balqis binti Mohd Nafis — ich spiele Martina!" transform="translate(604, 224)">
               <rect x="0" y="10" width="244" height="416" fill="transparent" pointer-events="all" />
               <g class="cast-char-inner" filter="url(#paperCut)">
-                <ellipse cx="122" cy="316" rx="72" ry="11" fill="rgba(45,18,8,0.18)" />
-                <path d="M 74 240 L 64 310 L 180 310 L 170 240 Z" fill="#522638" />
-                <ellipse cx="96" cy="312" rx="18" ry="8" fill="#2b121c" />
-                <ellipse cx="148" cy="312" rx="18" ry="8" fill="#2b121c" />
-                <path d="M 68 248 L 74 162 Q 122 146 170 162 L 176 248 Z" fill="#8f3454" stroke="#591c31" stroke-width="3" />
-                <polygon points="104,158 122,196 140,158" fill="#fff7e6" />
-                <path d="M 74 170 Q 48 196 56 230" stroke="#8f3454" stroke-width="22" stroke-linecap="round" fill="none" />
-                <circle cx="56" cy="234" r="12" fill="#f5cfb4" />
-                <path d="M 170 170 Q 198 156 202 128" stroke="#8f3454" stroke-width="22" stroke-linecap="round" fill="none" />
-                <circle cx="202" cy="124" r="12" fill="#f5cfb4" />
-                <text x="206" y="114" text-anchor="middle" font-size="24">🔑</text>
-                <path d="M 60 112 Q 56 24 122 20 Q 188 24 184 112 L 190 174 Q 122 198 54 174 Z" fill="#b85b7c" stroke="#7d324d" stroke-width="3" />
-                <path d="M 74 88 Q 76 34 122 34 Q 168 34 170 88 Z" fill="#f5d9e2" />
-                <ellipse cx="122" cy="94" rx="46" ry="48" fill="#f5cfb4" stroke="#b58365" stroke-width="2" />
-                <path d="M 72 132 Q 122 162 172 132 Q 164 170 122 182 Q 80 170 72 132 Z" fill="#c96b8c" />
-                <path d="M 88 152 Q 122 166 156 152" stroke="#8f3454" stroke-width="3" fill="none" stroke-linecap="round" />
-                <circle cx="102" cy="92" r="7.2" fill="#231510" /><circle cx="142" cy="92" r="7.2" fill="#231510" />
-                <circle cx="105" cy="89" r="2.6" fill="#ffffff" /><circle cx="145" cy="89" r="2.6" fill="#ffffff" />
-                <circle cx="101" cy="92" r="18" fill="rgba(255,255,255,0.22)" stroke="#3d2029" stroke-width="3.8" />
-                <circle cx="143" cy="92" r="18" fill="rgba(255,255,255,0.22)" stroke="#3d2029" stroke-width="3.8" />
-                <path d="M 119 92 Q 122 89 125 92" stroke="#3d2029" stroke-width="3.8" fill="none" />
-                <line x1="78" y1="90" x2="83" y2="91" stroke="#3d2029" stroke-width="3.5" />
-                <line x1="161" y1="91" x2="166" y2="90" stroke="#3d2029" stroke-width="3.5" />
-                <path d="M 92 84 L 98 80 M 134 84 L 140 80" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.8" />
-                <ellipse cx="89" cy="112" rx="9" ry="5" fill="#f08a98" opacity="0.55" />
-                <ellipse cx="155" cy="112" rx="9" ry="5" fill="#f08a98" opacity="0.55" />
-                <path d="M 110 116 Q 122 128 134 116" stroke="#8f3454" stroke-width="3.2" stroke-linecap="round" fill="none" />
+                <use href="#char-martina" />
                 <rect x="2" y="330" width="240" height="92" rx="16" fill="#fffdf6" stroke="#8f3454" stroke-width="4" />
                 <rect x="34" y="314" width="176" height="32" rx="16" fill="#8f3454" />
                 <text x="122" y="336" text-anchor="middle" fill="#ffe89e" font-family="Fredoka, sans-serif" font-size="19" font-weight="700">MARTINA</text>
-                <text x="122" y="370" text-anchor="middle" fill="#2b0f18" font-family="Nunito, sans-serif" font-size="15.5" font-weight="900">Nur Nylam Balqis</text>
-                <text x="122" y="391" text-anchor="middle" fill="#5e3a24" font-family="Nunito, sans-serif" font-size="13.5" font-weight="800">binti Mohd Nafis</text>
-                <text x="122" y="411" text-anchor="middle" fill="#8f3454" font-family="Nunito, sans-serif" font-size="11.5" font-weight="800">Hausmaklerin 🔑</text>
+                <text x="122" y="370" text-anchor="middle" fill="#2b0f18" font-size="15.5" font-weight="900">Nur Nylam Balqis</text>
+                <text x="122" y="391" text-anchor="middle" fill="#5e3a24" font-size="13.5" font-weight="800">binti Mohd Nafis</text>
+                <text x="122" y="411" text-anchor="middle" fill="#8f3454" font-size="11.5" font-weight="800">Hausmaklerin 🔑</text>
               </g>
             </g>
 
-            <!-- ELKA (Cute Hijab Girl — Ija Husna) -->
             <g class="cast-char" data-intro="👋 Hallo! Ich bin Ija Husna binti Ruslan — ich spiele Elka!" transform="translate(868, 224)">
               <rect x="0" y="10" width="244" height="416" fill="transparent" pointer-events="all" />
               <g class="cast-char-inner" filter="url(#paperCut)">
-                <ellipse cx="122" cy="316" rx="72" ry="11" fill="rgba(45,18,8,0.18)" />
-                <path d="M 74 240 L 62 310 L 182 310 L 170 240 Z" fill="#c97b63" />
-                <ellipse cx="96" cy="312" rx="18" ry="8" fill="#5e3325" />
-                <ellipse cx="148" cy="312" rx="18" ry="8" fill="#5e3325" />
-                <path d="M 66 248 L 74 162 Q 122 146 170 162 L 178 248 Z" fill="#e69e85" stroke="#a65b42" stroke-width="3" />
-                <text x="122" y="218" text-anchor="middle" font-size="20">🌸</text>
-                <path d="M 74 170 Q 44 152 40 122" stroke="#e69e85" stroke-width="22" stroke-linecap="round" fill="none" />
-                <circle cx="40" cy="118" r="12" fill="#f2cbb0" />
-                <path d="M 170 172 Q 198 200 188 232" stroke="#e69e85" stroke-width="22" stroke-linecap="round" fill="none" />
-                <circle cx="188" cy="236" r="12" fill="#f2cbb0" />
-                <path d="M 58 112 Q 54 22 122 18 Q 190 22 186 112 L 194 178 Q 122 202 50 178 Z" fill="#f2b89b" stroke="#b86d4d" stroke-width="3" />
-                <path d="M 74 88 Q 76 34 122 34 Q 168 34 170 88 Z" fill="#fff2e6" />
-                <ellipse cx="122" cy="94" rx="46" ry="48" fill="#f7d3b8" stroke="#b58365" stroke-width="2" />
-                <path d="M 70 132 Q 122 162 174 132 Q 166 172 122 186 Q 78 172 70 132 Z" fill="#f7c8b0" />
-                <circle cx="152" cy="146" r="6" fill="#fff9ec" stroke="#d49818" stroke-width="2" />
-                <circle cx="101" cy="92" r="8.2" fill="#231510" /><circle cx="143" cy="92" r="8.2" fill="#231510" />
-                <circle cx="104" cy="88" r="3" fill="#ffffff" /><circle cx="146" cy="88" r="3" fill="#ffffff" />
-                <circle cx="98" cy="95" r="1.4" fill="#ffffff" /><circle cx="140" cy="95" r="1.4" fill="#ffffff" />
-                <path d="M 90 83 L 96 87 M 154 83 L 148 87" stroke="#231510" stroke-width="2.6" stroke-linecap="round" />
-                <ellipse cx="86" cy="109" rx="10" ry="5.5" fill="#f28895" opacity="0.58" />
-                <ellipse cx="158" cy="109" rx="10" ry="5.5" fill="#f28895" opacity="0.58" />
-                <path d="M 108 114 Q 122 129 136 114 Z" fill="#ff9ca8" stroke="#a64b59" stroke-width="2.2" />
+                <use href="#char-elka" />
                 <rect x="2" y="330" width="240" height="92" rx="16" fill="#fffdf6" stroke="#c96a50" stroke-width="4" />
                 <rect x="42" y="314" width="160" height="32" rx="16" fill="#c96a50" />
                 <text x="122" y="336" text-anchor="middle" fill="#ffe89e" font-family="Fredoka, sans-serif" font-size="19" font-weight="700">ELKA</text>
-                <text x="122" y="370" text-anchor="middle" fill="#2b0f18" font-family="Nunito, sans-serif" font-size="15.5" font-weight="900">Ija Husna</text>
-                <text x="122" y="391" text-anchor="middle" fill="#5e3a24" font-family="Nunito, sans-serif" font-size="13.5" font-weight="800">binti Ruslan</text>
-                <text x="122" y="411" text-anchor="middle" fill="#c96a50" font-family="Nunito, sans-serif" font-size="11.5" font-weight="800">Alexanders Frau 🌸</text>
+                <text x="122" y="370" text-anchor="middle" fill="#2b0f18" font-size="15.5" font-weight="900">Ija Husna</text>
+                <text x="122" y="391" text-anchor="middle" fill="#5e3a24" font-size="13.5" font-weight="800">binti Ruslan</text>
+                <text x="122" y="411" text-anchor="middle" fill="#c96a50" font-size="11.5" font-weight="800">Alexanders Frau 🌸</text>
               </g>
             </g>
           </svg>
@@ -837,33 +755,20 @@
             </g>
             <g filter="url(#paperCut)" class="float-slow">
               <path d="M 165 148 Q 165 120 198 120 Q 214 96 248 106 Q 278 106 284 132 Q 305 135 300 156 L 165 156 Z" fill="#ffffff" />
-              <circle cx="985" cy="148" r="54" fill="#ffcf4d" />
-              <circle cx="985" cy="148" r="40" fill="#ffe785" />
+              <circle cx="985" cy="148" r="54" fill="#ffcf4d" /><circle cx="985" cy="148" r="40" fill="#ffe785" />
             </g>
             <g filter="url(#paperCut)">
-              <rect x="468" y="135" width="12" height="395" fill="#90a4b7" />
-              <polygon points="464,530 484,530 478,430 470,430" fill="#73879b" />
-              <circle cx="474" cy="235" r="36" fill="#cfdbe6" stroke="#73879b" stroke-width="3" />
-              <rect x="472" y="88" width="4" height="52" fill="#d94e4e" />
-              <rect x="128" y="290" width="108" height="240" rx="4" fill="#e6d3b3" stroke="#9c7e54" stroke-width="3" />
-              <polygon points="122,294 182,238 242,294" fill="#a84a36" />
+              <rect x="468" y="135" width="12" height="395" fill="#90a4b7" /><polygon points="464,530 484,530 478,430 470,430" fill="#73879b" />
+              <circle cx="474" cy="235" r="36" fill="#cfdbe6" stroke="#73879b" stroke-width="3" /><rect x="472" y="88" width="4" height="52" fill="#d94e4e" />
+              <rect x="128" y="290" width="108" height="240" rx="4" fill="#e6d3b3" stroke="#9c7e54" stroke-width="3" /><polygon points="122,294 182,238 242,294" fill="#a84a36" />
               <rect x="148" y="318" width="24" height="32" fill="#6b9cc4" /><rect x="192" y="318" width="24" height="32" fill="#6b9cc4" />
               <rect x="148" y="370" width="24" height="32" fill="#6b9cc4" /><rect x="192" y="370" width="24" height="32" fill="#6b9cc4" />
               <rect x="148" y="422" width="24" height="32" fill="#ffe082" /><rect x="192" y="422" width="24" height="32" fill="#ffe082" />
               <rect x="242" y="378" width="210" height="152" fill="#e8dcc4" stroke="#9e8c6c" stroke-width="3" />
               <rect x="234" y="352" width="226" height="28" fill="#d8c8a8" stroke="#9e8c6c" stroke-width="3" />
               <rect x="292" y="328" width="110" height="24" fill="#cbb994" stroke="#9e8c6c" stroke-width="3" />
-              <rect x="255" y="380" width="16" height="150" fill="#f7f0e0" /><rect x="294" y="380" width="16" height="150" fill="#f7f0e0" />
-              <rect x="334" y="380" width="16" height="150" fill="#f7f0e0" /><rect x="374" y="380" width="16" height="150" fill="#f7f0e0" />
-              <rect x="414" y="380" width="16" height="150" fill="#f7f0e0" />
+              <rect x="255" y="380" width="16" height="150" fill="#f7f0e0" /><rect x="294" y="380" width="16" height="150" fill="#f7f0e0" /><rect x="334" y="380" width="16" height="150" fill="#f7f0e0" /><rect x="374" y="380" width="16" height="150" fill="#f7f0e0" /><rect x="414" y="380" width="16" height="150" fill="#f7f0e0" />
               <path d="M 322 328 Q 347 296 372 328 Z" fill="#467a63" />
-            </g>
-            <g filter="url(#paperCut)">
-              <rect x="125" y="555" width="230" height="58" rx="14" fill="#2b425c" />
-              <rect x="143" y="569" width="44" height="10" fill="#1a1a1a" />
-              <rect x="143" y="579" width="44" height="10" fill="#dd0000" />
-              <rect x="143" y="589" width="44" height="10" fill="#ffce00" />
-              <text x="268" y="592" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="25" font-weight="700">BERLIN</text>
             </g>
             <g filter="url(#paperCut)">
               <polygon points="695,530 715,180 735,120 755,180 775,530" fill="#d8e7f0" stroke="#6f91a8" stroke-width="3" />
@@ -874,22 +779,23 @@
               <path d="M 992 545 Q 982 440 1004 356" stroke="#7c4f2b" stroke-width="16" fill="none" stroke-linecap="round" />
               <path d="M 1004 356 Q 930 330 905 375 M 1004 356 Q 960 288 1018 282 M 1004 356 Q 1072 315 1094 362 M 1004 356 Q 1054 378 1068 424" stroke="#3c8a47" stroke-width="16" fill="none" stroke-linecap="round" />
             </g>
+            <!-- CAMEOS: ALEXANDER & COOL HAKIM -->
+            <g transform="translate(385, 344) scale(0.62)"><g class="cameo-bob" filter="url(#cameoCut)"><use href="#char-alexander" /><text x="42" y="102" font-size="38">📱</text></g></g>
+            <g transform="translate(662, 344) scale(0.62)"><g class="cameo-bob" filter="url(#cameoCut)"><use href="#char-hakim" /><text x="192" y="102" font-size="38">📱</text></g></g>
+            <path class="signal-dash" d="M 465 365 Q 600 115 735 365" fill="none" stroke="#e0432b" stroke-width="8" stroke-linecap="round" />
+            <g filter="url(#paperCut)" class="pulse-ring"><circle cx="600" cy="210" r="52" fill="#fff9ec" stroke="#e0432b" stroke-width="6" /><text x="600" y="226" text-anchor="middle" font-size="44">📞</text></g>
+            <g filter="url(#paperCut)">
+              <rect x="125" y="555" width="230" height="58" rx="14" fill="#2b425c" />
+              <rect x="143" y="569" width="44" height="10" fill="#1a1a1a" /><rect x="143" y="579" width="44" height="10" fill="#dd0000" /><rect x="143" y="589" width="44" height="10" fill="#ffce00" />
+              <text x="268" y="592" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="25" font-weight="700">BERLIN</text>
+            </g>
             <g filter="url(#paperCut)">
               <rect x="820" y="555" width="265" height="58" rx="14" fill="#9c3224" />
-              <rect x="838" y="569" width="48" height="30" fill="#ffffff" />
-              <rect x="838" y="569" width="48" height="5" fill="#cc0001" /><rect x="838" y="579" width="48" height="5" fill="#cc0001" /><rect x="838" y="589" width="48" height="5" fill="#cc0001" />
+              <rect x="838" y="569" width="48" height="30" fill="#ffffff" /><rect x="838" y="569" width="48" height="5" fill="#cc0001" /><rect x="838" y="579" width="48" height="5" fill="#cc0001" /><rect x="838" y="589" width="48" height="5" fill="#cc0001" />
               <rect x="838" y="569" width="24" height="16" fill="#010066" /><circle cx="848" cy="577" r="4.5" fill="#ffcc00" />
               <text x="984" y="592" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="25" font-weight="700">MALAYSIA</text>
             </g>
-            <path class="signal-dash" d="M 330 290 Q 600 72 865 290" fill="none" stroke="#e0432b" stroke-width="8" stroke-linecap="round" />
-            <g filter="url(#paperCut)" class="pulse-ring">
-              <circle cx="600" cy="182" r="56" fill="#fff9ec" stroke="#e0432b" stroke-width="6" />
-              <text x="600" y="198" text-anchor="middle" font-size="48">📞</text>
-            </g>
-            <g filter="url(#paperCut)">
-              <rect x="470" y="560" width="260" height="48" rx="24" fill="#f5c542" />
-              <text x="600" y="591" text-anchor="middle" fill="#2b0f18" font-family="Fredoka, sans-serif" font-size="21" font-weight="700">Telefonat · Berlin ↔ MY</text>
-            </g>
+            <g filter="url(#paperCut)"><rect x="455" y="560" width="290" height="48" rx="24" fill="#f5c542" /><text x="600" y="591" text-anchor="middle" fill="#2b0f18" font-family="Fredoka, sans-serif" font-size="20" font-weight="700">Alexander 📞 Hakim</text></g>
           </svg>
         </div>
       </section>
@@ -913,31 +819,15 @@
               <rect x="135" y="185" width="235" height="230" rx="10" fill="#bfe6fa" stroke="#8a562d" stroke-width="10" />
               <circle cx="315" cy="235" r="28" fill="#ffd966" />
               <path d="M 140 365 Q 205 320 265 352 Q 320 330 365 365 L 365 410 L 140 410 Z" fill="#79b36b" />
-              <line x1="252" y1="185" x2="252" y2="415" stroke="#8a562d" stroke-width="7" />
-              <line x1="135" y1="300" x2="370" y2="300" stroke="#8a562d" stroke-width="7" />
+              <line x1="252" y1="185" x2="252" y2="415" stroke="#8a562d" stroke-width="7" /><line x1="135" y1="300" x2="370" y2="300" stroke="#8a562d" stroke-width="7" />
             </g>
             <g filter="url(#paperCut)">
               <rect x="410" y="185" width="320" height="225" rx="12" fill="#fffdf7" stroke="#9e6d36" stroke-width="8" />
               <rect x="410" y="185" width="320" height="44" rx="8" fill="#2c6e58" />
               <text x="570" y="214" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="21" font-weight="700">3 REIHENHÄUSER</text>
-              <g transform="translate(426, 245)">
-                <rect width="88" height="142" rx="8" fill="#f7e4d4" stroke="#c7523c" stroke-width="2.5" />
-                <polygon points="14,52 44,22 74,52" fill="#c7523c" /><rect x="20" y="52" width="48" height="36" fill="#fff" />
-                <text x="44" y="108" text-anchor="middle" fill="#3a1910" font-size="13" font-weight="900">1. Haus</text>
-                <text x="44" y="128" text-anchor="middle" fill="#c7523c" font-size="12" font-weight="800">RM 2.500</text>
-              </g>
-              <g transform="translate(526, 245)">
-                <rect width="88" height="142" rx="8" fill="#e8f0f5" stroke="#537c99" stroke-width="2.5" />
-                <polygon points="18,58 44,34 70,58" fill="#537c99" /><rect x="24" y="58" width="40" height="30" fill="#fff" />
-                <text x="44" y="108" text-anchor="middle" fill="#233747" font-size="13" font-weight="900">2. Haus</text>
-                <text x="44" y="128" text-anchor="middle" fill="#537c99" font-size="12" font-weight="800">RM 900</text>
-              </g>
-              <g transform="translate(626, 245)">
-                <rect width="88" height="142" rx="8" fill="#fff4cf" stroke="#d99a1e" stroke-width="3" />
-                <polygon points="14,52 44,22 74,52" fill="#2c7a5b" /><rect x="20" y="52" width="48" height="36" fill="#fff" />
-                <text x="44" y="108" text-anchor="middle" fill="#2b1708" font-size="13" font-weight="900">3. Haus ★</text>
-                <text x="44" y="128" text-anchor="middle" fill="#2c7a5b" font-size="12" font-weight="800">RM 1.500</text>
-              </g>
+              <g transform="translate(426, 245)"><rect width="88" height="142" rx="8" fill="#f7e4d4" stroke="#c7523c" stroke-width="2.5" /><polygon points="14,52 44,22 74,52" fill="#c7523c" /><rect x="20" y="52" width="48" height="36" fill="#fff" /><text x="44" y="108" text-anchor="middle" fill="#3a1910" font-size="13" font-weight="900">1. Haus</text><text x="44" y="128" text-anchor="middle" fill="#c7523c" font-size="12" font-weight="800">RM 2.500</text></g>
+              <g transform="translate(526, 245)"><rect width="88" height="142" rx="8" fill="#e8f0f5" stroke="#537c99" stroke-width="2.5" /><polygon points="18,58 44,34 70,58" fill="#537c99" /><rect x="24" y="58" width="40" height="30" fill="#fff" /><text x="44" y="108" text-anchor="middle" fill="#233747" font-size="13" font-weight="900">2. Haus</text><text x="44" y="128" text-anchor="middle" fill="#537c99" font-size="12" font-weight="800">RM 900</text></g>
+              <g transform="translate(626, 245)"><rect width="88" height="142" rx="8" fill="#fff4cf" stroke="#d99a1e" stroke-width="3" /><polygon points="14,52 44,22 74,52" fill="#2c7a5b" /><rect x="20" y="52" width="48" height="36" fill="#fff" /><text x="44" y="108" text-anchor="middle" fill="#2b1708" font-size="13" font-weight="900">3. Haus ★</text><text x="44" y="128" text-anchor="middle" fill="#2c7a5b" font-size="12" font-weight="800">RM 1.500</text></g>
             </g>
             <g filter="url(#paperCut)" class="float-slow">
               <rect x="772" y="178" width="295" height="260" rx="16" fill="#ffffff" stroke="#b52b27" stroke-width="6" />
@@ -949,16 +839,18 @@
               <rect x="816" y="362" width="208" height="48" rx="24" fill="#f5c542" />
               <text x="920" y="394" text-anchor="middle" fill="#2b0f18" font-family="Fredoka, sans-serif" font-size="26" font-weight="700">10:00 UHR</text>
             </g>
+            <g transform="translate(534, 342) scale(0.56)"><g class="cameo-bob" filter="url(#cameoCut)"><use href="#char-martina" /></g></g>
             <g filter="url(#paperCut)">
-              <rect x="275" y="472" width="650" height="30" rx="8" fill="#8f5327" stroke="#572f13" stroke-width="3" />
-              <rect x="305" y="502" width="44" height="122" fill="#6b3b19" /><rect x="851" y="502" width="44" height="122" fill="#6b3b19" />
-              <rect x="349" y="502" width="502" height="92" fill="#7d4720" />
-              <rect x="360" y="424" width="110" height="48" rx="10" fill="#2e3b4e" />
-              <text x="415" y="458" text-anchor="middle" font-size="30">☎️</text>
+              <rect x="295" y="472" width="610" height="30" rx="8" fill="#8f5327" stroke="#572f13" stroke-width="3" />
+              <rect x="325" y="502" width="44" height="122" fill="#6b3b19" /><rect x="831" y="502" width="44" height="122" fill="#6b3b19" />
+              <rect x="369" y="502" width="462" height="92" fill="#7d4720" />
+              <rect x="372" y="424" width="110" height="48" rx="10" fill="#2e3b4e" /><text x="427" y="458" text-anchor="middle" font-size="30">☎️</text>
               <rect x="520" y="440" width="160" height="32" rx="6" fill="#fffdf5" stroke="#c9921a" stroke-width="3" />
               <text x="600" y="462" text-anchor="middle" fill="#3a1c0d" font-size="16" font-weight="800">Besichtigung</text>
-              <text x="770" y="462" text-anchor="middle" font-size="42">🔑</text>
+              <text x="760" y="462" text-anchor="middle" font-size="42">🔑</text>
             </g>
+            <g transform="translate(115, 444) scale(0.58)"><g class="cameo-bob" filter="url(#cameoCut)"><use href="#char-hakim" /></g></g>
+            <g transform="translate(945, 444) scale(0.58)"><g class="cameo-bob" filter="url(#cameoCut)"><use href="#char-alexander" /></g></g>
           </svg>
         </div>
       </section>
@@ -974,10 +866,7 @@
               <polygon points="510,540 690,540 740,664 460,664" fill="#dfd2b8" />
               <line x1="600" y1="538" x2="600" y2="692" stroke="#b89f76" stroke-width="4" />
             </g>
-            <g filter="url(#softShadow)">
-              <polygon points="110,540 90,68 1110,68 1090,540" fill="#bce6fc" stroke="#ffffff" stroke-width="6" />
-              <circle cx="990" cy="142" r="52" fill="#ffd966" />
-            </g>
+            <g filter="url(#softShadow)"><polygon points="110,540 90,68 1110,68 1090,540" fill="#bce6fc" stroke="#ffffff" stroke-width="6" /><circle cx="990" cy="142" r="52" fill="#ffd966" /></g>
             <g filter="url(#paperCut)">
               <path d="M 188 552 Q 174 430 205 322" stroke="#7c4f2b" stroke-width="18" fill="none" stroke-linecap="round" />
               <path d="M 205 322 Q 124 295 102 346 M 205 322 Q 168 250 225 245 M 205 322 Q 280 284 300 336" stroke="#3c8a47" stroke-width="18" fill="none" stroke-linecap="round" />
@@ -987,23 +876,19 @@
             <g filter="url(#paperCut)">
               <rect x="278" y="210" width="644" height="335" rx="8" fill="#fff7e8" stroke="#7d4a28" stroke-width="4" />
               <polygon points="244,218 600,86 956,218" fill="#9c3224" stroke="#f5c542" stroke-width="4" />
-              <rect x="448" y="232" width="304" height="106" rx="6" fill="#d9eef8" stroke="#7d4a28" stroke-width="4" />
-              <rect x="448" y="310" width="304" height="28" fill="#8a5a32" />
-              <rect x="312" y="246" width="96" height="82" rx="6" fill="#ffe28a" stroke="#7d4a28" stroke-width="4" />
-              <rect x="792" y="246" width="96" height="82" rx="6" fill="#ffe28a" stroke="#7d4a28" stroke-width="4" />
-              <rect x="312" y="392" width="128" height="96" rx="6" fill="#ffe28a" stroke="#7d4a28" stroke-width="4" />
-              <rect x="760" y="392" width="128" height="96" rx="6" fill="#ffe28a" stroke="#7d4a28" stroke-width="4" />
-              <path d="M 544 545 L 544 412 A 56 56 0 0 1 656 412 L 656 545 Z" fill="#6b3418" stroke="#f5c542" stroke-width="4" />
-              <line x1="600" y1="360" x2="600" y2="545" stroke="#f5c542" stroke-width="3" />
-              <g transform="translate(815, 118) rotate(8)">
-                <rect width="190" height="58" rx="14" fill="#d92b2b" stroke="#ffffff" stroke-width="4" />
-                <text x="95" y="38" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="27" font-weight="700">Zu teuer!</text>
-              </g>
+              <rect x="448" y="232" width="304" height="106" rx="6" fill="#d9eef8" stroke="#7d4a28" stroke-width="4" /><rect x="448" y="310" width="304" height="28" fill="#8a5a32" />
+              <rect x="312" y="246" width="96" height="82" rx="6" fill="#ffe28a" stroke="#7d4a28" stroke-width="4" /><rect x="792" y="246" width="96" height="82" rx="6" fill="#ffe28a" stroke="#7d4a28" stroke-width="4" />
+              <rect x="312" y="392" width="128" height="96" rx="6" fill="#ffe28a" stroke="#7d4a28" stroke-width="4" /><rect x="760" y="392" width="128" height="96" rx="6" fill="#ffe28a" stroke="#7d4a28" stroke-width="4" />
+              <path d="M 544 545 L 544 412 A 56 56 0 0 1 656 412 L 656 545 Z" fill="#6b3418" stroke="#f5c542" stroke-width="4" /><line x1="600" y1="360" x2="600" y2="545" stroke="#f5c542" stroke-width="3" />
+              <g transform="translate(815, 118) rotate(8)"><rect width="190" height="58" rx="14" fill="#d92b2b" stroke="#ffffff" stroke-width="4" /><text x="95" y="38" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="27" font-weight="700">Zu teuer!</text></g>
             </g>
+            <g transform="translate(115, 392) scale(0.50)"><g class="cameo-bob" filter="url(#cameoCut)"><use href="#char-alexander" /></g></g>
+            <g transform="translate(205, 392) scale(0.50)"><g class="cameo-bob" filter="url(#cameoCut)"><use href="#char-elka" /></g></g>
+            <g transform="translate(918, 392) scale(0.50)"><g class="cameo-bob" filter="url(#cameoCut)"><use href="#char-martina" /></g></g>
             <g filter="url(#paperCut)">
               <rect x="148" y="562" width="904" height="92" rx="18" fill="#fffdf6" stroke="#9c3224" stroke-width="5" />
               <text x="600" y="601" text-anchor="middle" fill="#9c3224" font-family="Fredoka, sans-serif" font-size="28" font-weight="700">1. Reihenhaus · 180 m² · RM 2.500 / Monat</text>
-              <text x="600" y="636" text-anchor="middle" fill="#462b1c" font-family="Nunito, sans-serif" font-size="22" font-weight="800">4 Schlafzimmer · 1 Wohnzimmer · 1 Küche · 2 Badezimmer</text>
+              <text x="600" y="636" text-anchor="middle" fill="#462b1c" font-size="22" font-weight="800">4 Schlafzimmer · 1 Wohnzimmer · 1 Küche · 2 Badezimmer</text>
             </g>
           </svg>
         </div>
@@ -1019,37 +904,27 @@
               <polygon points="115,540 1085,540 1138,664 62,664" fill="#82b872" />
               <line x1="600" y1="538" x2="600" y2="692" stroke="#b89f76" stroke-width="4" />
             </g>
-            <g filter="url(#softShadow)">
-              <polygon points="110,540 90,68 1110,68 1090,540" fill="#d9eaf5" stroke="#ffffff" stroke-width="6" />
-            </g>
+            <g filter="url(#softShadow)"><polygon points="110,540 90,68 1110,68 1090,540" fill="#d9eaf5" stroke="#ffffff" stroke-width="6" /></g>
             <g filter="url(#paperCut)" class="float-slow">
               <path d="M 190 164 Q 190 132 230 132 Q 250 106 290 118 Q 324 118 332 146 Q 354 150 348 172 L 190 172 Z" fill="#ffffff" />
               <path d="M 800 156 Q 800 128 836 128 Q 854 104 892 116 Q 922 116 928 142 Q 948 146 942 166 L 800 166 Z" fill="#ffffff" />
             </g>
-            <g filter="url(#paperCut)">
-              <rect x="206" y="375" width="38" height="170" rx="8" fill="#7c4d2b" />
-              <circle cx="225" cy="312" r="96" fill="#4f9954" /><circle cx="162" cy="346" r="64" fill="#5fb064" /><circle cx="288" cy="346" r="64" fill="#448749" />
-            </g>
-            <g filter="url(#paperCut)">
-              <rect x="850" y="458" width="185" height="22" rx="6" fill="#a86834" stroke="#6b3e19" stroke-width="3" />
-              <rect x="850" y="492" width="185" height="18" rx="5" fill="#945828" stroke="#6b3e19" stroke-width="3" />
-              <rect x="872" y="458" width="16" height="92" fill="#6b3e19" /><rect x="998" y="458" width="16" height="92" fill="#6b3e19" />
-            </g>
+            <g filter="url(#paperCut)"><rect x="206" y="375" width="38" height="170" rx="8" fill="#7c4d2b" /><circle cx="225" cy="312" r="96" fill="#4f9954" /><circle cx="162" cy="346" r="64" fill="#5fb064" /><circle cx="288" cy="346" r="64" fill="#448749" /></g>
+            <g filter="url(#paperCut)"><rect x="850" y="458" width="185" height="22" rx="6" fill="#a86834" stroke="#6b3e19" stroke-width="3" /><rect x="850" y="492" width="185" height="18" rx="5" fill="#945828" stroke="#6b3e19" stroke-width="3" /><rect x="872" y="458" width="16" height="92" fill="#6b3e19" /><rect x="998" y="458" width="16" height="92" fill="#6b3e19" /></g>
             <g filter="url(#paperCut)">
               <rect x="405" y="328" width="390" height="218" rx="8" fill="#f7f2e8" stroke="#53758c" stroke-width="4" />
               <polygon points="372,334 600,210 828,334" fill="#53758c" stroke="#d9eaf5" stroke-width="4" />
-              <rect x="440" y="378" width="96" height="86" rx="6" fill="#b8dff5" stroke="#53758c" stroke-width="4" />
-              <rect x="664" y="378" width="96" height="86" rx="6" fill="#b8dff5" stroke="#53758c" stroke-width="4" />
+              <rect x="440" y="378" width="96" height="86" rx="6" fill="#b8dff5" stroke="#53758c" stroke-width="4" /><rect x="664" y="378" width="96" height="86" rx="6" fill="#b8dff5" stroke="#53758c" stroke-width="4" />
               <rect x="562" y="416" width="76" height="130" rx="6" fill="#7c5233" stroke="#53758c" stroke-width="3" />
-              <g transform="translate(650, 152) rotate(5)">
-                <rect width="290" height="58" rx="14" fill="#e6951d" stroke="#ffffff" stroke-width="4" />
-                <text x="145" y="38" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="24" font-weight="700">Billig, aber zu klein</text>
-              </g>
+              <g transform="translate(650, 152) rotate(5)"><rect width="290" height="58" rx="14" fill="#e6951d" stroke="#ffffff" stroke-width="4" /><text x="145" y="38" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="24" font-weight="700">Billig, aber zu klein</text></g>
             </g>
+            <g transform="translate(248, 392) scale(0.50)"><g class="cameo-bob" filter="url(#cameoCut)"><use href="#char-alexander" /></g></g>
+            <g transform="translate(330, 392) scale(0.50)"><g class="cameo-bob" filter="url(#cameoCut)"><use href="#char-martina" /></g></g>
+            <g transform="translate(882, 390) scale(0.50)"><g class="cameo-bob" filter="url(#cameoCut)"><use href="#char-elka" /></g></g>
             <g filter="url(#paperCut)">
               <rect x="148" y="562" width="904" height="92" rx="18" fill="#fffdf6" stroke="#53758c" stroke-width="5" />
               <text x="600" y="601" text-anchor="middle" fill="#3a596e" font-family="Fredoka, sans-serif" font-size="28" font-weight="700">2. Reihenhaus · 80 m² · RM 900 / Monat</text>
-              <text x="600" y="636" text-anchor="middle" fill="#462b1c" font-family="Nunito, sans-serif" font-size="22" font-weight="800">2 Schlafzimmer · 1 Wohnzimmer · 1 Küche · 1 Badezimmer</text>
+              <text x="600" y="636" text-anchor="middle" fill="#462b1c" font-size="22" font-weight="800">2 Schlafzimmer · 1 Wohnzimmer · 1 Küche · 1 Badezimmer</text>
             </g>
           </svg>
         </div>
@@ -1065,46 +940,40 @@
               <polygon points="115,540 1085,540 1138,664 62,664" fill="#70bd64" />
               <line x1="600" y1="538" x2="600" y2="692" stroke="#b89f76" stroke-width="4" />
             </g>
-            <g filter="url(#softShadow)">
-              <polygon points="110,540 90,68 1110,68 1090,540" fill="#c7ecff" stroke="#ffffff" stroke-width="6" />
-              <circle cx="195" cy="145" r="52" fill="#ffd952" />
-            </g>
+            <g filter="url(#softShadow)"><polygon points="110,540 90,68 1110,68 1090,540" fill="#c7ecff" stroke="#ffffff" stroke-width="6" /><circle cx="195" cy="145" r="52" fill="#ffd952" /></g>
             <g filter="url(#paperCut)">
               <rect x="112" y="324" width="212" height="218" rx="8" fill="#fff6e0" stroke="#2c7a5b" stroke-width="4" />
               <rect x="104" y="294" width="228" height="44" rx="8" fill="#2c7a5b" />
               <text x="218" y="324" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="22" font-weight="700">SUPERMARKT</text>
               <rect x="134" y="366" width="168" height="82" rx="6" fill="#bce6fa" stroke="#2c7a5b" stroke-width="3" />
-              <text x="218" y="422" text-anchor="middle" font-size="42">🛒</text>
-              <rect x="182" y="462" width="72" height="80" fill="#2c7a5b" />
+              <text x="218" y="422" text-anchor="middle" font-size="42">🛒</text><rect x="182" y="462" width="72" height="80" fill="#2c7a5b" />
             </g>
             <g filter="url(#paperCut)">
               <rect x="876" y="336" width="212" height="206" rx="8" fill="#fff4e4" stroke="#8f4b28" stroke-width="4" />
               <path d="M 866 340 L 1098 340 L 1084 296 L 880 296 Z" fill="#c7432e" />
               <text x="982" y="328" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="24" font-weight="700">CAFÉ ☕</text>
-              <rect x="900" y="368" width="164" height="80" rx="6" fill="#ffe6a8" stroke="#8f4b28" stroke-width="3" />
-              <rect x="946" y="462" width="72" height="80" fill="#7c3e20" />
+              <rect x="900" y="368" width="164" height="80" rx="6" fill="#ffe6a8" stroke="#8f4b28" stroke-width="3" /><rect x="946" y="462" width="72" height="80" fill="#7c3e20" />
             </g>
             <g filter="url(#paperCut)">
               <rect x="364" y="218" width="472" height="328" rx="8" fill="#fff9eb" stroke="#7d4a26" stroke-width="4" />
               <polygon points="332,226 600,98 868,226" fill="#2c7a5b" stroke="#f5c542" stroke-width="4" />
               <rect x="442" y="138" width="316" height="44" rx="22" fill="#f5c542" stroke="#7c4618" stroke-width="3" />
               <text x="600" y="168" text-anchor="middle" fill="#2b0f18" font-family="Fredoka, sans-serif" font-size="23" font-weight="700">★ Alexanders Wahl ★</text>
-              <rect x="396" y="250" width="110" height="86" rx="6" fill="#ffe28a" stroke="#7d4a26" stroke-width="3.5" />
-              <rect x="545" y="250" width="110" height="86" rx="6" fill="#ffe28a" stroke="#7d4a26" stroke-width="3.5" />
-              <rect x="694" y="250" width="110" height="86" rx="6" fill="#ffe28a" stroke="#7d4a26" stroke-width="3.5" />
+              <rect x="396" y="250" width="110" height="86" rx="6" fill="#ffe28a" stroke="#7d4a26" stroke-width="3.5" /><rect x="545" y="250" width="110" height="86" rx="6" fill="#ffe28a" stroke="#7d4a26" stroke-width="3.5" /><rect x="694" y="250" width="110" height="86" rx="6" fill="#ffe28a" stroke="#7d4a26" stroke-width="3.5" />
               <path d="M 412 546 L 412 418 A 48 48 0 0 1 508 418 L 508 546 Z" fill="#6e3619" stroke="#f5c542" stroke-width="4" />
               <rect x="545" y="382" width="260" height="122" rx="8" fill="#fff2cc" stroke="#7d4a26" stroke-width="4" />
-              <rect x="568" y="402" width="54" height="96" rx="5" fill="#d9eef7" stroke="#4a6c80" stroke-width="3" />
-              <line x1="568" y1="436" x2="622" y2="436" stroke="#4a6c80" stroke-width="3" />
+              <rect x="568" y="402" width="54" height="96" rx="5" fill="#d9eef7" stroke="#4a6c80" stroke-width="3" /><line x1="568" y1="436" x2="622" y2="436" stroke="#4a6c80" stroke-width="3" />
               <text x="595" y="492" text-anchor="middle" fill="#233747" font-size="11" font-weight="900">Kühlschrank</text>
-              <rect x="650" y="424" width="134" height="74" rx="5" fill="#eef4f7" stroke="#4a6c80" stroke-width="3" />
-              <rect x="668" y="446" width="98" height="40" rx="4" fill="#3a4c59" />
+              <rect x="650" y="424" width="134" height="74" rx="5" fill="#eef4f7" stroke="#4a6c80" stroke-width="3" /><rect x="668" y="446" width="98" height="40" rx="4" fill="#3a4c59" />
               <text x="717" y="416" text-anchor="middle" fill="#233747" font-size="12" font-weight="900">Küche + Herd</text>
             </g>
+            <g transform="translate(278, 396) scale(0.49)"><g class="cameo-bob" filter="url(#cameoCut)"><use href="#char-alexander" /></g></g>
+            <g transform="translate(356, 396) scale(0.49)"><g class="cameo-bob" filter="url(#cameoCut)"><use href="#char-elka" /></g></g>
+            <g transform="translate(796, 396) scale(0.49)"><g class="cameo-bob" filter="url(#cameoCut)"><use href="#char-martina" /></g></g>
             <g filter="url(#paperCut)">
               <rect x="122" y="562" width="956" height="92" rx="18" fill="#fffdf6" stroke="#2c7a5b" stroke-width="5" />
               <text x="600" y="601" text-anchor="middle" fill="#216148" font-family="Fredoka, sans-serif" font-size="27" font-weight="700">3. Reihenhaus ★ · 120 m² · RM 1.500 / Monat · Ruhige Umgebung</text>
-              <text x="600" y="636" text-anchor="middle" fill="#462b1c" font-family="Nunito, sans-serif" font-size="21" font-weight="800">3 Schlafzimmer (15 m²) · 2 Badezimmer · Kühlschrank &amp; Herd · Supermarkt &amp; Café</text>
+              <text x="600" y="636" text-anchor="middle" fill="#462b1c" font-size="21" font-weight="800">3 Schlafzimmer (15 m²) · 2 Badezimmer · Kühlschrank &amp; Herd · Supermarkt &amp; Café</text>
             </g>
           </svg>
         </div>
@@ -1125,67 +994,18 @@
               <rect x="295" y="88" width="610" height="58" rx="14" fill="#8f3650" stroke="#f5c542" stroke-width="4" />
               <text x="600" y="127" text-anchor="middle" fill="#fff9ec" font-family="Cinzel, serif" font-size="28" font-weight="800">AMIRAHS MÖBELHAUS</text>
             </g>
-            <g class="furn-item" data-item-sfx="wood" data-label="2 Kleiderschränke (Wardrobes)" filter="url(#paperCut)">
-              <rect x="130" y="192" width="128" height="190" rx="8" fill="#a86838" stroke="#663918" stroke-width="4" />
-              <line x1="194" y1="192" x2="194" y2="382" stroke="#663918" stroke-width="4" />
-              <circle cx="182" cy="288" r="5" fill="#f5c542" /><circle cx="206" cy="288" r="5" fill="#f5c542" />
-              <text x="194" y="406" text-anchor="middle" fill="#462510" font-size="16" font-weight="900">Kleiderschränke</text>
-            </g>
-            <g class="furn-item" data-item-sfx="drawer" data-label="1 Kommode (Dresser)" filter="url(#paperCut)">
-              <rect x="282" y="276" width="124" height="106" rx="8" fill="#c7844c" stroke="#70431d" stroke-width="4" />
-              <line x1="282" y1="312" x2="406" y2="312" stroke="#70431d" stroke-width="3" />
-              <line x1="282" y1="348" x2="406" y2="348" stroke="#70431d" stroke-width="3" />
-              <text x="344" y="406" text-anchor="middle" fill="#462510" font-size="16" font-weight="900">Kommode</text>
-            </g>
-            <g class="furn-item" data-item-sfx="bed" data-label="3 Betten · Das Bett kostet RM 800!" filter="url(#paperCut)">
-              <rect x="430" y="264" width="210" height="118" rx="10" fill="#7c4522" stroke="#4f2810" stroke-width="4" />
-              <rect x="442" y="294" width="186" height="72" rx="8" fill="#3a89b5" />
-              <rect x="454" y="276" width="72" height="28" rx="8" fill="#ffffff" />
-              <rect x="540" y="276" width="72" height="28" rx="8" fill="#ffffff" />
-              <rect x="486" y="232" width="98" height="28" rx="14" fill="#f5c542" />
-              <text x="535" y="251" text-anchor="middle" fill="#2b0f18" font-size="15" font-weight="900">RM 800</text>
-              <text x="535" y="406" text-anchor="middle" fill="#462510" font-size="16" font-weight="900">Bett (3x)</text>
-            </g>
-            <g class="furn-item" data-item-sfx="tv" data-label="Der Fernseher (New TV)" filter="url(#paperCut)">
-              <rect x="676" y="216" width="194" height="118" rx="10" fill="#25303d" stroke="#141a21" stroke-width="4" />
-              <rect x="688" y="228" width="170" height="92" rx="4" fill="#5bc0eb" />
-              <rect x="752" y="334" width="42" height="22" fill="#25303d" />
-              <rect x="722" y="356" width="102" height="12" rx="6" fill="#25303d" />
-              <text x="773" y="394" text-anchor="middle" fill="#462510" font-size="16" font-weight="900">Fernseher</text>
-            </g>
-            <g class="furn-item" data-item-sfx="washer" data-label="Die Waschmaschine (Washing Machine)" filter="url(#paperCut)">
-              <rect x="910" y="238" width="142" height="146" rx="10" fill="#f0f6fa" stroke="#53758c" stroke-width="4" />
-              <rect x="926" y="252" width="110" height="20" rx="4" fill="#c9dce8" />
-              <circle cx="981" cy="326" r="40" fill="#89c9e8" stroke="#53758c" stroke-width="6" />
-              <text x="981" y="408" text-anchor="middle" fill="#462510" font-size="16" font-weight="900">Waschmaschine</text>
-            </g>
-            <g class="furn-item" data-item-sfx="fabric" data-label="Der Teppich (Cozy Rug)" filter="url(#paperCut)">
-              <polygon points="355,542 845,542 885,590 315,590" fill="#c44536" stroke="#f5c542" stroke-width="4" />
-              <text x="600" y="574" text-anchor="middle" fill="#fff6e0" font-size="17" font-weight="900">Teppich</text>
-            </g>
-            <g class="furn-item" data-item-sfx="cushion" data-label="Das Sofa (Living Room Sofa)" filter="url(#paperCut)">
-              <rect x="148" y="456" width="234" height="84" rx="14" fill="#9c4527" stroke="#592210" stroke-width="4" />
-              <rect x="132" y="484" width="32" height="62" rx="10" fill="#7d321a" stroke="#592210" stroke-width="4" />
-              <rect x="366" y="484" width="32" height="62" rx="10" fill="#7d321a" stroke="#592210" stroke-width="4" />
-              <rect x="172" y="472" width="46" height="32" rx="8" fill="#f5c542" /><rect x="312" y="472" width="46" height="32" rx="8" fill="#f5c542" />
-              <text x="265" y="566" text-anchor="middle" fill="#3a190d" font-size="17" font-weight="900">Sofa</text>
-            </g>
-            <g class="furn-item" data-item-sfx="wood" data-label="Der Esstisch (Dining Table)" filter="url(#paperCut)">
-              <rect x="466" y="468" width="246" height="24" rx="6" fill="#8f5327" stroke="#522c12" stroke-width="4" />
-              <rect x="488" y="492" width="18" height="62" fill="#6b3b19" /><rect x="672" y="492" width="18" height="62" fill="#6b3b19" />
-              <text x="589" y="534" text-anchor="middle" fill="#462510" font-size="17" font-weight="900">Esstisch</text>
-            </g>
-            <g class="furn-item" data-item-sfx="chair" data-label="Ergonomischer Bürostuhl (Office Chair)" filter="url(#paperCut)">
-              <rect x="860" y="424" width="84" height="72" rx="16" fill="#2c6e58" stroke="#184234" stroke-width="4" />
-              <rect x="846" y="494" width="112" height="20" rx="8" fill="#235745" stroke="#184234" stroke-width="4" />
-              <rect x="896" y="514" width="12" height="34" fill="#333" />
-              <line x1="864" y1="548" x2="940" y2="548" stroke="#333" stroke-width="7" stroke-linecap="round" />
-              <text x="902" y="572" text-anchor="middle" fill="#3a190d" font-size="17" font-weight="900">Bürostuhl</text>
-            </g>
-            <g class="checkout-banner" id="checkoutBanner" filter="url(#paperCut)">
-              <rect x="290" y="602" width="620" height="58" rx="29" fill="#f5c542" stroke="#6b3b19" stroke-width="4" />
-              <text x="600" y="639" text-anchor="middle" fill="#2b0f18" font-family="Fredoka, sans-serif" font-size="27" font-weight="700">Alles zusammen: RM 4.500 · Klick zum Bezahlen! 🛍️</text>
-            </g>
+            <g class="furn-item" data-item-sfx="wood" data-label="2 Kleiderschränke (Wardrobes)" filter="url(#paperCut)"><rect x="130" y="192" width="128" height="190" rx="8" fill="#a86838" stroke="#663918" stroke-width="4" /><line x1="194" y1="192" x2="194" y2="382" stroke="#663918" stroke-width="4" /><circle cx="182" cy="288" r="5" fill="#f5c542" /><circle cx="206" cy="288" r="5" fill="#f5c542" /><text x="194" y="406" text-anchor="middle" fill="#462510" font-size="16" font-weight="900">Kleiderschränke</text></g>
+            <g class="furn-item" data-item-sfx="drawer" data-label="1 Kommode (Dresser)" filter="url(#paperCut)"><rect x="282" y="276" width="124" height="106" rx="8" fill="#c7844c" stroke="#70431d" stroke-width="4" /><line x1="282" y1="312" x2="406" y2="312" stroke="#70431d" stroke-width="3" /><line x1="282" y1="348" x2="406" y2="348" stroke="#70431d" stroke-width="3" /><text x="344" y="406" text-anchor="middle" fill="#462510" font-size="16" font-weight="900">Kommode</text></g>
+            <g class="furn-item" data-item-sfx="bed" data-label="3 Betten · Das Bett kostet RM 800!" filter="url(#paperCut)"><rect x="430" y="264" width="210" height="118" rx="10" fill="#7c4522" stroke="#4f2810" stroke-width="4" /><rect x="442" y="294" width="186" height="72" rx="8" fill="#3a89b5" /><rect x="454" y="276" width="72" height="28" rx="8" fill="#ffffff" /><rect x="540" y="276" width="72" height="28" rx="8" fill="#ffffff" /><rect x="486" y="232" width="98" height="28" rx="14" fill="#f5c542" /><text x="535" y="251" text-anchor="middle" fill="#2b0f18" font-size="15" font-weight="900">RM 800</text><text x="535" y="406" text-anchor="middle" fill="#462510" font-size="16" font-weight="900">Bett (3x)</text></g>
+            <g class="furn-item" data-item-sfx="tv" data-label="Der Fernseher (New TV)" filter="url(#paperCut)"><rect x="676" y="216" width="194" height="118" rx="10" fill="#25303d" stroke="#141a21" stroke-width="4" /><rect x="688" y="228" width="170" height="92" rx="4" fill="#5bc0eb" /><rect x="752" y="334" width="42" height="22" fill="#25303d" /><rect x="722" y="356" width="102" height="12" rx="6" fill="#25303d" /><text x="773" y="394" text-anchor="middle" fill="#462510" font-size="16" font-weight="900">Fernseher</text></g>
+            <g class="furn-item" data-item-sfx="washer" data-label="Die Waschmaschine (Washing Machine)" filter="url(#paperCut)"><rect x="910" y="238" width="142" height="146" rx="10" fill="#f0f6fa" stroke="#53758c" stroke-width="4" /><rect x="926" y="252" width="110" height="20" rx="4" fill="#c9dce8" /><circle cx="981" cy="326" r="40" fill="#89c9e8" stroke="#53758c" stroke-width="6" /><text x="981" y="408" text-anchor="middle" fill="#462510" font-size="16" font-weight="900">Waschmaschine</text></g>
+            <g class="furn-item" data-item-sfx="fabric" data-label="Der Teppich (Cozy Rug)" filter="url(#paperCut)"><polygon points="355,542 845,542 885,590 315,590" fill="#c44536" stroke="#f5c542" stroke-width="4" /><text x="600" y="574" text-anchor="middle" fill="#fff6e0" font-size="17" font-weight="900">Teppich</text></g>
+            <g class="furn-item" data-item-sfx="cushion" data-label="Das Sofa (Living Room Sofa)" filter="url(#paperCut)"><rect x="148" y="456" width="234" height="84" rx="14" fill="#9c4527" stroke="#592210" stroke-width="4" /><rect x="132" y="484" width="32" height="62" rx="10" fill="#7d321a" stroke="#592210" stroke-width="4" /><rect x="366" y="484" width="32" height="62" rx="10" fill="#7d321a" stroke="#592210" stroke-width="4" /><rect x="172" y="472" width="46" height="32" rx="8" fill="#f5c542" /><rect x="312" y="472" width="46" height="32" rx="8" fill="#f5c542" /><text x="265" y="566" text-anchor="middle" fill="#3a190d" font-size="17" font-weight="900">Sofa</text></g>
+            <g class="furn-item" data-item-sfx="wood" data-label="Der Esstisch (Dining Table)" filter="url(#paperCut)"><rect x="466" y="468" width="246" height="24" rx="6" fill="#8f5327" stroke="#522c12" stroke-width="4" /><rect x="488" y="492" width="18" height="62" fill="#6b3b19" /><rect x="672" y="492" width="18" height="62" fill="#6b3b19" /><text x="589" y="534" text-anchor="middle" fill="#462510" font-size="17" font-weight="900">Esstisch</text></g>
+            <g class="furn-item" data-item-sfx="chair" data-label="Ergonomischer Bürostuhl (Office Chair)" filter="url(#paperCut)"><rect x="860" y="424" width="84" height="72" rx="16" fill="#2c6e58" stroke="#184234" stroke-width="4" /><rect x="846" y="494" width="112" height="20" rx="8" fill="#235745" stroke="#184234" stroke-width="4" /><rect x="896" y="514" width="12" height="34" fill="#333" /><line x1="864" y1="548" x2="940" y2="548" stroke="#333" stroke-width="7" stroke-linecap="round" /><text x="902" y="572" text-anchor="middle" fill="#3a190d" font-size="17" font-weight="900">Bürostuhl</text></g>
+            <g transform="translate(56, 514) scale(0.46)" pointer-events="none"><g class="cameo-bob" filter="url(#cameoCut)"><use href="#char-alexander" /></g></g>
+            <g transform="translate(1030, 514) scale(0.46)" pointer-events="none"><g class="cameo-bob" filter="url(#cameoCut)"><use href="#char-elka" /></g></g>
+            <g class="checkout-banner" id="checkoutBanner" filter="url(#paperCut)"><rect x="290" y="602" width="620" height="58" rx="29" fill="#f5c542" stroke="#6b3b19" stroke-width="4" /><text x="600" y="639" text-anchor="middle" fill="#2b0f18" font-family="Fredoka, sans-serif" font-size="27" font-weight="700">Alles zusammen: RM 4.500 · Klick zum Bezahlen! 🛍️</text></g>
           </svg>
         </div>
       </section>
@@ -1202,42 +1022,32 @@
             </g>
             <g filter="url(#softShadow)">
               <polygon points="110,540 90,68 1110,68 1090,540" fill="#261b47" stroke="#ffffff" stroke-width="6" />
-              <circle cx="195" cy="145" r="5" fill="#ffe58f" /><circle cx="330" cy="115" r="4" fill="#ffffff" />
-              <circle cx="860" cy="128" r="5" fill="#ffe58f" /><circle cx="1010" cy="160" r="4" fill="#ffffff" />
-              <circle cx="940" cy="215" r="3.5" fill="#ffe58f" />
+              <circle cx="195" cy="145" r="5" fill="#ffe58f" /><circle cx="330" cy="115" r="4" fill="#ffffff" /><circle cx="860" cy="128" r="5" fill="#ffe58f" /><circle cx="1010" cy="160" r="4" fill="#ffffff" /><circle cx="940" cy="215" r="3.5" fill="#ffe58f" />
             </g>
             <g filter="url(#softShadow)">
               <path d="M 102 150 Q 600 250 1098 150" fill="none" stroke="#f5c542" stroke-width="4" />
-              <polygon points="180,165 224,175 196,216" fill="#e0432b" />
-              <polygon points="295,186 340,192 314,234" fill="#f5c542" />
-              <polygon points="415,198 460,202 436,244" fill="#2c9c74" />
-              <polygon points="740,202 785,198 764,244" fill="#3a89b5" />
-              <polygon points="860,192 905,186 886,234" fill="#f5c542" />
-              <polygon points="976,175 1020,165 1004,216" fill="#e0432b" />
+              <polygon points="180,165 224,175 196,216" fill="#e0432b" /><polygon points="295,186 340,192 314,234" fill="#f5c542" /><polygon points="415,198 460,202 436,244" fill="#2c9c74" />
+              <polygon points="740,202 785,198 764,244" fill="#3a89b5" /><polygon points="860,192 905,186 886,234" fill="#f5c542" /><polygon points="976,175 1020,165 1004,216" fill="#e0432b" />
             </g>
             <g filter="url(#paperCut)">
-              <rect x="335" y="268" width="530" height="278" rx="10" fill="#fff7e3" stroke="#7d4a26" stroke-width="4" />
-              <polygon points="298,276 600,140 902,276" fill="#a83524" stroke="#f5c542" stroke-width="4" />
-              <rect x="380" y="314" width="110" height="90" rx="8" fill="#ffe27a" stroke="#7d4a26" stroke-width="4" />
-              <rect x="710" y="314" width="110" height="90" rx="8" fill="#ffe27a" stroke="#7d4a26" stroke-width="4" />
-              <path d="M 548 546 L 548 410 A 52 52 0 0 1 652 410 L 652 546 Z" fill="#6e3619" stroke="#f5c542" stroke-width="4" />
-              <rect x="218" y="370" width="8" height="176" fill="#e8dcc4" />
-              <rect x="226" y="376" width="76" height="46" fill="#1a1a1a" />
-              <rect x="226" y="391" width="76" height="16" fill="#dd0000" />
-              <rect x="226" y="407" width="76" height="15" fill="#ffce00" />
-              <rect x="974" y="370" width="8" height="176" fill="#e8dcc4" />
-              <rect x="898" y="376" width="76" height="46" fill="#ffffff" />
-              <rect x="898" y="376" width="76" height="8" fill="#cc0001" /><rect x="898" y="392" width="76" height="8" fill="#cc0001" /><rect x="898" y="408" width="76" height="8" fill="#cc0001" />
-              <rect x="898" y="376" width="38" height="24" fill="#010066" /><circle cx="914" cy="388" r="7" fill="#ffcc00" />
+              <rect x="360" y="268" width="480" height="278" rx="10" fill="#fff7e3" stroke="#7d4a26" stroke-width="4" />
+              <polygon points="325,276 600,146 875,276" fill="#a83524" stroke="#f5c542" stroke-width="4" />
+              <rect x="400" y="314" width="102" height="86" rx="8" fill="#ffe27a" stroke="#7d4a26" stroke-width="4" /><rect x="698" y="314" width="102" height="86" rx="8" fill="#ffe27a" stroke="#7d4a26" stroke-width="4" />
+              <path d="M 550 546 L 550 412 A 50 50 0 0 1 650 412 L 650 546 Z" fill="#6e3619" stroke="#f5c542" stroke-width="4" />
+              <rect x="435" y="446" width="56" height="34" fill="#1a1a1a" /><rect x="435" y="457" width="56" height="12" fill="#dd0000" /><rect x="435" y="469" width="56" height="11" fill="#ffce00" />
+              <rect x="709" y="446" width="56" height="34" fill="#ffffff" /><rect x="709" y="446" width="56" height="6" fill="#cc0001" /><rect x="709" y="458" width="56" height="6" fill="#cc0001" /><rect x="709" y="470" width="56" height="6" fill="#cc0001" />
+              <rect x="709" y="446" width="28" height="18" fill="#010066" /><circle cx="721" cy="455" r="5" fill="#ffcc00" />
             </g>
-            <g filter="url(#paperCut)" class="float-slow">
-              <rect x="330" y="96" width="540" height="72" rx="36" fill="#f5c542" stroke="#ffffff" stroke-width="4" />
-              <text x="600" y="144" text-anchor="middle" fill="#2b0f18" font-family="Cinzel, serif" font-size="38" font-weight="800">VIELEN DANK!</text>
-            </g>
+            <!-- ALL 4 CELEBRATING -->
+            <g transform="translate(88, 376) scale(0.56)"><g class="cameo-bob" filter="url(#cameoCut)"><use href="#char-alexander" /></g></g>
+            <g transform="translate(216, 376) scale(0.56)"><g class="cameo-bob" filter="url(#cameoCut)"><use href="#char-hakim" /></g></g>
+            <g transform="translate(848, 376) scale(0.56)"><g class="cameo-bob" filter="url(#cameoCut)"><use href="#char-martina" /></g></g>
+            <g transform="translate(972, 376) scale(0.56)"><g class="cameo-bob" filter="url(#cameoCut)"><use href="#char-elka" /></g></g>
+            <g filter="url(#paperCut)" class="float-slow"><rect x="330" y="90" width="540" height="72" rx="36" fill="#f5c542" stroke="#ffffff" stroke-width="4" /><text x="600" y="138" text-anchor="middle" fill="#2b0f18" font-family="Cinzel, serif" font-size="38" font-weight="800">VIELEN DANK!</text></g>
             <g filter="url(#paperCut)">
               <rect x="210" y="568" width="780" height="82" rx="18" fill="#fffdf6" stroke="#f5c542" stroke-width="5" />
               <text x="600" y="606" text-anchor="middle" fill="#2b0f18" font-family="Fredoka, sans-serif" font-size="28" font-weight="700">Willkommen zu Hause in Malaysia! 🇩🇪 ❤️ 🇲🇾</text>
-              <text x="600" y="636" text-anchor="middle" fill="#7c2838" font-family="Nunito, sans-serif" font-size="18" font-weight="800">UiTM TGC451 · Group 1 · Ende der Geschichte</text>
+              <text x="600" y="636" text-anchor="middle" fill="#7c2838" font-size="18" font-weight="800">UiTM TGC451 · Group 1 · Ende der Geschichte</text>
             </g>
           </svg>
         </div>
@@ -1251,7 +1061,6 @@
   <script>
     (() => {
       "use strict";
-
       const SCENES = [
         { title: "Cover · A New Home", sub: "UiTM TGC451 · Group 1", sky: "sky-cover", env: "cover", envDesc: "Warm Breeze & Soft Birds", sfx: "bookopen", sfxIcon: "📖", sfxLabel: "Buch" },
         { title: "Team · Unsere Gruppe", sub: "Vorstellen · 4 Charaktere", sky: "sky-team", env: "team", envDesc: "Real Room Applause & Friendly Chatter", sfx: "applause", sfxIcon: "👏", sfxLabel: "Applaus" },
@@ -1264,100 +1073,59 @@
         { title: "Ende · Vielen Dank!", sub: "Willkommen zu Hause!", sky: "sky-twilight", env: "ende", envDesc: "Real Applause, Night Crickets & Fireworks", sfx: "applause", sfxIcon: "👏", sfxLabel: "Applaus" }
       ];
 
-      const stageViewport = document.getElementById("stageViewport");
-      const bookRig = document.getElementById("bookRig");
-      const coverBook = document.getElementById("coverBook");
+      const $ = (id) => document.getElementById(id);
+      const stageViewport = $("stageViewport"), bookRig = $("bookRig"), coverBook = $("coverBook");
+      const pageTurnStage = $("pageTurnStage"), turningSheet = $("turningSheet");
       const sceneEls = Array.from(document.querySelectorAll(".popup-scene"));
       const scenePills = Array.from(document.querySelectorAll(".scene-pill"));
-      const prevBtn = document.getElementById("prevBtn");
-      const nextBtn = document.getElementById("nextBtn");
-      const openBookBtn = document.getElementById("openBookBtn");
-      const placeTitle = document.getElementById("placeTitle");
-      const placeSub = document.getElementById("placeSub");
-      const progressFill = document.getElementById("progressFill");
-      const contextSfxBtn = document.getElementById("contextSfxBtn");
-      const contextSfxIcon = document.getElementById("contextSfxIcon");
-      const contextSfxLabel = document.getElementById("contextSfxLabel");
-      const nowPlayingPill = document.getElementById("nowPlayingPill");
-      const checkoutBanner = document.getElementById("checkoutBanner");
-      const zoomOutBtn = document.getElementById("zoomOutBtn");
-      const zoomInBtn = document.getElementById("zoomInBtn");
-      const zoomReadout = document.getElementById("zoomReadout");
-      const zoomSlider = document.getElementById("zoomSlider");
-      const zoomSliderVal = document.getElementById("zoomSliderVal");
-      const ambienceBtn = document.getElementById("ambienceBtn");
-      const fireworksBtn = document.getElementById("fireworksBtn");
-      const mixerToggleBtn = document.getElementById("mixerToggleBtn");
-      const mixerPopover = document.getElementById("mixerPopover");
-      const mixerCloseBtn = document.getElementById("mixerCloseBtn");
-      const fullscreenBtn = document.getElementById("fullscreenBtn");
-      const propToast = document.getElementById("propToast");
-      const masterSlider = document.getElementById("masterSlider");
-      const bedSlider = document.getElementById("bedSlider");
-      const detailSlider = document.getElementById("detailSlider");
-      const sfxSlider = document.getElementById("sfxSlider");
-      const speedSlider = document.getElementById("speedSlider");
-      const masterVal = document.getElementById("masterVal");
-      const bedVal = document.getElementById("bedVal");
-      const detailVal = document.getElementById("detailVal");
-      const sfxVal = document.getElementById("sfxVal");
-      const speedVal = document.getElementById("speedVal");
-      const autoEnvToggle = document.getElementById("autoEnvToggle");
-      const autoSfxToggle = document.getElementById("autoSfxToggle");
-      const envSelect = document.getElementById("envSelect");
-      const uploadMp3Btn = document.getElementById("uploadMp3Btn");
-      const mp3FileInput = document.getElementById("mp3FileInput");
+      const prevBtn = $("prevBtn"), nextBtn = $("nextBtn"), openBookBtn = $("openBookBtn");
+      const placeTitle = $("placeTitle"), placeSub = $("placeSub"), progressFill = $("progressFill");
+      const contextSfxBtn = $("contextSfxBtn"), contextSfxIcon = $("contextSfxIcon"), contextSfxLabel = $("contextSfxLabel");
+      const nowPlayingPill = $("nowPlayingPill"), checkoutBanner = $("checkoutBanner"), propToast = $("propToast");
+      const zoomOutBtn = $("zoomOutBtn"), zoomInBtn = $("zoomInBtn"), zoomReadout = $("zoomReadout");
+      const zoomSlider = $("zoomSlider"), zoomSliderVal = $("zoomSliderVal");
+      const ambienceBtn = $("ambienceBtn"), fireworksBtn = $("fireworksBtn");
+      const mixerToggleBtn = $("mixerToggleBtn"), mixerPopover = $("mixerPopover"), mixerCloseBtn = $("mixerCloseBtn");
+      const fullscreenBtn = $("fullscreenBtn");
+      const masterSlider = $("masterSlider"), bedSlider = $("bedSlider"), detailSlider = $("detailSlider"), sfxSlider = $("sfxSlider"), speedSlider = $("speedSlider");
+      const masterVal = $("masterVal"), bedVal = $("bedVal"), detailVal = $("detailVal"), sfxVal = $("sfxVal"), speedVal = $("speedVal");
+      const autoEnvToggle = $("autoEnvToggle"), autoSfxToggle = $("autoSfxToggle"), envSelect = $("envSelect");
+      const uploadMp3Btn = $("uploadMp3Btn"), mp3FileInput = $("mp3FileInput");
 
-      let currentIndex = 0;
-      let sceneZoom = 1.15;
-      let toastTimer = null;
-      let coverAnimTimer = null;
+      let currentIndex = 0, sceneZoom = 1.15, toastTimer = null, navAnimTimer = null, sheetEndTimer = null;
 
-      /* REALISTIC SPATIAL WEB AUDIO ENGINE */
+      /* SPATIAL WEB AUDIO ENGINE */
       let audioCtx = null, compressor = null, masterGain = null, bedGain = null, detailGain = null, sfxGain = null;
-      let reverbNode = null, reverbGain = null;
-      let pinkNoiseBuffer = null, whiteNoiseBuffer = null;
-
+      let reverbNode = null, reverbGain = null, pinkNoiseBuffer = null, whiteNoiseBuffer = null;
       let masterVol = 1.20, bedVol = 0.90, detailVol = 1.15, sfxVol = 1.25, activityRate = 1.0;
       let ambiencePlaying = false, userMutedAmbience = false, currentEnv = "cover";
       let activeBedNodes = [], detailTimers = [], customAudioEl = null;
 
       function createPinkNoise(ctx) {
-        const len = ctx.sampleRate * 4;
-        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-        const out = buf.getChannelData(0);
-        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        const len = ctx.sampleRate * 4, buf = ctx.createBuffer(1, len, ctx.sampleRate), out = buf.getChannelData(0);
+        let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
         for (let i = 0; i < len; i++) {
           const w = Math.random() * 2 - 1;
-          b0 = 0.99886 * b0 + w * 0.0555179; b1 = 0.99332 * b1 + w * 0.0750759;
-          b2 = 0.96900 * b2 + w * 0.1538520; b3 = 0.86650 * b3 + w * 0.3104856;
-          b4 = 0.55000 * b4 + w * 0.5329522; b5 = -0.7616 * b5 - w * 0.0168980;
-          out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.06;
-          b6 = w * 0.115926;
+          b0 = 0.99886*b0 + w*0.0555179; b1 = 0.99332*b1 + w*0.0750759; b2 = 0.96900*b2 + w*0.1538520;
+          b3 = 0.86650*b3 + w*0.3104856; b4 = 0.55000*b4 + w*0.5329522; b5 = -0.7616*b5 - w*0.0168980;
+          out[i] = (b0+b1+b2+b3+b4+b5+b6 + w*0.5362) * 0.06; b6 = w*0.115926;
         }
         return buf;
       }
 
       function createWhiteNoise(ctx) {
-        const len = ctx.sampleRate * 2;
-        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-        const out = buf.getChannelData(0);
+        const len = ctx.sampleRate * 2, buf = ctx.createBuffer(1, len, ctx.sampleRate), out = buf.getChannelData(0);
         for (let i = 0; i < len; i++) out[i] = Math.random() * 2 - 1;
         return buf;
       }
 
       function createRoomReverb(ctx) {
-        const len = Math.floor(ctx.sampleRate * 1.15);
-        const ir = ctx.createBuffer(2, len, ctx.sampleRate);
+        const len = Math.floor(ctx.sampleRate * 1.15), ir = ctx.createBuffer(2, len, ctx.sampleRate);
         for (let ch = 0; ch < 2; ch++) {
-          const data = ir.getChannelData(ch);
-          for (let i = 0; i < len; i++) {
-            data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.7) * 0.42;
-          }
+          const d = ir.getChannelData(ch);
+          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.7) * 0.42;
         }
-        const conv = ctx.createConvolver();
-        conv.buffer = ir;
-        return conv;
+        const c = ctx.createConvolver(); c.buffer = ir; return c;
       }
 
       function ensureAudio() {
@@ -1374,8 +1142,7 @@
           bedGain.connect(compressor); detailGain.connect(compressor); sfxGain.connect(compressor);
           reverbNode.connect(reverbGain); reverbGain.connect(compressor);
           compressor.connect(masterGain); masterGain.connect(audioCtx.destination);
-          pinkNoiseBuffer = createPinkNoise(audioCtx);
-          whiteNoiseBuffer = createWhiteNoise(audioCtx);
+          pinkNoiseBuffer = createPinkNoise(audioCtx); whiteNoiseBuffer = createWhiteNoise(audioCtx);
           syncGains();
         }
         if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
@@ -1384,96 +1151,69 @@
 
       function syncGains() {
         if (!audioCtx) return;
-        const now = audioCtx.currentTime;
-        masterGain.gain.setTargetAtTime(masterVol, now, 0.04);
-        bedGain.gain.setTargetAtTime(bedVol, now, 0.04);
-        detailGain.gain.setTargetAtTime(detailVol, now, 0.04);
-        sfxGain.gain.setTargetAtTime(sfxVol, now, 0.04);
+        const n = audioCtx.currentTime;
+        masterGain.gain.setTargetAtTime(masterVol, n, 0.04);
+        bedGain.gain.setTargetAtTime(bedVol, n, 0.04);
+        detailGain.gain.setTargetAtTime(detailVol, n, 0.04);
+        sfxGain.gain.setTargetAtTime(sfxVol, n, 0.04);
       }
 
       function panNode(ctx, panVal, dest) {
         if (typeof ctx.createStereoPanner === "function") {
-          const p = ctx.createStereoPanner();
-          p.pan.value = Math.max(-1, Math.min(1, panVal));
-          p.connect(dest);
-          return p;
+          const p = ctx.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, panVal)); p.connect(dest); return p;
         }
         return dest;
       }
 
-      function playTone(freq, dur, type, vol, delay, destNode, sendReverb = false) {
+      function playTone(freq, dur, type, vol, delay, destNode, rev = false) {
         const ctx = ensureAudio(); if (!ctx) return;
-        const t = ctx.currentTime + (delay || 0);
-        const osc = ctx.createOscillator();
-        const g = ctx.createGain();
-        osc.type = type || "sine";
-        osc.frequency.setValueAtTime(freq, t);
-        g.gain.setValueAtTime(0.0001, t);
-        g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t + 0.012);
+        const t = ctx.currentTime + (delay || 0), osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.type = type || "sine"; osc.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t + 0.012);
         g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-        osc.connect(g); g.connect(destNode || sfxGain);
-        if (sendReverb && reverbNode) g.connect(reverbNode);
+        osc.connect(g); g.connect(destNode || sfxGain); if (rev && reverbNode) g.connect(reverbNode);
         osc.start(t); osc.stop(t + dur + 0.03);
       }
 
-      function playNoise(dur, vol, filterFreq, delay, destNode, qVal = 1.2, pan = 0, sendReverb = false) {
+      function playNoise(dur, vol, freq, delay, destNode, q = 1.2, pan = 0, rev = false) {
         const ctx = ensureAudio(); if (!ctx) return;
-        const t = ctx.currentTime + (delay || 0);
-        const src = ctx.createBufferSource(); src.buffer = whiteNoiseBuffer;
-        const flt = ctx.createBiquadFilter(); flt.type = "bandpass"; flt.frequency.value = filterFreq || 1200; flt.Q.value = qVal;
-        const g = ctx.createGain();
-        g.gain.setValueAtTime(Math.max(0.0002, vol), t);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        const t = ctx.currentTime + (delay || 0), src = ctx.createBufferSource(); src.buffer = whiteNoiseBuffer;
+        const flt = ctx.createBiquadFilter(); flt.type = "bandpass"; flt.frequency.value = freq || 1200; flt.Q.value = q;
+        const g = ctx.createGain(); g.gain.setValueAtTime(Math.max(0.0002, vol), t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
         const out = panNode(ctx, pan, destNode || sfxGain);
-        src.connect(flt); flt.connect(g); g.connect(out);
-        if (sendReverb && reverbNode) g.connect(reverbNode);
+        src.connect(flt); flt.connect(g); g.connect(out); if (rev && reverbNode) g.connect(reverbNode);
         src.start(t, Math.random() * 0.5, dur + 0.02);
       }
 
-      /* REALISTIC AUDIENCE APPLAUSE (75 STEREO PALM CLAPS + HALL REVERB) */
-      function playRealApplause(duration = 2.9, intensity = 1.0) {
+      function playRealApplause(dur = 2.9, intensity = 1.0) {
         const ctx = ensureAudio(); if (!ctx) return;
         const now = ctx.currentTime;
-
         const bed = ctx.createBufferSource(); bed.buffer = pinkNoiseBuffer; bed.loop = true;
-        const bp1 = ctx.createBiquadFilter(); bp1.type = "bandpass"; bp1.frequency.value = 1350; bp1.Q.value = 0.85;
-        const bedG = ctx.createGain();
-        bedG.gain.setValueAtTime(0.0001, now);
-        bedG.gain.linearRampToValueAtTime(0.24 * intensity, now + 0.45);
-        bedG.gain.setValueAtTime(0.22 * intensity, now + duration * 0.62);
-        bedG.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.4);
-        bed.connect(bp1); bp1.connect(bedG); bedG.connect(sfxGain);
-        if (reverbNode) bedG.connect(reverbNode);
-        bed.start(now); bed.stop(now + duration + 0.45);
+        const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1350; bp.Q.value = 0.85;
+        const bg = ctx.createGain();
+        bg.gain.setValueAtTime(0.0001, now); bg.gain.linearRampToValueAtTime(0.24 * intensity, now + 0.45);
+        bg.gain.setValueAtTime(0.22 * intensity, now + dur * 0.62); bg.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.4);
+        bed.connect(bp); bp.connect(bg); bg.connect(sfxGain); if (reverbNode) bg.connect(reverbNode);
+        bed.start(now); bed.stop(now + dur + 0.45);
 
-        const clapCount = Math.round(75 * intensity);
-        for (let i = 0; i < clapCount; i++) {
+        const count = Math.round(75 * intensity);
+        for (let i = 0; i < count; i++) {
           const u = Math.random();
-          let offset;
-          if (u < 0.12) offset = Math.random() * 0.35;
-          else if (u < 0.82) offset = 0.3 + Math.random() * (duration * 0.62);
-          else offset = (duration * 0.65) + Math.random() * (duration * 0.45);
-
-          const t = now + offset;
-          const envScale = offset < 0.35 ? (offset / 0.35) : (offset > duration * 0.72 ? Math.max(0.25, 1 - (offset - duration * 0.72) / (duration * 0.45)) : 1.0);
-          const pan = (Math.random() * 1.7) - 0.85;
-          const palmFreq = 920 + Math.random() * 1450;
-          const clapVol = (0.11 + Math.random() * 0.14) * envScale * intensity;
-
+          const off = u < 0.12 ? Math.random()*0.35 : (u < 0.82 ? 0.3 + Math.random()*(dur*0.62) : (dur*0.65) + Math.random()*(dur*0.45));
+          const t = now + off;
+          const sc = off < 0.35 ? off/0.35 : (off > dur*0.72 ? Math.max(0.25, 1 - (off - dur*0.72)/(dur*0.45)) : 1.0);
+          const v = (0.11 + Math.random()*0.14) * sc * intensity;
           const src = ctx.createBufferSource(); src.buffer = whiteNoiseBuffer;
-          const flt = ctx.createBiquadFilter(); flt.type = "bandpass"; flt.frequency.value = palmFreq; flt.Q.value = 1.5 + Math.random() * 1.5;
           const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 450;
+          const flt = ctx.createBiquadFilter(); flt.type = "bandpass"; flt.frequency.value = 920 + Math.random()*1450; flt.Q.value = 1.5 + Math.random()*1.5;
           const g = ctx.createGain();
-          g.gain.setValueAtTime(0.0001, t);
-          g.gain.linearRampToValueAtTime(clapVol, t + 0.002);
-          g.gain.exponentialRampToValueAtTime(clapVol * 0.25, t + 0.011);
-          g.gain.linearRampToValueAtTime(clapVol * 0.75, t + 0.016);
+          g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 0.002);
+          g.gain.exponentialRampToValueAtTime(v*0.25, t + 0.011); g.gain.linearRampToValueAtTime(v*0.75, t + 0.016);
           g.gain.exponentialRampToValueAtTime(0.0001, t + 0.048);
-
-          const out = panNode(ctx, pan, sfxGain);
+          const out = panNode(ctx, (Math.random()*1.7)-0.85, sfxGain);
           src.connect(hp); hp.connect(flt); flt.connect(g); g.connect(out);
           if (reverbNode && i % 2 === 0) g.connect(reverbNode);
-          src.start(t, Math.random() * 1.4, 0.06);
+          src.start(t, Math.random()*1.4, 0.06);
         }
       }
 
@@ -1486,31 +1226,23 @@
       const VOWELS = [[700, 1220], [500, 1850], [340, 2200], [480, 920], [380, 780]];
       function playVoiceMurmur(dest = detailGain, volume = 0.075, excited = false) {
         const ctx = ensureAudio(); if (!ctx) return;
-        const now = ctx.currentTime;
-        const syllables = 3 + Math.floor(Math.random() * 4);
-        const isFem = Math.random() > 0.45;
-        const pitch = isFem ? (185 + Math.random() * 55) : (110 + Math.random() * 35);
-        const pan = (Math.random() * 1.4) - 0.7;
+        const now = ctx.currentTime, syl = 3 + Math.floor(Math.random()*4), fem = Math.random() > 0.45;
+        const pitch = fem ? (185 + Math.random()*55) : (110 + Math.random()*35);
         const osc = ctx.createOscillator(); osc.type = "sawtooth";
         const f1 = ctx.createBiquadFilter(); f1.type = "bandpass"; f1.Q.value = 5.5;
         const f2 = ctx.createBiquadFilter(); f2.type = "bandpass"; f2.Q.value = 7.0;
         const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2100;
         const env = ctx.createGain(); env.gain.setValueAtTime(0.0001, now);
-        const out = panNode(ctx, pan, dest);
+        const out = panNode(ctx, (Math.random()*1.4)-0.7, dest);
         osc.connect(f1); osc.connect(f2); f1.connect(lp); f2.connect(lp); lp.connect(env); env.connect(out);
         let t = now;
-        for (let i = 0; i < syllables; i++) {
-          const d = 0.11 + Math.random() * 0.09, gap = 0.03 + Math.random() * 0.04;
-          const v = VOWELS[Math.floor(Math.random() * VOWELS.length)];
-          const lift = excited ? (1.05 + Math.random() * 0.25) : (0.92 + Math.random() * 0.18);
-          osc.frequency.setValueAtTime(pitch * lift, t);
-          osc.frequency.linearRampToValueAtTime(pitch * lift * (0.94 + Math.random() * 0.14), t + d);
-          f1.frequency.setValueAtTime(v[0] * (isFem ? 1.12 : 0.96), t);
-          f2.frequency.setValueAtTime(v[1] * (isFem ? 1.12 : 0.96), t);
-          env.gain.setValueAtTime(0.0001, t);
-          env.gain.exponentialRampToValueAtTime(volume * (0.75 + Math.random() * 0.45), t + 0.025);
-          env.gain.exponentialRampToValueAtTime(0.0001, t + d);
-          t += d + gap;
+        for (let i = 0; i < syl; i++) {
+          const d = 0.11 + Math.random()*0.09, gap = 0.03 + Math.random()*0.04;
+          const v = VOWELS[Math.floor(Math.random()*VOWELS.length)], lift = excited ? (1.05 + Math.random()*0.25) : (0.92 + Math.random()*0.18);
+          osc.frequency.setValueAtTime(pitch*lift, t); osc.frequency.linearRampToValueAtTime(pitch*lift*(0.94 + Math.random()*0.14), t + d);
+          f1.frequency.setValueAtTime(v[0]*(fem?1.12:0.96), t); f2.frequency.setValueAtTime(v[1]*(fem?1.12:0.96), t);
+          env.gain.setValueAtTime(0.0001, t); env.gain.exponentialRampToValueAtTime(volume*(0.75 + Math.random()*0.45), t + 0.025);
+          env.gain.exponentialRampToValueAtTime(0.0001, t + d); t += d + gap;
         }
         osc.start(now); osc.stop(t + 0.04);
       }
@@ -1518,98 +1250,74 @@
       function playRealPhoneRing(dest = sfxGain) {
         const ctx = ensureAudio(); if (!ctx) return;
         for (let r = 0; r < 2; r++) {
-          const t = ctx.currentTime + r * 0.78;
-          const osc1 = ctx.createOscillator(), osc2 = ctx.createOscillator();
-          const lfo = ctx.createOscillator(), lfoG = ctx.createGain(), g = ctx.createGain();
-          osc1.frequency.value = 425; osc2.frequency.value = 450;
-          lfo.frequency.value = 22; lfoG.gain.value = 0.08;
-          g.gain.setValueAtTime(0.0001, t);
-          g.gain.linearRampToValueAtTime(0.14, t + 0.02);
-          g.gain.setValueAtTime(0.14, t + 0.48);
-          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.54);
-          lfo.connect(lfoG); lfoG.connect(g.gain);
-          osc1.connect(g); osc2.connect(g); g.connect(dest);
-          osc1.start(t); osc2.start(t); lfo.start(t);
-          osc1.stop(t + 0.56); osc2.stop(t + 0.56); lfo.stop(t + 0.56);
+          const t = ctx.currentTime + r*0.78, o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), lfo = ctx.createOscillator(), lg = ctx.createGain(), g = ctx.createGain();
+          o1.frequency.value = 425; o2.frequency.value = 450; lfo.frequency.value = 22; lg.gain.value = 0.08;
+          g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.14, t+0.02); g.gain.setValueAtTime(0.14, t+0.48); g.gain.exponentialRampToValueAtTime(0.0001, t+0.54);
+          lfo.connect(lg); lg.connect(g.gain); o1.connect(g); o2.connect(g); g.connect(dest);
+          o1.start(t); o2.start(t); lfo.start(t); o1.stop(t+0.56); o2.stop(t+0.56); lfo.stop(t+0.56);
         }
       }
 
       function playRealDoorbell(dest = sfxGain) {
-        playTone(659.25, 0.55, "sine", 0.24, 0, dest, true);
-        playTone(1318.5, 0.22, "sine", 0.08, 0, dest, true);
-        playTone(523.25, 0.78, "sine", 0.25, 0.30, dest, true);
-        playTone(1046.5, 0.32, "sine", 0.08, 0.30, dest, true);
+        playTone(659.25, 0.55, "sine", 0.24, 0, dest, true); playTone(1318.5, 0.22, "sine", 0.08, 0, dest, true);
+        playTone(523.25, 0.78, "sine", 0.25, 0.30, dest, true); playTone(1046.5, 0.32, "sine", 0.08, 0.30, dest, true);
       }
 
       function playCashRegister(dest = sfxGain, sc = 1.0) {
-        playNoise(0.025, 0.16 * sc, 2800, 0, dest, 2.0);
-        playNoise(0.025, 0.16 * sc, 3100, 0.065, dest, 2.0);
-        playNoise(0.14, 0.22 * sc, 1900, 0.13, dest, 1.3);
-        playTone(1396.91, 0.12, "sine", 0.24 * sc, 0.19, dest, true);
-        playTone(2093.00, 0.55, "sine", 0.26 * sc, 0.27, dest, true);
-        playTone(4186.00, 0.38, "sine", 0.11 * sc, 0.27, dest, true);
+        playNoise(0.025, 0.16*sc, 2800, 0, dest, 2.0); playNoise(0.025, 0.16*sc, 3100, 0.065, dest, 2.0);
+        playNoise(0.14, 0.22*sc, 1900, 0.13, dest, 1.3);
+        playTone(1396.91, 0.12, "sine", 0.24*sc, 0.19, dest, true);
+        playTone(2093.00, 0.55, "sine", 0.26*sc, 0.27, dest, true);
+        playTone(4186.00, 0.38, "sine", 0.11*sc, 0.27, dest, true);
       }
 
       function playScannerBeep(dest = detailGain, sc = 1.0) {
         const n = Math.random() > 0.45 ? 2 : 1;
-        for (let i = 0; i < n; i++) playTone(2480, 0.075, "sine", 0.11 * sc, i * 0.14, dest);
+        for (let i = 0; i < n; i++) playTone(2480, 0.075, "sine", 0.11*sc, i*0.14, dest);
       }
 
       function playBagAndReceipt(dest = detailGain, sc = 1.0) {
-        for (let i = 0; i < 4; i++) playNoise(0.04, 0.09 * sc, 2600 + i * 250, i * 0.045, dest, 2.4, 0.2);
-        playNoise(0.16, 0.13 * sc, 3600, 0.24, dest, 1.1, -0.2);
-        playNoise(0.18, 0.11 * sc, 4200, 0.36, dest, 1.2, 0.15);
+        for (let i = 0; i < 4; i++) playNoise(0.04, 0.09*sc, 2600 + i*250, i*0.045, dest, 2.4, 0.2);
+        playNoise(0.16, 0.13*sc, 3600, 0.24, dest, 1.1, -0.2); playNoise(0.18, 0.11*sc, 4200, 0.36, dest, 1.2, 0.15);
       }
 
       function playShopEntranceBell(dest = sfxGain, sc = 1.0) {
-        playTone(880.0, 0.32, "sine", 0.22 * sc, 0, dest, true);
-        playTone(698.46, 0.48, "sine", 0.22 * sc, 0.22, dest, true);
-        playTone(1396.91, 0.28, "sine", 0.08 * sc, 0.22, dest, true);
+        playTone(880.0, 0.32, "sine", 0.22*sc, 0, dest, true);
+        playTone(698.46, 0.48, "sine", 0.22*sc, 0.22, dest, true);
+        playTone(1396.91, 0.28, "sine", 0.08*sc, 0.22, dest, true);
       }
 
       function playShoppingBurst() {
         const r = Math.random();
-        if (r < 0.36) {
-          playVoiceMurmur(detailGain, 0.095, false);
-          if (Math.random() > 0.35) setTimeout(() => playVoiceMurmur(detailGain, 0.085, true), 420);
-        } else if (r < 0.56) {
-          playScannerBeep(detailGain, 0.9);
-          setTimeout(() => playBagAndReceipt(detailGain, 0.85), 320);
-        } else if (r < 0.72) {
-          playCashRegister(detailGain, 0.55);
-        } else if (r < 0.86) {
-          for (let i = 0; i < 4; i++) playNoise(0.035, 0.09, 750 + Math.random() * 350, i * 0.24, detailGain, 1.6, Math.random() - 0.5);
-        } else {
-          playShopEntranceBell(detailGain, 0.52);
-          setTimeout(() => playVoiceMurmur(detailGain, 0.08, false), 520);
-        }
+        if (r < 0.36) { playVoiceMurmur(detailGain, 0.095, false); if (Math.random()>0.35) setTimeout(() => playVoiceMurmur(detailGain, 0.085, true), 420); }
+        else if (r < 0.56) { playScannerBeep(detailGain, 0.9); setTimeout(() => playBagAndReceipt(detailGain, 0.85), 320); }
+        else if (r < 0.72) playCashRegister(detailGain, 0.55);
+        else if (r < 0.86) { for (let i=0;i<4;i++) playNoise(0.035, 0.09, 750+Math.random()*350, i*0.24, detailGain, 1.6, Math.random()-0.5); }
+        else { playShopEntranceBell(detailGain, 0.52); setTimeout(() => playVoiceMurmur(detailGain, 0.08, false), 520); }
       }
 
       function playBirdChirp(soft = false, dest = detailGain) {
         const ctx = ensureAudio(); if (!ctx) return;
-        const now = ctx.currentTime, vol = soft ? 0.06 : 0.115, sp = Math.floor(Math.random() * 3);
-        const out = panNode(ctx, (Math.random() * 1.5) - 0.75, dest);
+        const now = ctx.currentTime, vol = soft ? 0.06 : 0.115, sp = Math.floor(Math.random()*3);
+        const out = panNode(ctx, (Math.random()*1.5)-0.75, dest);
         if (sp === 0) {
-          const n = 2 + Math.floor(Math.random() * 2);
-          for (let i = 0; i < n; i++) {
-            const t = now + i * 0.12, osc = ctx.createOscillator(), g = ctx.createGain();
-            const f = 2400 + Math.random() * 900;
-            osc.frequency.setValueAtTime(f, t); osc.frequency.exponentialRampToValueAtTime(f * 1.4, t + 0.045); osc.frequency.exponentialRampToValueAtTime(f * 0.92, t + 0.095);
-            g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.10);
-            osc.connect(g); g.connect(out); osc.start(t); osc.stop(t + 0.12);
+          for (let i = 0; i < 2 + Math.floor(Math.random()*2); i++) {
+            const t = now + i*0.12, osc = ctx.createOscillator(), g = ctx.createGain(), f = 2400 + Math.random()*900;
+            osc.frequency.setValueAtTime(f, t); osc.frequency.exponentialRampToValueAtTime(f*1.4, t+0.045); osc.frequency.exponentialRampToValueAtTime(f*0.92, t+0.095);
+            g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t+0.015); g.gain.exponentialRampToValueAtTime(0.0001, t+0.10);
+            osc.connect(g); g.connect(out); osc.start(t); osc.stop(t+0.12);
           }
         } else if (sp === 1) {
-          const osc = ctx.createOscillator(), g = ctx.createGain(), f = 2100 + Math.random() * 700;
-          osc.frequency.setValueAtTime(f, now); osc.frequency.exponentialRampToValueAtTime(f * 1.35, now + 0.14); osc.frequency.exponentialRampToValueAtTime(f * 1.15, now + 0.24);
-          g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(vol * 0.9, now + 0.04); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
-          osc.connect(g); g.connect(out); osc.start(now); osc.stop(now + 0.28);
+          const osc = ctx.createOscillator(), g = ctx.createGain(), f = 2100 + Math.random()*700;
+          osc.frequency.setValueAtTime(f, now); osc.frequency.exponentialRampToValueAtTime(f*1.35, now+0.14); osc.frequency.exponentialRampToValueAtTime(f*1.15, now+0.24);
+          g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(vol*0.9, now+0.04); g.gain.exponentialRampToValueAtTime(0.0001, now+0.26);
+          osc.connect(g); g.connect(out); osc.start(now); osc.stop(now+0.28);
         } else {
-          const osc = ctx.createOscillator(), lfo = ctx.createOscillator(), lg = ctx.createGain(), g = ctx.createGain();
-          const f = 3000 + Math.random() * 800;
-          osc.frequency.setValueAtTime(f, now); osc.frequency.linearRampToValueAtTime(f - 600, now + 0.26);
+          const osc = ctx.createOscillator(), lfo = ctx.createOscillator(), lg = ctx.createGain(), g = ctx.createGain(), f = 3000 + Math.random()*800;
+          osc.frequency.setValueAtTime(f, now); osc.frequency.linearRampToValueAtTime(f-600, now+0.26);
           lfo.frequency.value = 36; lg.gain.value = 260; lfo.connect(lg); lg.connect(osc.frequency);
-          g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(vol * 0.75, now + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.27);
-          osc.connect(g); g.connect(out); osc.start(now); lfo.start(now); osc.stop(now + 0.29); lfo.stop(now + 0.29);
+          g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(vol*0.75, now+0.03); g.gain.exponentialRampToValueAtTime(0.0001, now+0.27);
+          osc.connect(g); g.connect(out); osc.start(now); lfo.start(now); osc.stop(now+0.29); lfo.stop(now+0.29);
         }
       }
 
@@ -1617,59 +1325,43 @@
         const ctx = ensureAudio(); if (!ctx) return;
         const now = ctx.currentTime, src = ctx.createBufferSource(); src.buffer = pinkNoiseBuffer; src.loop = true;
         const flt = ctx.createBiquadFilter(); flt.type = "bandpass"; flt.Q.value = 1.6;
-        flt.frequency.setValueAtTime(140, now); flt.frequency.exponentialRampToValueAtTime(520, now + 1.0); flt.frequency.exponentialRampToValueAtTime(130, now + 2.2);
-        const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(0.18, now + 0.95); g.gain.exponentialRampToValueAtTime(0.0001, now + 2.3);
-        const out = panNode(ctx, Math.random() > 0.5 ? 0.5 : -0.5, detailGain);
-        src.connect(flt); flt.connect(g); g.connect(out); src.start(now); src.stop(now + 2.4);
+        flt.frequency.setValueAtTime(140, now); flt.frequency.exponentialRampToValueAtTime(520, now+1.0); flt.frequency.exponentialRampToValueAtTime(130, now+2.2);
+        const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(0.18, now+0.95); g.gain.exponentialRampToValueAtTime(0.0001, now+2.3);
+        const out = panNode(ctx, Math.random()>0.5?0.5:-0.5, detailGain);
+        src.connect(flt); flt.connect(g); g.connect(out); src.start(now); src.stop(now+2.4);
       }
 
       function playOfficeDetail() {
         const r = Math.random();
-        if (r < 0.45) {
-          for (let i = 0; i < 6; i++) playNoise(0.022, 0.11, 2800 + Math.random() * 900, i * 0.08, detailGain, 2.2, 0.2);
-        } else if (r < 0.70) {
-          playNoise(0.24, 0.12, 1800, 0, detailGain, 1.0, -0.2);
-        } else if (r < 0.85) {
-          playNoise(0.015, 0.12, 3600, 0, detailGain, 3.0, 0.3);
-          playNoise(0.015, 0.10, 3200, 0.14, detailGain, 3.0, 0.3);
-        } else {
-          playVoiceMurmur(detailGain, 0.06, false);
-        }
+        if (r < 0.45) { for (let i=0;i<6;i++) playNoise(0.022, 0.11, 2800+Math.random()*900, i*0.08, detailGain, 2.2, 0.2); }
+        else if (r < 0.70) playNoise(0.24, 0.12, 1800, 0, detailGain, 1.0, -0.2);
+        else if (r < 0.85) { playNoise(0.015, 0.12, 3600, 0, detailGain, 3.0, 0.3); playNoise(0.015, 0.10, 3200, 0.14, detailGain, 3.0, 0.3); }
+        else playVoiceMurmur(detailGain, 0.06, false);
       }
 
       function playCafeDetail() {
         const r = Math.random();
-        if (r < 0.42) {
-          const b = 2400 + Math.random() * 600;
-          playTone(b, 0.09, "sine", 0.07, 0, detailGain, true);
-          playTone(b * 1.48, 0.06, "sine", 0.045, 0.02, detailGain, true);
-        } else if (r < 0.70) {
-          playNoise(0.5, 0.08, 4200, 0, detailGain, 1.4, 0.4);
-        } else {
-          playVoiceMurmur(detailGain, 0.065, false);
-        }
+        if (r < 0.42) { const b = 2400+Math.random()*600; playTone(b, 0.09, "sine", 0.07, 0, detailGain, true); playTone(b*1.48, 0.06, "sine", 0.045, 0.02, detailGain, true); }
+        else if (r < 0.70) playNoise(0.5, 0.08, 4200, 0, detailGain, 1.4, 0.4);
+        else playVoiceMurmur(detailGain, 0.065, false);
       }
 
       function playNightCricket() {
         const ctx = ensureAudio(); if (!ctx) return;
-        const now = ctx.currentTime;
-        const out = panNode(ctx, (Math.random() * 1.6) - 0.8, detailGain);
+        const now = ctx.currentTime, out = panNode(ctx, (Math.random()*1.6)-0.8, detailGain);
         for (let i = 0; i < 3; i++) {
-          const t = now + i * 0.22, osc = ctx.createOscillator(), mod = ctx.createOscillator(), mg = ctx.createGain(), g = ctx.createGain();
-          osc.frequency.value = 4150 + Math.random() * 300; mod.frequency.value = 42; mg.gain.value = 0.04;
-          g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.045, t + 0.02); g.gain.linearRampToValueAtTime(0.0001, t + 0.16);
+          const t = now + i*0.22, osc = ctx.createOscillator(), mod = ctx.createOscillator(), mg = ctx.createGain(), g = ctx.createGain();
+          osc.frequency.value = 4150 + Math.random()*300; mod.frequency.value = 42; mg.gain.value = 0.04;
+          g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.045, t+0.02); g.gain.linearRampToValueAtTime(0.0001, t+0.16);
           mod.connect(mg); mg.connect(g.gain); osc.connect(g); g.connect(out);
-          osc.start(t); mod.start(t); osc.stop(t + 0.18); mod.stop(t + 0.18);
+          osc.start(t); mod.start(t); osc.stop(t+0.18); mod.stop(t+0.18);
         }
       }
 
       function playRealFirework() {
-        const pan = (Math.random() * 1.4) - 0.7;
-        playTone(95, 0.32, "sine", 0.32, 0, sfxGain, true);
-        playNoise(0.45, 0.32, 520, 0, sfxGain, 0.8, pan, true);
-        for (let i = 0; i < 7; i++) {
-          playNoise(0.04, 0.11, 3200 + Math.random() * 2000, 0.10 + i * 0.06 + Math.random() * 0.04, sfxGain, 2.0, pan + (Math.random() - 0.5) * 0.4, true);
-        }
+        const pan = (Math.random()*1.4)-0.7;
+        playTone(95, 0.32, "sine", 0.32, 0, sfxGain, true); playNoise(0.45, 0.32, 520, 0, sfxGain, 0.8, pan, true);
+        for (let i=0;i<7;i++) playNoise(0.04, 0.11, 3200+Math.random()*2000, 0.10+i*0.06+Math.random()*0.04, sfxGain, 2.0, pan+(Math.random()-0.5)*0.4, true);
       }
 
       function addNoiseBed(freq, q, vol, lfoRate, fSwing, vSwing) {
@@ -1680,8 +1372,7 @@
         const lfo = ctx.createOscillator(); lfo.frequency.value = lfoRate;
         if (fSwing > 0) { const lf = ctx.createGain(); lf.gain.value = fSwing; lfo.connect(lf); lf.connect(flt.frequency); }
         if (vSwing > 0) { const lv = ctx.createGain(); lv.gain.value = vSwing; lfo.connect(lv); lv.connect(g.gain); }
-        src.connect(flt); flt.connect(g); g.connect(bedGain);
-        src.start(); lfo.start();
+        src.connect(flt); flt.connect(g); g.connect(bedGain); src.start(); lfo.start();
         activeBedNodes.push(src, lfo, flt, g);
       }
 
@@ -1696,92 +1387,49 @@
         if (!ambiencePlaying || customAudioEl) return;
         ensureAudio();
         const sc = (ms) => Math.max(420, Math.round(ms / activityRate));
-
         if (currentEnv === "cover") {
-          addNoiseBed(360, 0.9, 0.20, 0.14, 120, 0.05);
-          playBirdChirp(true);
-          detailTimers.push(setInterval(() => { if (Math.random() < 0.72) playBirdChirp(true); }, sc(2500)));
+          addNoiseBed(360, 0.9, 0.20, 0.14, 120, 0.05); playBirdChirp(true);
+          detailTimers.push(setInterval(() => { if (Math.random()<0.72) playBirdChirp(true); }, sc(2500)));
         } else if (currentEnv === "team") {
           addNoiseBed(320, 1.4, 0.16, 0.22, 60, 0.04);
-          detailTimers.push(setInterval(() => {
-            if (Math.random() < 0.65) playVoiceMurmur(detailGain, 0.055, false);
-            else playBirdChirp(true);
-          }, sc(2400)));
+          detailTimers.push(setInterval(() => { if (Math.random()<0.65) playVoiceMurmur(detailGain, 0.055, false); else playBirdChirp(true); }, sc(2400)));
         } else if (currentEnv === "scene1") {
-          addNoiseBed(170, 0.7, 0.34, 0.12, 45, 0.06);
-          addNoiseBed(620, 0.8, 0.10, 0.22, 90, 0.03);
-          detailTimers.push(setInterval(() => {
-            const r = Math.random();
-            if (r < 0.5) playCarWhoosh();
-            else if (r < 0.8) playVoiceMurmur(detailGain, 0.065, false);
-            else playBirdChirp(true);
-          }, sc(2600)));
+          addNoiseBed(170, 0.7, 0.34, 0.12, 45, 0.06); addNoiseBed(620, 0.8, 0.10, 0.22, 90, 0.03);
+          detailTimers.push(setInterval(() => { const r = Math.random(); if (r<0.5) playCarWhoosh(); else if (r<0.8) playVoiceMurmur(detailGain, 0.065, false); else playBirdChirp(true); }, sc(2600)));
         } else if (currentEnv === "scene2") {
-          addNoiseBed(210, 0.6, 0.18, 0.09, 25, 0.02);
-          let tick = false;
-          detailTimers.push(setInterval(() => {
-            tick = !tick;
-            playNoise(0.014, 0.12, tick ? 3400 : 2500, 0, detailGain, 3.5, 0.45);
-          }, Math.max(550, Math.round(1000 / Math.min(1.3, activityRate)))));
-          detailTimers.push(setInterval(() => { if (Math.random() < 0.82) playOfficeDetail(); }, sc(2200)));
+          addNoiseBed(210, 0.6, 0.18, 0.09, 25, 0.02); let tick = false;
+          detailTimers.push(setInterval(() => { tick = !tick; playNoise(0.014, 0.12, tick?3400:2500, 0, detailGain, 3.5, 0.45); }, Math.max(550, Math.round(1000/Math.min(1.3, activityRate)))));
+          detailTimers.push(setInterval(() => { if (Math.random()<0.82) playOfficeDetail(); }, sc(2200)));
         } else if (currentEnv === "scene3a") {
-          addNoiseBed(420, 1.0, 0.26, 0.18, 160, 0.07);
-          playBirdChirp(false);
-          detailTimers.push(setInterval(() => {
-            if (Math.random() < 0.75) playBirdChirp(false);
-            else for (let i = 0; i < 3; i++) playNoise(0.08, 0.09, 1100, i * 0.4, detailGain, 1.2, -0.2);
-          }, sc(1600)));
+          addNoiseBed(420, 1.0, 0.26, 0.18, 160, 0.07); playBirdChirp(false);
+          detailTimers.push(setInterval(() => { if (Math.random()<0.75) playBirdChirp(false); else for (let i=0;i<3;i++) playNoise(0.08, 0.09, 1100, i*0.4, detailGain, 1.2, -0.2); }, sc(1600)));
         } else if (currentEnv === "scene3b") {
           addNoiseBed(300, 1.1, 0.26, 0.11, 95, 0.06);
-          detailTimers.push(setInterval(() => { if (Math.random() < 0.55) playBirdChirp(true); }, sc(3400)));
+          detailTimers.push(setInterval(() => { if (Math.random()<0.55) playBirdChirp(true); }, sc(3400)));
         } else if (currentEnv === "scene3c") {
-          addNoiseBed(400, 1.0, 0.22, 0.16, 130, 0.05);
-          addNoiseBed(680, 2.2, 0.12, 0.45, 110, 0.04);
-          playBirdChirp(false);
-          detailTimers.push(setInterval(() => {
-            if (Math.random() < 0.52) playBirdChirp(false);
-            else playCafeDetail();
-          }, sc(1700)));
+          addNoiseBed(400, 1.0, 0.22, 0.16, 130, 0.05); addNoiseBed(680, 2.2, 0.12, 0.45, 110, 0.04); playBirdChirp(false);
+          detailTimers.push(setInterval(() => { if (Math.random()<0.52) playBirdChirp(false); else playCafeDetail(); }, sc(1700)));
         } else if (currentEnv === "scene4") {
-          addNoiseBed(340, 2.3, 0.32, 0.55, 80, 0.09);
-          addNoiseBed(780, 2.6, 0.26, 0.85, 160, 0.09);
-          addNoiseBed(1600, 2.0, 0.11, 1.15, 220, 0.05);
-          setTimeout(() => playVoiceMurmur(detailGain, 0.095, false), 400);
-          setTimeout(() => playScannerBeep(detailGain, 0.85), 1050);
-          detailTimers.push(setInterval(() => playVoiceMurmur(detailGain, 0.085, Math.random() > 0.6), sc(1600)));
+          addNoiseBed(340, 2.3, 0.32, 0.55, 80, 0.09); addNoiseBed(780, 2.6, 0.26, 0.85, 160, 0.09); addNoiseBed(1600, 2.0, 0.11, 1.15, 220, 0.05);
+          setTimeout(() => playVoiceMurmur(detailGain, 0.095, false), 400); setTimeout(() => playScannerBeep(detailGain, 0.85), 1050);
+          detailTimers.push(setInterval(() => playVoiceMurmur(detailGain, 0.085, Math.random()>0.6), sc(1600)));
           detailTimers.push(setInterval(() => playShoppingBurst(), sc(2200)));
         } else if (currentEnv === "ende") {
-          addNoiseBed(440, 2.0, 0.24, 0.65, 95, 0.06);
-          addNoiseBed(920, 2.4, 0.16, 0.95, 140, 0.05);
-          playNightCricket();
-          detailTimers.push(setInterval(() => {
-            const r = Math.random();
-            if (r < 0.52) playNightCricket();
-            else if (r < 0.84) playVoiceMurmur(detailGain, 0.08, true);
-            else { playTone(2800, 0.14, "sine", 0.06, 0, detailGain, true); playTone(3520, 0.12, "sine", 0.05, 0.03, detailGain, true); }
-          }, sc(1550)));
+          addNoiseBed(440, 2.0, 0.24, 0.65, 95, 0.06); addNoiseBed(920, 2.4, 0.16, 0.95, 140, 0.05); playNightCricket();
+          detailTimers.push(setInterval(() => { const r = Math.random(); if (r<0.52) playNightCricket(); else if (r<0.84) playVoiceMurmur(detailGain, 0.08, true); else { playTone(2800, 0.14, "sine", 0.06, 0, detailGain, true); playTone(3520, 0.12, "sine", 0.05, 0.03, detailGain, true); } }, sc(1550)));
         }
       }
 
       function toggleAmbience() {
-        ensureAudio();
-        ambiencePlaying = !ambiencePlaying;
-        userMutedAmbience = !ambiencePlaying;
+        ensureAudio(); ambiencePlaying = !ambiencePlaying; userMutedAmbience = !ambiencePlaying;
         ambienceBtn.classList.toggle("is-on", ambiencePlaying);
-        if (customAudioEl) {
-          if (ambiencePlaying) customAudioEl.play().catch(() => {});
-          else customAudioEl.pause();
-          return;
-        }
-        if (ambiencePlaying) startAmbienceEngine();
-        else stopAmbienceEngine();
+        if (customAudioEl) { ambiencePlaying ? customAudioEl.play().catch(()=>{}) : customAudioEl.pause(); return; }
+        ambiencePlaying ? startAmbienceEngine() : stopAmbienceEngine();
       }
 
       function autoStartAmbienceIfAllowed() {
         if (!ambiencePlaying && !userMutedAmbience && autoEnvToggle.checked) {
-          ambiencePlaying = true;
-          ambienceBtn.classList.add("is-on");
-          startAmbienceEngine();
+          ambiencePlaying = true; ambienceBtn.classList.add("is-on"); startAmbienceEngine();
         }
       }
 
@@ -1789,7 +1437,7 @@
         ensureAudio();
         switch (kind) {
           case "bookopen": playBookOpenSound(); break;
-          case "page": playNoise(0.22, 0.22, 1600, 0, sfxGain, 1.1, 0, true); break;
+          case "page": playNoise(0.28, 0.24, 1550, 0, sfxGain, 1.0, 0, true); playNoise(0.16, 0.16, 2600, 0.12, sfxGain, 1.2, -0.25); break;
           case "intro": playTone(523.25, 0.14, "triangle", 0.18, 0, sfxGain, true); playTone(659.25, 0.16, "triangle", 0.18, 0.08, sfxGain, true); playTone(783.99, 0.26, "triangle", 0.18, 0.16, sfxGain, true); break;
           case "phone": playRealPhoneRing(sfxGain); break;
           case "doorbell": playRealDoorbell(sfxGain); break;
@@ -1812,22 +1460,18 @@
       }
 
       /* FIREWORKS CANVAS */
-      const fwCanvas = document.getElementById("fireworksCanvas");
-      const fwCtx = fwCanvas.getContext("2d");
+      const fwCanvas = $("fireworksCanvas"), fwCtx = fwCanvas.getContext("2d");
       let particles = [], fwAutoTimer = null;
-
       function resizeCanvas() { fwCanvas.width = window.innerWidth; fwCanvas.height = window.innerHeight - 50; }
-      window.addEventListener("resize", resizeCanvas);
-      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas); resizeCanvas();
 
       function launchFirework(x, y, withSound = true) {
-        const cx = x ?? (fwCanvas.width * (0.2 + Math.random() * 0.6));
-        const cy = y ?? (fwCanvas.height * (0.14 + Math.random() * 0.32));
+        const cx = x ?? fwCanvas.width*(0.2+Math.random()*0.6), cy = y ?? fwCanvas.height*(0.14+Math.random()*0.32);
         const colors = ["#ffdf5d", "#ff5e5b", "#5ce1e6", "#ff9f1c", "#c77dff", "#7ae582"];
-        const color = colors[Math.floor(Math.random() * colors.length)];
-        for (let i = 0; i < 50; i++) {
-          const a = (Math.PI * 2 * i) / 50 + Math.random() * 0.12, sp = 2.2 + Math.random() * 4.8;
-          particles.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, alpha: 1, decay: 0.015 + Math.random() * 0.012, color, size: 2.5 + Math.random() * 2.5 });
+        const color = colors[Math.floor(Math.random()*colors.length)];
+        for (let i=0;i<50;i++) {
+          const a = (Math.PI*2*i)/50 + Math.random()*0.12, sp = 2.2 + Math.random()*4.8;
+          particles.push({ x: cx, y: cy, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp, alpha: 1, decay: 0.015+Math.random()*0.012, color, size: 2.5+Math.random()*2.5 });
         }
         if (withSound) playSFX("firework");
       }
@@ -1835,142 +1479,126 @@
       function animateFireworks() {
         fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
         for (let i = particles.length - 1; i >= 0; i--) {
-          const p = particles[i];
-          p.x += p.vx; p.y += p.vy; p.vy += 0.065; p.alpha -= p.decay;
+          const p = particles[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.065; p.alpha -= p.decay;
           if (p.alpha <= 0) { particles.splice(i, 1); continue; }
           fwCtx.globalAlpha = p.alpha; fwCtx.fillStyle = p.color;
-          fwCtx.beginPath(); fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2); fwCtx.fill();
+          fwCtx.beginPath(); fwCtx.arc(p.x, p.y, p.size, 0, Math.PI*2); fwCtx.fill();
         }
-        fwCtx.globalAlpha = 1;
-        requestAnimationFrame(animateFireworks);
+        fwCtx.globalAlpha = 1; requestAnimationFrame(animateFireworks);
       }
 
-      /* NAVIGATION, 3D COVER OPENING ANIMATION & INTERACTIONS */
+      /* NAVIGATION, COVER OPEN & 3D PAPER PAGE-TURN SWEEP */
       function showToast(msg, dur = 2600) {
-        propToast.textContent = msg;
-        propToast.classList.add("is-visible");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => propToast.classList.remove("is-visible"), dur);
+        propToast.textContent = msg; propToast.classList.add("is-visible");
+        clearTimeout(toastTimer); toastTimer = setTimeout(() => propToast.classList.remove("is-visible"), dur);
       }
 
       function applyZoom(val) {
         sceneZoom = Math.min(1.40, Math.max(0.85, Number(val)));
         document.documentElement.style.setProperty("--scene-zoom", sceneZoom.toFixed(2));
-        const pct = `${Math.round(sceneZoom * 100)}%`;
+        const pct = `${Math.round(sceneZoom*100)}%`;
         zoomReadout.textContent = pct; zoomSlider.value = sceneZoom.toFixed(2); zoomSliderVal.textContent = pct;
       }
 
-      function activateSceneImmediate(target, fromCover = false) {
-        currentIndex = target;
+      function triggerPaperSweep(direction) {
+        clearTimeout(sheetEndTimer);
+        turningSheet.classList.remove("sweep-next", "sweep-prev");
+        pageTurnStage.classList.add("is-turning");
+        void turningSheet.offsetWidth;
+        turningSheet.classList.add(direction === "prev" ? "sweep-prev" : "sweep-next");
+        sheetEndTimer = setTimeout(() => {
+          pageTurnStage.classList.remove("is-turning");
+          turningSheet.classList.remove("sweep-next", "sweep-prev");
+        }, 660);
+      }
 
+      function activateSceneImmediate(target, skipPageSfx = false) {
+        currentIndex = target;
         sceneEls.forEach((el, i) => el.classList.toggle("is-active", i === currentIndex));
         scenePills.forEach((p, i) => p.classList.toggle("is-active", i === currentIndex));
-
         const info = SCENES[currentIndex];
-        placeTitle.textContent = info.title;
-        placeSub.textContent = info.sub;
-        progressFill.style.width = `${((currentIndex + 1) / SCENES.length) * 100}%`;
+        placeTitle.textContent = info.title; placeSub.textContent = info.sub;
+        progressFill.style.width = `${((currentIndex + 1)/SCENES.length)*100}%`;
         nowPlayingPill.textContent = `🎧 Active: ${info.envDesc}`;
-        prevBtn.disabled = currentIndex === 0;
-        nextBtn.disabled = currentIndex === SCENES.length - 1;
+        prevBtn.disabled = currentIndex === 0; nextBtn.disabled = currentIndex === SCENES.length - 1;
         stageViewport.className = `stage-viewport ${info.sky}`;
-        contextSfxIcon.textContent = info.sfxIcon;
-        contextSfxLabel.textContent = info.sfxLabel;
+        contextSfxIcon.textContent = info.sfxIcon; contextSfxLabel.textContent = info.sfxLabel;
 
         if (autoSfxToggle.checked) {
-          if (!fromCover) playSFX("page");
-          if (currentIndex === 1) setTimeout(() => playRealApplause(2.5, 0.92), 220);
-          else if (currentIndex === 2) setTimeout(() => playRealPhoneRing(sfxGain), 240);
-          else if (currentIndex === 3) setTimeout(() => playRealDoorbell(sfxGain), 240);
-          else if (currentIndex === 4) setTimeout(() => playRealDoorbell(sfxGain), 240);
-          else if (currentIndex === 5) setTimeout(() => playBirdChirp(true, sfxGain), 260);
-          else if (currentIndex === 6) setTimeout(() => playRealDoorbell(sfxGain), 240);
-          else if (currentIndex === 7) setTimeout(() => playShopEntranceBell(sfxGain, 0.95), 220);
-          else if (currentIndex === 8) setTimeout(() => playRealApplause(3.2, 1.05), 260);
+          if (!skipPageSfx) playSFX("page");
+          if (currentIndex === 1) setTimeout(() => playRealApplause(2.5, 0.92), 200);
+          else if (currentIndex === 2) setTimeout(() => playRealPhoneRing(sfxGain), 220);
+          else if (currentIndex === 3 || currentIndex === 4 || currentIndex === 6) setTimeout(() => playRealDoorbell(sfxGain), 220);
+          else if (currentIndex === 5) setTimeout(() => playBirdChirp(true, sfxGain), 240);
+          else if (currentIndex === 7) setTimeout(() => playShopEntranceBell(sfxGain, 0.95), 200);
+          else if (currentIndex === 8) setTimeout(() => playRealApplause(3.2, 1.05), 240);
         }
 
         if (autoEnvToggle.checked) {
-          currentEnv = info.env;
-          envSelect.value = currentEnv;
-          autoStartAmbienceIfAllowed();
-          if (ambiencePlaying) startAmbienceEngine();
+          currentEnv = info.env; envSelect.value = currentEnv;
+          autoStartAmbienceIfAllowed(); if (ambiencePlaying) startAmbienceEngine();
         }
 
         if (fwAutoTimer) { clearInterval(fwAutoTimer); fwAutoTimer = null; }
         if (currentIndex === 8) {
-          launchFirework(fwCanvas.width * 0.3, fwCanvas.height * 0.22, true);
-          setTimeout(() => launchFirework(fwCanvas.width * 0.7, fwCanvas.height * 0.2, true), 480);
+          launchFirework(fwCanvas.width*0.3, fwCanvas.height*0.22, true);
+          setTimeout(() => launchFirework(fwCanvas.width*0.7, fwCanvas.height*0.2, true), 480);
           fwAutoTimer = setInterval(() => launchFirework(null, null, true), 2300);
         }
       }
 
       function goToScene(index) {
         const target = Math.max(0, Math.min(SCENES.length - 1, index));
-        if (target === currentIndex && !coverAnimTimer) return;
-        clearTimeout(coverAnimTimer);
-        coverAnimTimer = null;
+        if (target === currentIndex && !navAnimTimer) return;
+        clearTimeout(navAnimTimer); navAnimTimer = null;
 
-        // Open 3D hardcover book when moving from Cover -> Next Page
         if (currentIndex === 0 && target > 0) {
-          ensureAudio();
-          if (autoSfxToggle.checked) playSFX("bookopen");
+          ensureAudio(); if (autoSfxToggle.checked) playSFX("bookopen");
           coverBook.classList.add("is-open");
           scenePills.forEach((p, i) => p.classList.toggle("is-active", i === target));
-          coverAnimTimer = setTimeout(() => {
-            coverAnimTimer = null;
-            activateSceneImmediate(target, true);
+          navAnimTimer = setTimeout(() => {
+            navAnimTimer = null; activateSceneImmediate(target, true);
             setTimeout(() => { if (currentIndex !== 0) coverBook.classList.remove("is-open"); }, 500);
           }, 700);
           return;
         }
-
-        // Close 3D hardcover book when returning to Cover
         if (currentIndex > 0 && target === 0) {
-          coverBook.classList.add("is-open");
-          activateSceneImmediate(0, true);
-          requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-              coverBook.classList.remove("is-open");
-              if (autoSfxToggle.checked) playNoise(0.24, 0.22, 620, 0.25, sfxGain, 1.2);
-            });
-          });
+          coverBook.classList.add("is-open"); activateSceneImmediate(0, true);
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            coverBook.classList.remove("is-open");
+            if (autoSfxToggle.checked) playNoise(0.24, 0.22, 620, 0.25, sfxGain, 1.2);
+          }));
           return;
         }
 
-        activateSceneImmediate(target, false);
+        const dir = target > currentIndex ? "next" : "prev";
+        if (autoSfxToggle.checked) playSFX("page");
+        sceneEls[currentIndex].classList.remove("is-active");
+        scenePills.forEach((p, i) => p.classList.toggle("is-active", i === target));
+        triggerPaperSweep(dir);
+        navAnimTimer = setTimeout(() => { navAnimTimer = null; activateSceneImmediate(target, true); }, 260);
       }
 
       document.addEventListener("pointerdown", () => { ensureAudio(); autoStartAmbienceIfAllowed(); }, { once: true });
-
       prevBtn.addEventListener("click", () => goToScene(currentIndex - 1));
       nextBtn.addEventListener("click", () => goToScene(currentIndex + 1));
       openBookBtn.addEventListener("click", () => goToScene(1));
       scenePills.forEach((p) => p.addEventListener("click", () => goToScene(Number(p.dataset.goto))));
-      contextSfxBtn.addEventListener("click", () => {
-        const s = SCENES[currentIndex].sfx;
-        if (s === "firework") launchFirework(); else playSFX(s);
-      });
-
+      contextSfxBtn.addEventListener("click", () => { const s = SCENES[currentIndex].sfx; s === "firework" ? launchFirework() : playSFX(s); });
       zoomOutBtn.addEventListener("click", () => applyZoom(sceneZoom - 0.05));
       zoomInBtn.addEventListener("click", () => applyZoom(sceneZoom + 0.05));
       zoomReadout.addEventListener("click", () => applyZoom(1.15));
       zoomSlider.addEventListener("input", () => applyZoom(zoomSlider.value));
       ambienceBtn.addEventListener("click", toggleAmbience);
       fireworksBtn.addEventListener("click", () => { launchFirework(); setTimeout(() => launchFirework(null, null, false), 220); });
-      mixerToggleBtn.addEventListener("click", () => {
-        mixerPopover.classList.toggle("is-open");
-        mixerToggleBtn.classList.toggle("is-on", mixerPopover.classList.contains("is-open"));
-      });
+      mixerToggleBtn.addEventListener("click", () => { mixerPopover.classList.toggle("is-open"); mixerToggleBtn.classList.toggle("is-on", mixerPopover.classList.contains("is-open")); });
       mixerCloseBtn.addEventListener("click", () => { mixerPopover.classList.remove("is-open"); mixerToggleBtn.classList.remove("is-on"); });
-      fullscreenBtn.addEventListener("click", () => {
-        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
-        else document.exitFullscreen?.().catch(() => {});
-      });
+      fullscreenBtn.addEventListener("click", () => { !document.fullscreenElement ? document.documentElement.requestFullscreen?.().catch(()=>{}) : document.exitFullscreen?.().catch(()=>{}); });
 
-      masterSlider.addEventListener("input", () => { masterVol = Number(masterSlider.value); masterVal.textContent = `${Math.round(masterVol * 100)}%`; syncGains(); });
-      bedSlider.addEventListener("input", () => { bedVol = Number(bedSlider.value); bedVal.textContent = `${Math.round(bedVol * 100)}%`; if (customAudioEl) customAudioEl.volume = Math.min(1, bedVol); syncGains(); });
-      detailSlider.addEventListener("input", () => { detailVol = Number(detailSlider.value); detailVal.textContent = `${Math.round(detailVol * 100)}%`; syncGains(); });
-      sfxSlider.addEventListener("input", () => { sfxVol = Number(sfxSlider.value); sfxVal.textContent = `${Math.round(sfxVol * 100)}%`; syncGains(); });
+      masterSlider.addEventListener("input", () => { masterVol = Number(masterSlider.value); masterVal.textContent = `${Math.round(masterVol*100)}%`; syncGains(); });
+      bedSlider.addEventListener("input", () => { bedVol = Number(bedSlider.value); bedVal.textContent = `${Math.round(bedVol*100)}%`; if (customAudioEl) customAudioEl.volume = Math.min(1, bedVol); syncGains(); });
+      detailSlider.addEventListener("input", () => { detailVol = Number(detailSlider.value); detailVal.textContent = `${Math.round(detailVol*100)}%`; syncGains(); });
+      sfxSlider.addEventListener("input", () => { sfxVol = Number(sfxSlider.value); sfxVal.textContent = `${Math.round(sfxVol*100)}%`; syncGains(); });
       speedSlider.addEventListener("input", () => { activityRate = Number(speedSlider.value); speedVal.textContent = `${activityRate.toFixed(1)}x`; if (ambiencePlaying) startAmbienceEngine(); });
 
       envSelect.addEventListener("change", () => {
@@ -1983,52 +1611,35 @@
 
       uploadMp3Btn.addEventListener("click", () => mp3FileInput.click());
       mp3FileInput.addEventListener("change", (e) => {
-        const file = e.target.files?.[0]; if (!file) return;
+        const f = e.target.files?.[0]; if (!f) return;
         stopAmbienceEngine(); if (customAudioEl) customAudioEl.pause();
-        customAudioEl = new Audio(URL.createObjectURL(file));
-        customAudioEl.loop = true; customAudioEl.volume = Math.min(1, bedVol);
+        customAudioEl = new Audio(URL.createObjectURL(f)); customAudioEl.loop = true; customAudioEl.volume = Math.min(1, bedVol);
         ambiencePlaying = true; userMutedAmbience = false; ambienceBtn.classList.add("is-on");
-        customAudioEl.play().catch(() => {});
-        nowPlayingPill.textContent = `🎧 Custom: ${file.name}`;
-        showToast(`🔊 Loaded: ${file.name}`);
+        customAudioEl.play().catch(()=>{}); nowPlayingPill.textContent = `🎧 Custom: ${f.name}`; showToast(`🔊 Loaded: ${f.name}`);
       });
 
-      document.querySelectorAll(".sfx-pad").forEach((pad) => {
-        pad.addEventListener("click", () => { const s = pad.dataset.sfx; if (s === "firework") launchFirework(); else playSFX(s); });
-      });
+      document.querySelectorAll(".sfx-pad").forEach((pad) => pad.addEventListener("click", () => { const s = pad.dataset.sfx; s === "firework" ? launchFirework() : playSFX(s); }));
 
       const castChars = Array.from(document.querySelectorAll(".cast-char"));
-      castChars.forEach((el) => {
-        el.addEventListener("click", () => {
-          castChars.forEach((c) => c.classList.remove("is-spotlight", "is-bouncing"));
-          el.getBoundingClientRect();
-          el.classList.add("is-spotlight", "is-bouncing");
-          playSFX("intro");
-          showToast(el.dataset.intro, 3400);
-        });
-      });
+      castChars.forEach((el) => el.addEventListener("click", () => {
+        castChars.forEach((c) => c.classList.remove("is-spotlight", "is-bouncing"));
+        el.getBoundingClientRect(); el.classList.add("is-spotlight", "is-bouncing");
+        playSFX("intro"); showToast(el.dataset.intro, 3400);
+      }));
 
-      document.querySelectorAll(".furn-item").forEach((item) => {
-        item.addEventListener("click", () => {
-          item.classList.remove("is-bouncing"); item.getBoundingClientRect(); item.classList.add("is-bouncing");
-          playSFX(item.dataset.itemSfx || "cash");
-          showToast(`🛍️ ${item.dataset.label}`);
-        });
-      });
+      document.querySelectorAll(".furn-item").forEach((item) => item.addEventListener("click", () => {
+        item.classList.remove("is-bouncing"); item.getBoundingClientRect(); item.classList.add("is-bouncing");
+        playSFX(item.dataset.itemSfx || "cash"); showToast(`🛍️ ${item.dataset.label}`);
+      }));
 
-      if (checkoutBanner) {
-        checkoutBanner.addEventListener("click", () => {
-          checkoutBanner.classList.remove("is-bouncing"); checkoutBanner.getBoundingClientRect(); checkoutBanner.classList.add("is-bouncing");
-          playSFX("checkout");
-          showToast("💰 Bezahlt! Alles zusammen: RM 4.500 · Vielen Dank!");
-        });
-      }
+      if (checkoutBanner) checkoutBanner.addEventListener("click", () => {
+        checkoutBanner.classList.remove("is-bouncing"); checkoutBanner.getBoundingClientRect(); checkoutBanner.classList.add("is-bouncing");
+        playSFX("checkout"); showToast("💰 Bezahlt! Alles zusammen: RM 4.500 · Vielen Dank!");
+      });
 
       stageViewport.addEventListener("mousemove", (e) => {
         if (currentIndex === 0) { bookRig.style.transform = "none"; return; }
-        const rx = ((e.clientY / window.innerHeight) - 0.5) * -3.5;
-        const ry = ((e.clientX / window.innerWidth) - 0.5) * 4.5;
-        bookRig.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+        bookRig.style.transform = `rotateX(${((e.clientY/window.innerHeight)-0.5)*-3.5}deg) rotateY(${((e.clientX/window.innerWidth)-0.5)*4.5}deg)`;
       });
       stageViewport.addEventListener("mouseleave", () => { bookRig.style.transform = "rotateX(0deg) rotateY(0deg)"; });
 
@@ -2042,9 +1653,7 @@
         else if (e.key.toLowerCase() === "f") fullscreenBtn.click();
       });
 
-      applyZoom(1.15);
-      prevBtn.disabled = true;
-      animateFireworks();
+      applyZoom(1.15); prevBtn.disabled = true; animateFireworks();
     })();
   </script>
 </body>
